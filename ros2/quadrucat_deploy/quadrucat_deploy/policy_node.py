@@ -20,14 +20,28 @@ eval_segment_s to the duration of each command. The node cycles through them, lo
 control step to log_csv and shuts down at the end; analyse with
 scripts/analyze_gazebo_log.py (same metrics as scripts/evaluate.py).
 
+Pushes (push_enable): the same random kicks as Playground's pert_config. Per eval segment it
+samples a kick size v ~ U(0, 3) m/s, a duration d ~ U(0.05, 0.2) s and a wait w ~ U(1, 3) s; every
+w seconds it pushes the trunk horizontally in a random direction for d seconds. Playground uses a
+half-sine force with peak 0.5 m v / d; here the force is constant at its mean, m v / (pi d), with
+the same impulse (Gazebo's ApplyLinkWrench adds up repeated persistent wrenches, so the force
+cannot be updated cheaply while it acts).
+
 Start-up: the node first ramps the joints from wherever they are to the default pose
 (stand_ramp_s), holds it (stand_hold_s) and only then starts the policy, with the same zero
 action history as an env reset. Gazebo has no keyframe reset, so without this the policy would
 start from whatever pose the robot sank to while the controllers were loading.
+
+Terrain (policies trained on Go1Terrain, see TERRAIN.md): when policy.npz carries `height_scan`, the
+node appends the same height scan as in training, computed from the odometry pose on the same map
+(quadrucat.gazebo_terrain.TileGround, rebuilt from the metadata). terrain_type / terrain_level name
+the tile of the world (set by the launch file); without them the ground is flat at z = 0. `heading_hold`
+replaces the yaw-rate command by the training heading controller towards yaw 0 (terrain crossings).
 """
 from __future__ import annotations
 
 import csv
+import time
 
 import numpy as np
 import rclpy
@@ -54,7 +68,7 @@ except ImportError as e:  # pragma: no cover
 
 CSV_HEADER = ["t", "segment", "cmd_vx", "cmd_vy", "cmd_wz", "vx", "vy", "wz", "gravity_z", "fallen",
               *[f"q{i}" for i in range(12)], *[f"tau{i}" for i in range(12)],
-              "px", "py", "pz", "qx", "qy", "qz", "qw", "c_FR", "c_FL", "c_RR", "c_RL"]
+              "px", "py", "pz", "qx", "qy", "qz", "qw", "c_FR", "c_FL", "c_RR", "c_RL", "wall", "push_fx", "push_fy"]
 FEET = ("FR", "FL", "RR", "RL")
 
 
@@ -85,6 +99,16 @@ class PolicyNode(Node):
         self.stand_ramp_s = float(p("stand_ramp_s", 1.0).value)
         self.stand_hold_s = float(p("stand_hold_s", 1.0).value)
         self.contact_hold_s = float(p("contact_hold_s", 0.004).value)
+        self.push_enable = bool(p("push_enable", False).value)
+        self.push_rng = np.random.default_rng(int(p("push_seed", 0).value))
+        self.robot_mass = float(p("robot_mass", 12.743).value)   # sum of the URDF link masses
+        self.push_kick = list(p("push_velocity_kick", [0.0, 3.0]).value)
+        self.push_durations = list(p("push_durations", [0.05, 0.2]).value)
+        self.push_waits = list(p("push_wait_times", [1.0, 3.0]).value)
+        self.wrench_topic = p("wrench_topic", "/world/flat/wrench").value
+        self.push_force = np.zeros(2)
+        self._push_seg = None
+        self._setup_terrain(meta, p)
 
         n = len(self.joint_names)
         if n != self.policy.action_size or n != len(self.default_pose):
@@ -119,8 +143,26 @@ class PolicyNode(Node):
         self.create_timer(self.ctrl_dt, self._control_step)
         if self.mode == "effort":
             self.create_timer(1.0 / float(p("pd_rate_hz", 500.0).value), self._pd_step)
+        elif self.mode == "gz_position":
+            # PD runs inside Gazebo (launch pd:=gazebo); targets go straight to its joint controllers.
+            from gz.msgs10.double_pb2 import Double
+            from gz.transport13 import Node as GzNode
+            self._gz_cmd = GzNode()
+            self._Double = Double
+            self._target_pubs = [self._gz_cmd.advertise(f"/model/go1/joint/{j}/cmd_pos", Double)
+                                 for j in self.joint_names]
         elif self.mode != "position":
-            raise RuntimeError(f"command_mode must be 'effort' or 'position', got {self.mode!r}")
+            raise RuntimeError(f"command_mode must be 'effort', 'position' or 'gz_position', got {self.mode!r}")
+
+        if self.push_enable:
+            from gz.msgs10.entity_pb2 import Entity
+            from gz.msgs10.entity_wrench_pb2 import EntityWrench
+            from gz.transport13 import Node as GzNode
+            self._gz = GzNode()
+            self._EntityWrench, self._LINK = EntityWrench, Entity.LINK
+            self._wrench_pub = self._gz.advertise(self.wrench_topic + "/persistent", EntityWrench)
+            self._clear_pub = self._gz.advertise(self.wrench_topic + "/clear", Entity)
+            self._Entity = Entity
 
         self._csv = None
         if log_csv:
@@ -128,6 +170,36 @@ class PolicyNode(Node):
             self._csv = csv.writer(self._csv_file)
             self._csv.writerow(CSV_HEADER)
             self.get_logger().info(f"logging to {log_csv}")
+
+    def _setup_terrain(self, meta, p) -> None:
+        scan = meta.get("height_scan")
+        heading = (scan or {}).get("heading_command") or {}
+        self.heading_hold = bool(p("heading_hold", False).value)
+        self.heading_kp = float(p("heading_kp", float(heading.get("kp", 1.0))).value)
+        self.heading_max = float(p("heading_max_yaw_rate", float(heading.get("max_yaw_rate", 1.0))).value)
+        tile_type = str(p("terrain_type", "").value)
+        tile_level = int(p("terrain_level", 0).value)
+        self.scan_pts = self.ground = None
+        if not scan:
+            return
+        from quadrucat import terrain
+        self._terrain = terrain
+        self.scan_pts = terrain.scan_grid(scan["x"], scan["y"])
+        self.scan_offset = float(scan["offset"])
+        if tile_type:
+            from quadrucat.gazebo_terrain import TileGround
+            self.ground = TileGround(scan["terrain"], tile_type, tile_level)
+        self.get_logger().info(f"height scan: {len(self.scan_pts)} points, "
+                               f"{f'tile {tile_type} level {tile_level}' if self.ground else 'flat ground'}")
+
+    def _yaw(self) -> float:
+        x, y, z, w = self.quat
+        return float(np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)))
+
+    def _height_scan(self) -> np.ndarray:
+        if self.ground is None:
+            return np.clip(np.full(len(self.scan_pts), self.pos[2] - self.scan_offset), -1.0, 1.0)
+        return self.ground.height_scan(self.pos, self._yaw(), self.scan_pts, self.scan_offset)
 
     # ---------------- callbacks ----------------
     def _on_joints(self, msg: JointState) -> None:
@@ -186,29 +258,85 @@ class PolicyNode(Node):
         if since < self.stand_ramp_s + self.stand_hold_s:
             a = min(since / max(self.stand_ramp_s, 1e-6), 1.0)
             self.q_target = (1 - a) * self._q_stand + a * self.default_pose
+            self._send_targets()
+            # logged as segment -1 (negative time) so a bad start can be diagnosed
+            gravity = projected_gravity(self.quat, order="xyzw")
+            self._log(since - self.stand_ramp_s - self.stand_hold_s, -1, np.zeros(2), gravity, now)
             return
         if self._t_start is None:
             self._t_start = now
         segment = self._segment()
 
+        if self.heading_hold:   # as in training: yaw command = P-controller towards heading 0
+            yaw_err = (0.0 - self._yaw() + np.pi) % (2 * np.pi) - np.pi
+            self.cmd = np.array([self.cmd[0], self.cmd[1],
+                                 np.clip(self.heading_kp * yaw_err, -self.heading_max, self.heading_max)])
         linvel_imu = velocity_at_point(self.trunk_linvel, self.gyro, self.imu_offset)
         gravity = projected_gravity(self.quat, order="xyzw")
         obs = build_observation(
             local_linvel=linvel_imu, gyro=self.gyro, gravity=gravity,
             joint_pos=self.q, joint_vel=self.dq, default_pose=self.default_pose,
             last_action=self.history.for_observation(), command=self.cmd)
+        if self.scan_pts is not None:
+            obs = np.concatenate([obs, self._height_scan()])
         action = self.policy(obs)
         self.history.push(action)
         self.q_target = self.default_pose + self.action_scale * action
         if self.mode == "position":
             self.pub.publish(Float64MultiArray(data=self.q_target.tolist()))
+        self._send_targets()
 
         self._fallen = self._fallen or is_fallen(gravity)
-        if self._csv is not None:
-            self._csv.writerow([f"{self._now() - self._t_start:.4f}", segment, *self.cmd,
-                                linvel_imu[0], linvel_imu[1], self.gyro[2], gravity[2], int(self._fallen),
-                                *self.q, *self.tau, *self.pos, *self.quat,
-                                *(now - self._last_contact <= self.contact_hold_s).astype(int)])
+        if self.push_enable:
+            self._push_step(now - self._t_start, segment)
+        self._log(now - self._t_start, segment, linvel_imu, gravity, now)
+
+    # ---------------- pushes ----------------
+    def _set_push(self, force_xy: np.ndarray) -> None:
+        if np.any(self.push_force != 0):
+            e = self._Entity(name="go1::trunk", type=self._LINK)
+            self._clear_pub.publish(e)
+        if np.any(force_xy != 0):
+            msg = self._EntityWrench()
+            msg.entity.name, msg.entity.type = "go1::trunk", self._LINK
+            msg.wrench.force.x, msg.wrench.force.y = float(force_xy[0]), float(force_xy[1])
+            self._wrench_pub.publish(msg)
+        self.push_force = np.asarray(force_xy, dtype=np.float64)
+
+    def _push_step(self, t: float, segment: int) -> None:
+        r = self.push_rng
+        if segment != self._push_seg:      # new "episode": sample its kick parameters
+            self._push_seg = segment
+            self._kick = r.uniform(*self.push_kick)
+            self._kick_dur = r.uniform(*self.push_durations)
+            self._kick_wait = r.uniform(*self.push_waits)
+            self._next_push, self._push_end = t + self._kick_wait, None
+        if self._push_end is not None and t >= self._push_end:
+            self._set_push(np.zeros(2))
+            self._push_end, self._next_push = None, t + self._kick_wait
+        elif self._push_end is None and t >= self._next_push:
+            a = r.uniform(0.0, 2 * np.pi)
+            f = self.robot_mass * self._kick / (np.pi * self._kick_dur)
+            self._set_push(f * np.array([np.cos(a), np.sin(a)]))
+            self._push_end = t + self._kick_dur
+
+    def _send_targets(self) -> None:
+        if self.mode != "gz_position":
+            return
+        for pub, q in zip(self._target_pubs, self.q_target):
+            pub.publish(self._Double(data=float(q)))
+        # torque Gazebo applies (P part clipped + joint damping), for the log
+        tau = np.clip(self.kp * (self.q_target - self.q), -self.torque_limits, self.torque_limits)
+        self.tau = tau - self.kd * self.dq
+
+    def _log(self, t: float, segment: int, linvel_imu, gravity, now: float) -> None:
+        if self._csv is None:
+            return
+        self._csv.writerow([f"{t:.4f}", segment, *self.cmd,
+                            linvel_imu[0], linvel_imu[1], self.gyro[2], gravity[2], int(self._fallen),
+                            *self.q, *self.tau, *self.pos, *self.quat,
+                            *(now - self._last_contact <= self.contact_hold_s).astype(int),
+                            f"{time.monotonic():.4f}", *self.push_force])
 
     def _pd_step(self) -> None:
         if self.q is None:
