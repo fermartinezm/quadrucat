@@ -1,0 +1,9 @@
+# Control for v3: identical to cat_walk_v3.yaml (same steps, envs, pushes, feet_overlap) except that
+# the direct-register reward is off. Does register emerge without being paid for?
+base: ../cat_walk_v3.yaml
+experiment_name: go1_catwalk_v3_no_register
+env:
+  overrides:
+    reward_config:
+      scales:
+        direct_register: 0.0
