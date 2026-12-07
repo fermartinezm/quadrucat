@@ -1,0 +1,86 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1942.0,
+      "hit_rate": 0.6524201853759012,
+      "front_down_at_td": 0.029351184346035016,
+      "clean_hit_rate": 0.6524201853759012,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.18595459691854604,
+      "short_swing_frac": 0.21009268795056643,
+      "front_lift_to_td_s": 0.06,
+      "clearance_m": 0.09947848692536354
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 2812.0,
+      "hit_rate": 0.666429587482219,
+      "front_down_at_td": 0.14580369843527738,
+      "clean_hit_rate": 0.666429587482219,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.19189490369451934,
+      "short_swing_frac": 0.11735419630156473,
+      "front_lift_to_td_s": 0.06,
+      "clearance_m": 0.09901820123195648
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 3415.0,
+      "hit_rate": 0.6773060029282577,
+      "front_down_at_td": 0.27847730600292825,
+      "clean_hit_rate": 0.6761346998535871,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.22302912257258298,
+      "short_swing_frac": 0.15051244509516837,
+      "front_lift_to_td_s": 0.06,
+      "clearance_m": 0.09725302457809448
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "n_touchdowns": 2587.0,
+      "hit_rate": 0.68689601855431,
+      "front_down_at_td": 0.08310784692694241,
+      "clean_hit_rate": 0.6857363741785852,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.1983984729146964,
+      "short_swing_frac": 0.2234248163896405,
+      "front_lift_to_td_s": 0.06,
+      "clearance_m": 0.09993748366832733
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 2689.0,
+    "hit_rate": 0.670762948585172,
+    "front_down_at_td": 0.13418500892779575,
+    "clean_hit_rate": 0.6701802117225731,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.19981927402508617,
+    "short_swing_frac": 0.17534603643423502,
+    "front_lift_to_td_s": 0.06,
+    "clearance_m": 0.09892179910093546
+  }
+}

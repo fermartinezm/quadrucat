@@ -1,0 +1,93 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1043.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.0,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.2728877235154276,
+      "short_swing_frac": 0.0,
+      "front_lift_to_td_s": 0.04,
+      "clearance_m": 0.10882222652435303
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1735.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.10259365994236311,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.3679001214310008,
+      "short_swing_frac": 0.10259365994236311,
+      "front_lift_to_td_s": 0.06,
+      "clearance_m": 0.10994885116815567
+    },
+    {
+      "command": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.6,
+        0.0,
+        0.6
+      ],
+      "n_touchdowns": 1106.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.0,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.27446617796769024,
+      "short_swing_frac": 0.0,
+      "front_lift_to_td_s": 0.04,
+      "clearance_m": 0.1089375764131546
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 647.3333333333334,
+    "hit_rate": 0.0,
+    "front_down_at_td": 0.03419788664745437,
+    "clean_hit_rate": 0.0,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.3050846743047062,
+    "short_swing_frac": 0.03419788664745437,
+    "front_lift_to_td_s": 0.04666666666666667,
+    "clearance_m": 0.1092362180352211
+  }
+}

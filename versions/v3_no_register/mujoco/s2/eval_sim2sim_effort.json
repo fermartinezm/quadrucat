@@ -1,0 +1,57 @@
+{
+  "tag": "sim2sim_effort",
+  "control": "effort",
+  "episodes": 3,
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.10640164227288512,
+      "yaw_rate_rmse": 0.03375342376060138,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.08881812936321747,
+      "yaw_rate_rmse": 0.036669678742661374,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.06525483396708824,
+      "yaw_rate_rmse": 0.045208967326481865,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "lin_vel_rmse": 0.07938169174893027,
+      "yaw_rate_rmse": 0.049277410968705034,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    }
+  ],
+  "mean": {
+    "lin_vel_rmse": 0.08496407433803028,
+    "yaw_rate_rmse": 0.04122737019961241,
+    "fall_rate": 0.0,
+    "survival_s": 20.0
+  }
+}

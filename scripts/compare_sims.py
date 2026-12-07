@@ -38,6 +38,22 @@ VERSIONS = {
                                          "(experiments/terrain_no_leg_collision.yaml)"),
     "go1_cat_terrain_no_dr": ("terrain_no_dr", "terrain ablation: no domain randomization (experiments/terrain_no_dr.yaml)"),
     "go1_catfall": ("fall", "cat fall: land on the feet and stand up (configs/cat_fall.yaml)"),
+    # laptop runs, Dec 2026 (RTX 4060): seeds, robustness variants and reward ablations, see versions/laptop_2026-12/README.md
+    "go1_catwalk_500m": ("v1_500m", "cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8)"),
+    "v3_local": ("v3_local", "cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml)"),
+    "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
+    "v3_no_three_foot": ("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
+    "v3_no_track_width": ("v3_no_track_width", "v3 ablation: foot_track_width = 0"),
+    "v3_no_clearance": ("v3_no_clearance", "v3 ablation: feet_clearance = 0"),
+    "v3_no_energy": ("v3_no_energy", "v3 ablation: energy = 0"),
+    "go1_ppo_no_dr": ("base_no_dr", "base without domain randomization (experiments/no_domain_rand.yaml)"),
+    "go1_ppo_no_noise": ("base_no_noise", "base without observation noise (experiments/no_obs_noise.yaml)"),
+    "go1_ppo_pushes": ("base_pushes", "base trained with pushes (experiments/push_training.yaml)"),
+    "go1_sac": ("base_sac", "base trained with SAC instead of PPO (experiments/sac.yaml)"),
+    **{f"ablate_{t}": (f"base_no_{t}", f"base ablation: {t} = 0") for t in (
+        "action_rate", "energy", "feet_air_time", "feet_clearance", "feet_slip", "orientation", "pose",
+        "termination")},
+    "ablate_clearance_energy": ("base_no_clearance_energy", "base ablation: feet_clearance = energy = 0"),
 }
 
 # Terrain crossing (scripts/evaluate_terrain.py, Gazebo: analyze_gazebo_log.py --tag gazebo_terrain)
