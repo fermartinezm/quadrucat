@@ -117,11 +117,14 @@ def main() -> None:
     print(json.dumps({k: v for k, v in metadata.items() if k != "obs_layout"}, indent=2))
 
     # --- consistency check: JAX policy vs NumPy policy on real observations ---
+    # Full float32 matmuls: on Ampere+ GPUs JAX defaults to TF32, which alone differs from the
+    # exact NumPy policy by ~3e-4 and would fail the 1e-4 check although the export is correct.
     make_policy = agents.make_inference_fn(cfg, env)
     jax_policy = jax.jit(make_policy(params[:2], deterministic=True))
     np_policy = NumpyPolicy(str(out))
-    states = jax.vmap(env.reset)(jax.random.split(jax.random.PRNGKey(0), 16))
-    a_jax = np.asarray(jax_policy(states.obs, jax.random.PRNGKey(1))[0])
+    with jax.default_matmul_precision("highest"):
+        states = jax.vmap(env.reset)(jax.random.split(jax.random.PRNGKey(0), 16))
+        a_jax = np.asarray(jax_policy(states.obs, jax.random.PRNGKey(1))[0])
     obs_np = np.asarray(states.obs[obs_key] if isinstance(states.obs, dict) else states.obs)
     a_np = np_policy(obs_np)
     err = float(np.abs(a_jax - a_np).max())
