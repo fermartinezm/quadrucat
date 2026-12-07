@@ -1,0 +1,86 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 568.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.5052816901408451,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.22309716206777214,
+      "short_swing_frac": 0.0017605633802816902,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.10604942217469215
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 930.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.5043010752688172,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.27297729827114625,
+      "short_swing_frac": 0.0032258064516129032,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.10376106575131416
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1317.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.5041761579347,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.32998002226752243,
+      "short_swing_frac": 0.01442672741078208,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.10377298295497894
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "n_touchdowns": 972.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.5041152263374485,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.25985875323000335,
+      "short_swing_frac": 0.0030864197530864196,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.1035519428551197
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 946.75,
+    "hit_rate": 0.0,
+    "front_down_at_td": 0.5044685374204527,
+    "clean_hit_rate": 0.0,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.27147830895911107,
+    "short_swing_frac": 0.0056248792489407735,
+    "front_lift_to_td_s": 0.0,
+    "clearance_m": 0.10428385343402624
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "tag": "default",
+  "overrides": [
+    "env.overrides.pert_config.enable=false"
+  ],
+  "episodes": 16,
+  "per_command": [
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.07106223447610031,
+      "yaw_rate_rmse": 0.07955122532688233,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.0752036868500778,
+      "yaw_rate_rmse": 0.07912938404369906,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.06717762761790318,
+      "yaw_rate_rmse": 0.07302803137158681,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "lin_vel_rmse": 0.07899601625491569,
+      "yaw_rate_rmse": 0.08950465782061903,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lin_vel_rmse": 0.06604433416183127,
+      "yaw_rate_rmse": 0.08816067789149674,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.6,
+        0.0,
+        0.6
+      ],
+      "lin_vel_rmse": 0.07065134477708077,
+      "yaw_rate_rmse": 0.08350247176380032,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    }
+  ],
+  "mean": {
+    "lin_vel_rmse": 0.07152254068965151,
+    "yaw_rate_rmse": 0.08214607470301405,
+    "fall_rate": 0.0,
+    "survival_s": 20.0
+  }
+}

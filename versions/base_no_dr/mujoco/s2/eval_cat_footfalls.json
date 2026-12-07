@@ -1,0 +1,93 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 982.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.07637474541751528,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.2940892083943353,
+      "short_swing_frac": 0.01120162932790224,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.10385289043188095
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1404.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.0,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.41855380276318344,
+      "short_swing_frac": 0.0014245014245014246,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.10566066205501556
+    },
+    {
+      "command": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.6,
+        0.0,
+        0.6
+      ],
+      "n_touchdowns": 1097.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.03555150410209663,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.2975384698662268,
+      "short_swing_frac": 0.006381039197812215,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.10420233011245728
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 580.5,
+    "hit_rate": 0.0,
+    "front_down_at_td": 0.03730874983987064,
+    "clean_hit_rate": 0.0,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.3367271603412485,
+    "short_swing_frac": 0.006335723316738626,
+    "front_lift_to_td_s": 0.013333333333333334,
+    "clearance_m": 0.10457196086645126
+  }
+}

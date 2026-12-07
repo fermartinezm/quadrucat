@@ -1,0 +1,93 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1065.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.06291079812206572,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.25382402569634427,
+      "short_swing_frac": 0.0,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.10121172666549683
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1520.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.0,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.3788800345673058,
+      "short_swing_frac": 0.002631578947368421,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.10343905538320541
+    },
+    {
+      "command": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.6,
+        0.0,
+        0.6
+      ],
+      "n_touchdowns": 1116.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.04032258064516129,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.2723302845927697,
+      "short_swing_frac": 0.0,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.1016467772424221
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 616.8333333333334,
+    "hit_rate": 0.0,
+    "front_down_at_td": 0.03441112625574234,
+    "clean_hit_rate": 0.0,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.3016781149521399,
+    "short_swing_frac": 0.0008771929824561404,
+    "front_lift_to_td_s": 0.02,
+    "clearance_m": 0.10209918643037479
+  }
+}

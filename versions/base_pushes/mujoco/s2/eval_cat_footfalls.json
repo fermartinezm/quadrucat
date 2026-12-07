@@ -1,0 +1,93 @@
+{
+  "tag": "footfalls",
+  "kind": "footfalls",
+  "per_command": [
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1049.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.31553860819828405,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.27259601459234306,
+      "short_swing_frac": 0.034318398474737846,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.10595768690109253
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 1503.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.02262142381902861,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.39252371288228094,
+      "short_swing_frac": 0.007984031936127744,
+      "front_lift_to_td_s": 0.02,
+      "clearance_m": 0.10885029286146164
+    },
+    {
+      "command": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "n_touchdowns": 0.0
+    },
+    {
+      "command": [
+        0.6,
+        0.0,
+        0.6
+      ],
+      "n_touchdowns": 1160.0,
+      "hit_rate": 0.0,
+      "front_down_at_td": 0.20862068965517241,
+      "clean_hit_rate": 0.0,
+      "overlap_at_td": 0.0,
+      "overlap_time": 0.0,
+      "stride_m": 0.2790632980954023,
+      "short_swing_frac": 0.017241379310344827,
+      "front_lift_to_td_s": 0.0,
+      "clearance_m": 0.1057622954249382
+    }
+  ],
+  "mean": {
+    "n_touchdowns": 618.6666666666666,
+    "hit_rate": 0.0,
+    "front_down_at_td": 0.182260240557495,
+    "clean_hit_rate": 0.0,
+    "overlap_at_td": 0.0,
+    "overlap_time": 0.0,
+    "stride_m": 0.31472767519000877,
+    "short_swing_frac": 0.019847936573736808,
+    "front_lift_to_td_s": 0.006666666666666667,
+    "clearance_m": 0.1068567583958308
+  }
+}

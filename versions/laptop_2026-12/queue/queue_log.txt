@@ -1,0 +1,274 @@
+[Sat 23:59:19] ===== queue started (deadline 13:45) =====
+[Sat 23:59:20] START go1_catwalk_500m seed 0  (configs/cat_walk.yaml --set ppo.num_timesteps=500_000_000 ppo.num_envs=4096 ppo.batch_size=256 ppo.num_minibatches=16 ppo.num_evals=20)  est ~65 min
+[Sun 00:45:19] follow-up queue waiting for the first queue to finish
+[Sun 00:47:39] TRAIN go1_catwalk_500m seed 0 done in 48 min -> runs/go1_catwalk_500m_s0_20261205-235923
+[Sun 00:51:14] DONE  go1_catwalk_500m seed 0 in 51 min: lin_rmse 0.084 falls 0% | pushes: lin_rmse 0.146 falls 34%
+[Sun 00:51:15] START go1_ppo_no_dr seed 0  (configs/experiments/no_domain_rand.yaml )  est ~28 min
+[Sun 01:07:54] TRAIN go1_ppo_no_dr seed 0 done in 16 min -> runs/go1_ppo_no_dr_s0_20261206-005119
+[Sun 01:12:00] DONE  go1_ppo_no_dr seed 0 in 20 min: lin_rmse 0.079 falls 0% | pushes: lin_rmse 0.145 falls 1%
+[Sun 01:12:01] START go1_sac seed 0  (configs/experiments/sac.yaml )  est ~65 min
+[Sun 02:03:09] TRAIN go1_sac seed 0 done in 51 min -> runs/go1_sac_s0_20261206-011205
+[Sun 02:05:19] DONE  go1_sac seed 0 in 53 min: lin_rmse 0.257 falls 0% | pushes: lin_rmse 0.268 falls 2%
+[Sun 02:05:20] START go1_ppo_base seed 1  (configs/base.yaml )  est ~28 min
+[Sun 02:22:00] TRAIN go1_ppo_base seed 1 done in 16 min -> runs/go1_ppo_base_s1_20261206-020524
+[Sun 02:26:01] DONE  go1_ppo_base seed 1 in 20 min: lin_rmse 0.075 falls 0% | pushes: lin_rmse 0.138 falls 0%
+[Sun 02:26:03] START go1_catwalk_500m seed 1  (configs/cat_walk.yaml --set ppo.num_timesteps=500_000_000 ppo.num_envs=4096 ppo.batch_size=256 ppo.num_minibatches=16 ppo.num_evals=20)  est ~65 min
+[Sun 03:06:48] TRAIN go1_catwalk_500m seed 1 done in 40 min -> runs/go1_catwalk_500m_s1_20261206-022606
+[Sun 03:10:14] DONE  go1_catwalk_500m seed 1 in 44 min: lin_rmse 0.094 falls 0% | pushes: lin_rmse 0.153 falls 12%
+[Sun 03:10:15] START go1_ppo_no_dr seed 1  (configs/experiments/no_domain_rand.yaml )  est ~28 min
+[Sun 03:26:50] TRAIN go1_ppo_no_dr seed 1 done in 16 min -> runs/go1_ppo_no_dr_s1_20261206-031019
+[Sun 03:30:53] DONE  go1_ppo_no_dr seed 1 in 20 min: lin_rmse 0.071 falls 0% | pushes: lin_rmse 0.144 falls 3%
+[Sun 03:30:55] START go1_ppo_base seed 2  (configs/base.yaml )  est ~28 min
+[Sun 03:47:35] TRAIN go1_ppo_base seed 2 done in 16 min -> runs/go1_ppo_base_s2_20261206-033058
+[Sun 03:51:36] DONE  go1_ppo_base seed 2 in 20 min: lin_rmse 0.076 falls 0% | pushes: lin_rmse 0.138 falls 0%
+[Sun 03:51:37] START go1_ppo_no_dr seed 2  (configs/experiments/no_domain_rand.yaml )  est ~28 min
+[Sun 04:08:10] TRAIN go1_ppo_no_dr seed 2 done in 16 min -> runs/go1_ppo_no_dr_s2_20261206-035141
+[Sun 04:12:10] DONE  go1_ppo_no_dr seed 2 in 20 min: lin_rmse 0.074 falls 0% | pushes: lin_rmse 0.149 falls 3%
+[Sun 04:12:12] START go1_sac seed 1  (configs/experiments/sac.yaml )  est ~65 min
+[Sun 05:03:20] TRAIN go1_sac seed 1 done in 51 min -> runs/go1_sac_s1_20261206-041216
+[Sun 05:05:30] DONE  go1_sac seed 1 in 53 min: lin_rmse 0.239 falls 0% | pushes: lin_rmse 0.265 falls 0%
+[Sun 05:05:32] START ablate_feet_slip seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.feet_slip=0.0)  est ~28 min
+[Sun 05:22:14] TRAIN ablate_feet_slip seed 0 done in 16 min -> runs/ablate_feet_slip_s0_20261206-050535
+[Sun 05:24:25] DONE  ablate_feet_slip seed 0 in 18 min: lin_rmse 0.080 falls 0% | pushes: lin_rmse 0.143 falls 0%
+[Sun 05:24:27] START ablate_pose seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.pose=0.0)  est ~28 min
+[Sun 05:41:16] TRAIN ablate_pose seed 0 done in 16 min -> runs/ablate_pose_s0_20261206-052431
+[Sun 05:43:26] DONE  ablate_pose seed 0 in 18 min: lin_rmse 0.110 falls 0% | pushes: lin_rmse 0.151 falls 1%
+[Sun 05:43:28] START ablate_orientation seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.orientation=0.0)  est ~28 min
+[Sun 06:00:09] TRAIN ablate_orientation seed 0 done in 16 min -> runs/ablate_orientation_s0_20261206-054331
+[Sun 06:02:21] DONE  ablate_orientation seed 0 in 18 min: lin_rmse 0.084 falls 0% | pushes: lin_rmse 0.141 falls 1%
+[Sun 06:02:22] START ablate_feet_air_time seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0)  est ~28 min
+[Sun 06:19:07] TRAIN ablate_feet_air_time seed 0 done in 16 min -> runs/ablate_feet_air_time_s0_20261206-060226
+[Sun 06:21:18] DONE  ablate_feet_air_time seed 0 in 18 min: lin_rmse 0.079 falls 0% | pushes: lin_rmse 0.141 falls 0%
+[Sun 06:21:20] START ablate_action_rate seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.action_rate=0.0)  est ~28 min
+[Sun 06:38:05] TRAIN ablate_action_rate seed 0 done in 16 min -> runs/ablate_action_rate_s0_20261206-062123
+[Sun 06:40:17] DONE  ablate_action_rate seed 0 in 18 min: lin_rmse 0.075 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Sun 06:40:18] START ablate_feet_clearance seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~28 min
+[Sun 06:56:58] TRAIN ablate_feet_clearance seed 0 done in 16 min -> runs/ablate_feet_clearance_s0_20261206-064022
+[Sun 06:59:09] DONE  ablate_feet_clearance seed 0 in 18 min: lin_rmse 0.055 falls 0% | pushes: lin_rmse 0.120 falls 1%
+[Sun 06:59:11] START ablate_energy seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~28 min
+[Sun 07:15:47] TRAIN ablate_energy seed 0 done in 16 min -> runs/ablate_energy_s0_20261206-065915
+[Sun 07:17:57] DONE  ablate_energy seed 0 in 18 min: lin_rmse 0.066 falls 0% | pushes: lin_rmse 0.130 falls 1%
+[Sun 07:17:59] START ablate_termination seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.termination=0.0)  est ~28 min
+[Sun 07:34:40] TRAIN ablate_termination seed 0 done in 16 min -> runs/ablate_termination_s0_20261206-071803
+[Sun 07:36:52] DONE  ablate_termination seed 0 in 18 min: lin_rmse 0.079 falls 0% | pushes: lin_rmse 0.138 falls 0%
+[Sun 07:36:53] START go1_ppo_pushes seed 0  (configs/experiments/push_training.yaml )  est ~28 min
+[Sun 07:53:39] TRAIN go1_ppo_pushes seed 0 done in 16 min -> runs/go1_ppo_pushes_s0_20261206-073657
+[Sun 07:57:38] DONE  go1_ppo_pushes seed 0 in 20 min: lin_rmse 0.080 falls 0% | pushes: lin_rmse 0.135 falls 0%
+[Sun 07:57:40] START go1_ppo_no_noise seed 0  (configs/experiments/no_obs_noise.yaml )  est ~28 min
+[Sun 08:14:25] TRAIN go1_ppo_no_noise seed 0 done in 16 min -> runs/go1_ppo_no_noise_s0_20261206-075744
+[Sun 08:18:27] DONE  go1_ppo_no_noise seed 0 in 20 min: lin_rmse 0.066 falls 0% | pushes: lin_rmse 0.128 falls 0%
+[Sun 08:18:28] START go1_catwalk_500m seed 2  (configs/cat_walk.yaml --set ppo.num_timesteps=500_000_000 ppo.num_envs=4096 ppo.batch_size=256 ppo.num_minibatches=16 ppo.num_evals=20)  est ~65 min
+[Sun 08:59:14] TRAIN go1_catwalk_500m seed 2 done in 40 min -> runs/go1_catwalk_500m_s2_20261206-081832
+[Sun 09:02:39] DONE  go1_catwalk_500m seed 2 in 44 min: lin_rmse 0.096 falls 0% | pushes: lin_rmse 0.150 falls 20%
+[Sun 09:02:40] START go1_sac seed 2  (configs/experiments/sac.yaml )  est ~65 min
+[Sun 09:53:48] TRAIN go1_sac seed 2 done in 51 min -> runs/go1_sac_s2_20261206-090244
+[Sun 09:55:51] DONE  go1_sac seed 2 in 53 min: lin_rmse 0.259 falls 1% | pushes: lin_rmse 0.286 falls 1%
+[Sun 09:55:51] ===== queue finished =====
+[Sun 09:56:27] ===== follow-up queue started (deadline 13:45) =====
+[Sun 09:56:27] ablations ranked by effect (most first): pose:0.60 feet_clearance:0.46 energy:0.23 orientation:0.19 feet_slip:0.11 feet_air_time:0.08 termination:0.05 action_rate:0.01
+[Sun 09:56:28] START ablate_pose seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.pose=0.0)  est ~22 min
+[Sun 10:13:01] TRAIN ablate_pose seed 1 done in 16 min -> runs/ablate_pose_s1_20261206-095632
+[Sun 10:15:12] DONE  ablate_pose seed 1 in 18 min: lin_rmse 0.080 falls 0% | pushes: lin_rmse 0.140 falls 0%
+[Sun 10:15:14] START ablate_feet_clearance seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~22 min
+[Sun 10:31:55] TRAIN ablate_feet_clearance seed 1 done in 16 min -> runs/ablate_feet_clearance_s1_20261206-101517
+[Sun 10:34:06] DONE  ablate_feet_clearance seed 1 in 18 min: lin_rmse 0.058 falls 0% | pushes: lin_rmse 0.121 falls 0%
+[Sun 10:34:07] START ablate_energy seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~22 min
+[Sun 10:50:40] TRAIN ablate_energy seed 1 done in 16 min -> runs/ablate_energy_s1_20261206-103411
+[Sun 10:52:50] DONE  ablate_energy seed 1 in 18 min: lin_rmse 0.059 falls 0% | pushes: lin_rmse 0.124 falls 1%
+[Sun 10:52:51] START ablate_orientation seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.orientation=0.0)  est ~22 min
+[Sun 11:09:27] TRAIN ablate_orientation seed 1 done in 16 min -> runs/ablate_orientation_s1_20261206-105255
+[Sun 11:11:36] DONE  ablate_orientation seed 1 in 18 min: lin_rmse 0.076 falls 0% | pushes: lin_rmse 0.139 falls 0%
+[Sun 11:11:37] START go1_ppo_pushes seed 1  (configs/experiments/push_training.yaml )  est ~25 min
+[Sun 11:28:22] TRAIN go1_ppo_pushes seed 1 done in 16 min -> runs/go1_ppo_pushes_s1_20261206-111141
+[Sun 11:32:23] DONE  go1_ppo_pushes seed 1 in 20 min: lin_rmse 0.086 falls 0% | pushes: lin_rmse 0.139 falls 0%
+[Sun 11:32:24] START go1_ppo_no_noise seed 1  (configs/experiments/no_obs_noise.yaml )  est ~25 min
+[Sun 11:49:09] TRAIN go1_ppo_no_noise seed 1 done in 16 min -> runs/go1_ppo_no_noise_s1_20261206-113228
+[Sun 11:53:12] DONE  go1_ppo_no_noise seed 1 in 20 min: lin_rmse 0.057 falls 0% | pushes: lin_rmse 0.126 falls 4%
+[Sun 11:53:14] START ablate_pose seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.pose=0.0)  est ~22 min
+[Sun 12:09:56] TRAIN ablate_pose seed 2 done in 16 min -> runs/ablate_pose_s2_20261206-115318
+[Sun 12:12:07] DONE  ablate_pose seed 2 in 18 min: lin_rmse 0.101 falls 0% | pushes: lin_rmse 0.147 falls 2%
+[Sun 12:12:08] START ablate_feet_clearance seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~22 min
+[Sun 12:28:49] TRAIN ablate_feet_clearance seed 2 done in 16 min -> runs/ablate_feet_clearance_s2_20261206-121212
+[Sun 12:30:58] DONE  ablate_feet_clearance seed 2 in 18 min: lin_rmse 0.053 falls 0% | pushes: lin_rmse 0.119 falls 0%
+[Sun 12:31:00] START ablate_energy seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~22 min
+[Sun 12:47:37] TRAIN ablate_energy seed 2 done in 16 min -> runs/ablate_energy_s2_20261206-123104
+[Sun 12:49:47] DONE  ablate_energy seed 2 in 18 min: lin_rmse 0.064 falls 0% | pushes: lin_rmse 0.126 falls 1%
+[Sun 12:49:49] START ablate_orientation seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.orientation=0.0)  est ~22 min
+[Sun 13:04:27] phase-2 queue waiting for the follow-up queue to finish
+[Sun 13:06:28] TRAIN ablate_orientation seed 2 done in 16 min -> runs/ablate_orientation_s2_20261206-124952
+[Sun 13:08:40] DONE  ablate_orientation seed 2 in 18 min: lin_rmse 0.075 falls 0% | pushes: lin_rmse 0.137 falls 0%
+[Sun 13:08:41] START go1_ppo_pushes seed 2  (configs/experiments/push_training.yaml )  est ~25 min
+[Sun 13:25:27] TRAIN go1_ppo_pushes seed 2 done in 16 min -> runs/go1_ppo_pushes_s2_20261206-130845
+[Sun 13:29:27] DONE  go1_ppo_pushes seed 2 in 20 min: lin_rmse 0.082 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Sun 13:29:27] SKIP  go1_ppo_no_noise seed 2 (~25 min would end after 13:45)
+[Sun 13:29:27] SKIP  ablate_feet_slip seed 1 (~22 min would end after 13:45)
+[Sun 13:29:27] SKIP  ablate_feet_air_time seed 1 (~22 min would end after 13:45)
+[Sun 13:29:27] SKIP  ablate_termination seed 1 (~22 min would end after 13:45)
+[Sun 13:29:27] SKIP  ablate_action_rate seed 1 (~22 min would end after 13:45)
+[Sun 13:29:27] ===== follow-up queue finished =====
+[Sun 13:37:28] ===== phase-2 queue started (deadline Mon 10:45, plan runs/_queue/plan.txt) =====
+[Sun 13:37:29] START v3_no_register seed 0  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.direct_register=0.0)  est ~32 min
+[Sun 14:02:26] TRAIN v3_no_register seed 0 done in 24 min -> runs/v3_no_register_s0_20261206-133733
+[Sun 14:05:55] DONE  v3_no_register seed 0 in 28 min: lin_rmse 0.092 falls 0% | pushes: lin_rmse 0.134 falls 0%
+[Sun 14:05:57] START v3_no_three_foot seed 0  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.three_foot_support=0.0)  est ~32 min
+[Sun 14:30:33] TRAIN v3_no_three_foot seed 0 done in 24 min -> runs/v3_no_three_foot_s0_20261206-140600
+[Sun 14:33:59] DONE  v3_no_three_foot seed 0 in 28 min: lin_rmse 0.153 falls 0% | pushes: lin_rmse 0.195 falls 0%
+[Sun 14:34:00] START v3_no_track_width seed 0  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.foot_track_width=0.0)  est ~32 min
+[Sun 14:58:53] TRAIN v3_no_track_width seed 0 done in 24 min -> runs/v3_no_track_width_s0_20261206-143404
+[Sun 15:02:27] DONE  v3_no_track_width seed 0 in 28 min: lin_rmse 0.096 falls 0% | pushes: lin_rmse 0.139 falls 0%
+[Sun 15:02:28] START go1_cat_terrain seed 1  (configs/cat_terrain.yaml )  est ~75 min
+[Sun 15:28:16] FAIL  go1_cat_terrain seed 1 (training), last lines:
+CCD overflow - please increase naccdmax to 315
+CCD overflow - please increase naccdmax to 316
+CCD overflow - please increase naccdmax to 317
+CCD overflow - please increase naccdmax to 318
+CCD overflow - please increase naccdmax to 319
+[Sun 15:28:17] START go1_cat_terrain_no_cat seed 0  (configs/experiments/terrain_no_cat.yaml )  est ~75 min
+[Sun 15:53:37] FAIL  go1_cat_terrain_no_cat seed 0 (training), last lines:
+CCD overflow - please increase naccdmax to 156
+CCD overflow - please increase naccdmax to 157
+CCD overflow - please increase naccdmax to 158
+CCD overflow - please increase naccdmax to 159
+Warning: opt.ccd_iterations, currently set to 20, needs to be increased.
+[Sun 15:53:38] START go1_cat_terrain_no_curriculum seed 0  (configs/experiments/terrain_no_curriculum.yaml )  est ~75 min
+[Sun 16:14:33] FAIL  go1_cat_terrain_no_curriculum seed 0 (training), last lines:
+CCD overflow - please increase naccdmax to 219
+CCD overflow - please increase naccdmax to 220
+CCD overflow - please increase naccdmax to 221
+CCD overflow - please increase naccdmax to 222
+CCD overflow - please increase naccdmax to 223
+[Sun 16:14:34] START go1_cat_terrain_no_dr seed 0  (configs/experiments/terrain_no_dr.yaml )  est ~75 min
+[Sun 16:35:17] FAIL  go1_cat_terrain_no_dr seed 0 (training), last lines:
+CCD overflow - please increase naccdmax to 475
+CCD overflow - please increase naccdmax to 476
+CCD overflow - please increase naccdmax to 477
+CCD overflow - please increase naccdmax to 478
+CCD overflow - please increase naccdmax to 479
+[Sun 16:35:18] START go1_cat_terrain_no_leg_collision seed 0  (configs/experiments/terrain_no_leg_collision.yaml )  est ~75 min
+[Sun 16:55:45] FAIL  go1_cat_terrain_no_leg_collision seed 0 (training), last lines:
+CCD overflow - please increase naccdmax to 475
+CCD overflow - please increase naccdmax to 476
+CCD overflow - please increase naccdmax to 477
+CCD overflow - please increase naccdmax to 478
+CCD overflow - please increase naccdmax to 479
+[Sun 16:55:47] START v3_no_register seed 1  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.direct_register=0.0)  est ~32 min
+[Sun 17:20:29] TRAIN v3_no_register seed 1 done in 24 min -> runs/v3_no_register_s1_20261206-165551
+[Sun 17:23:56] DONE  v3_no_register seed 1 in 28 min: lin_rmse 0.121 falls 0% | pushes: lin_rmse 0.156 falls 0%
+[Sun 17:23:58] START v3_no_three_foot seed 1  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.three_foot_support=0.0)  est ~32 min
+[Sun 17:48:42] TRAIN v3_no_three_foot seed 1 done in 24 min -> runs/v3_no_three_foot_s1_20261206-172401
+[Sun 17:52:09] DONE  v3_no_three_foot seed 1 in 28 min: lin_rmse 0.126 falls 0% | pushes: lin_rmse 0.165 falls 0%
+[Sun 17:52:11] START v3_no_track_width seed 1  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.foot_track_width=0.0)  est ~32 min
+[Sun 18:16:54] TRAIN v3_no_track_width seed 1 done in 24 min -> runs/v3_no_track_width_s1_20261206-175214
+[Sun 18:20:22] DONE  v3_no_track_width seed 1 in 28 min: lin_rmse 0.094 falls 0% | pushes: lin_rmse 0.137 falls 0%
+[Sun 18:20:23] START go1_ppo_no_noise seed 2  (configs/experiments/no_obs_noise.yaml )  est ~25 min
+[Sun 18:37:05] TRAIN go1_ppo_no_noise seed 2 done in 16 min -> runs/go1_ppo_no_noise_s2_20261206-182027
+[Sun 18:41:05] DONE  go1_ppo_no_noise seed 2 in 20 min: lin_rmse 0.064 falls 0% | pushes: lin_rmse 0.127 falls 3%
+[Sun 18:41:06] START ablate_feet_slip seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.feet_slip=0.0)  est ~22 min
+[Sun 18:57:47] TRAIN ablate_feet_slip seed 1 done in 16 min -> runs/ablate_feet_slip_s1_20261206-184110
+[Sun 18:59:58] DONE  ablate_feet_slip seed 1 in 18 min: lin_rmse 0.078 falls 0% | pushes: lin_rmse 0.137 falls 0%
+[Sun 18:59:59] START ablate_feet_air_time seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0)  est ~22 min
+[Sun 19:16:44] TRAIN ablate_feet_air_time seed 1 done in 16 min -> runs/ablate_feet_air_time_s1_20261206-190003
+[Sun 19:18:54] DONE  ablate_feet_air_time seed 1 in 18 min: lin_rmse 0.079 falls 0% | pushes: lin_rmse 0.140 falls 0%
+[Sun 19:18:56] START ablate_action_rate seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.action_rate=0.0)  est ~22 min
+[Sun 19:35:39] TRAIN ablate_action_rate seed 1 done in 16 min -> runs/ablate_action_rate_s1_20261206-191859
+[Sun 19:37:49] DONE  ablate_action_rate seed 1 in 18 min: lin_rmse 0.076 falls 0% | pushes: lin_rmse 0.141 falls 0%
+[Sun 19:37:50] START ablate_termination seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.termination=0.0)  est ~19 min
+[Sun 19:54:32] TRAIN ablate_termination seed 1 done in 16 min -> runs/ablate_termination_s1_20261206-193754
+[Sun 19:56:43] DONE  ablate_termination seed 1 in 18 min: lin_rmse 0.072 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Sun 19:56:45] START go1_cat_terrain seed 1  (configs/cat_terrain.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16)  est ~75 min
+[Sun 20:26:45] FAIL  go1_cat_terrain seed 1 (training), last lines:
+CCD overflow - please increase naccdmax to 380
+CCD overflow - please increase naccdmax to 381
+CCD overflow - please increase naccdmax to 382
+CCD overflow - please increase naccdmax to 383
+Warning: opt.ccd_iterations, currently set to 20, needs to be increased.
+[Sun 20:26:46] START v3_no_three_foot seed 2  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.three_foot_support=0.0)  est ~28 min
+[Sun 20:51:27] TRAIN v3_no_three_foot seed 2 done in 24 min -> runs/v3_no_three_foot_s2_20261206-202650
+[Sun 20:54:53] DONE  v3_no_three_foot seed 2 in 28 min: lin_rmse 0.116 falls 0% | pushes: lin_rmse 0.158 falls 0%
+[Sun 20:54:54] START v3_no_register seed 2  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.direct_register=0.0)  est ~28 min
+[Sun 21:19:49] TRAIN v3_no_register seed 2 done in 24 min -> runs/v3_no_register_s2_20261206-205458
+[Sun 21:23:16] DONE  v3_no_register seed 2 in 28 min: lin_rmse 0.093 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Sun 21:23:17] START v3_no_track_width seed 2  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.foot_track_width=0.0)  est ~28 min
+[Sun 21:48:00] TRAIN v3_no_track_width seed 2 done in 24 min -> runs/v3_no_track_width_s2_20261206-212321
+[Sun 21:51:28] DONE  v3_no_track_width seed 2 in 28 min: lin_rmse 0.105 falls 0% | pushes: lin_rmse 0.148 falls 0%
+[Sun 21:51:30] START ablate_clearance_energy seed 0  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0 env.overrides.reward_config.scales.energy=0.0)  est ~19 min
+[Sun 22:08:07] TRAIN ablate_clearance_energy seed 0 done in 16 min -> runs/ablate_clearance_energy_s0_20261206-215133
+[Sun 22:10:17] DONE  ablate_clearance_energy seed 0 in 18 min: lin_rmse 0.050 falls 0% | pushes: lin_rmse 0.113 falls 0%
+[Sun 22:10:18] START ablate_clearance_energy seed 1  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0 env.overrides.reward_config.scales.energy=0.0)  est ~19 min
+[Sun 22:26:58] TRAIN ablate_clearance_energy seed 1 done in 16 min -> runs/ablate_clearance_energy_s1_20261206-221022
+[Sun 22:29:10] DONE  ablate_clearance_energy seed 1 in 18 min: lin_rmse 0.051 falls 0% | pushes: lin_rmse 0.114 falls 0%
+[Sun 22:29:11] START ablate_clearance_energy seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0 env.overrides.reward_config.scales.energy=0.0)  est ~19 min
+[Sun 22:45:46] TRAIN ablate_clearance_energy seed 2 done in 16 min -> runs/ablate_clearance_energy_s2_20261206-222915
+[Sun 22:47:54] DONE  ablate_clearance_energy seed 2 in 18 min: lin_rmse 0.055 falls 0% | pushes: lin_rmse 0.116 falls 0%
+[Sun 22:47:56] START ablate_action_rate seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.action_rate=0.0)  est ~19 min
+[Sun 23:04:39] TRAIN ablate_action_rate seed 2 done in 16 min -> runs/ablate_action_rate_s2_20261206-224759
+[Sun 23:06:50] DONE  ablate_action_rate seed 2 in 18 min: lin_rmse 0.076 falls 0% | pushes: lin_rmse 0.138 falls 1%
+[Sun 23:06:51] START ablate_feet_slip seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.feet_slip=0.0)  est ~19 min
+[Sun 23:23:33] TRAIN ablate_feet_slip seed 2 done in 16 min -> runs/ablate_feet_slip_s2_20261206-230655
+[Sun 23:25:44] DONE  ablate_feet_slip seed 2 in 18 min: lin_rmse 0.075 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Sun 23:25:45] START ablate_feet_air_time seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0)  est ~19 min
+[Sun 23:42:31] TRAIN ablate_feet_air_time seed 2 done in 16 min -> runs/ablate_feet_air_time_s2_20261206-232549
+[Sun 23:44:42] DONE  ablate_feet_air_time seed 2 in 18 min: lin_rmse 0.091 falls 0% | pushes: lin_rmse 0.152 falls 0%
+[Sun 23:44:43] START ablate_termination seed 2  (configs/base.yaml --set env.overrides.reward_config.scales.termination=0.0)  est ~19 min
+[Mon 00:01:26] TRAIN ablate_termination seed 2 done in 16 min -> runs/ablate_termination_s2_20261206-234447
+[Mon 00:03:36] DONE  ablate_termination seed 2 in 18 min: lin_rmse 0.077 falls 0% | pushes: lin_rmse 0.137 falls 0%
+[Mon 00:03:37] START v3_no_three_foot seed 3  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.three_foot_support=0.0)  est ~28 min
+[Mon 00:28:23] TRAIN v3_no_three_foot seed 3 done in 24 min -> runs/v3_no_three_foot_s3_20261207-000341
+[Mon 00:31:49] DONE  v3_no_three_foot seed 3 in 28 min: lin_rmse 0.133 falls 0% | pushes: lin_rmse 0.167 falls 0%
+[Mon 00:31:50] START v3_no_clearance seed 0  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~28 min
+[Mon 00:56:27] TRAIN v3_no_clearance seed 0 done in 24 min -> runs/v3_no_clearance_s0_20261207-003154
+[Mon 00:59:53] DONE  v3_no_clearance seed 0 in 28 min: lin_rmse 0.087 falls 0% | pushes: lin_rmse 0.144 falls 0%
+[Mon 00:59:55] START v3_no_clearance seed 1  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~28 min
+[Mon 01:24:36] TRAIN v3_no_clearance seed 1 done in 24 min -> runs/v3_no_clearance_s1_20261207-005959
+[Mon 01:28:03] DONE  v3_no_clearance seed 1 in 28 min: lin_rmse 0.117 falls 0% | pushes: lin_rmse 0.161 falls 0%
+[Mon 01:28:03] IDLE  nothing in the plan fits before the deadline; checking again every 5 min
+[Mon 01:28:52] phase-2 queue waiting for the follow-up queue to finish
+[Mon 01:28:52] ===== phase-2 queue started (deadline Mon 10:45, plan runs/_queue/plan.txt) =====
+[Mon 01:28:55] START go1_cat_terrain seed 1  (configs/cat_terrain.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16)  est ~75 min
+[Mon 01:54:12] FAIL  go1_cat_terrain seed 1 (training), last lines:
+                             ^^^^^^
+  File "/home/thellama/RL/quadrucat/.venv/lib/python3.11/site-packages/brax/training/agents/ppo/train.py", line 689, in <lambda>
+    jax.tree_util.tree_map(lambda x: x.block_until_ready(), metrics)
+                                     ^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: UNKNOWN: FFI callback error: RuntimeError: Failed to allocate 83361792 bytes on device 'cuda:0'
+[Mon 01:54:13] START v3_no_clearance seed 2  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~28 min
+[Mon 02:18:51] TRAIN v3_no_clearance seed 2 done in 24 min -> runs/v3_no_clearance_s2_20261207-015417
+[Mon 02:22:19] DONE  v3_no_clearance seed 2 in 28 min: lin_rmse 0.112 falls 0% | pushes: lin_rmse 0.160 falls 0%
+[Mon 02:22:20] START go1_catwalk_v2 seed 1  (configs/cat_walk_v2.yaml )  est ~28 min
+[Mon 02:47:03] TRAIN go1_catwalk_v2 seed 1 done in 24 min -> runs/go1_catwalk_v2_s1_20261207-022224
+[Mon 02:50:31] DONE  go1_catwalk_v2 seed 1 in 28 min: lin_rmse 0.094 falls 0% | pushes: lin_rmse 0.138 falls 0%
+[Mon 02:50:32] START go1_catwalk_v2 seed 2  (configs/cat_walk_v2.yaml )  est ~28 min
+[Mon 03:15:17] TRAIN go1_catwalk_v2 seed 2 done in 24 min -> runs/go1_catwalk_v2_s2_20261207-025036
+[Mon 03:18:45] DONE  go1_catwalk_v2 seed 2 in 28 min: lin_rmse 0.101 falls 0% | pushes: lin_rmse 0.145 falls 0%
+[Mon 03:18:46] START v3_no_energy seed 0  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~28 min
+[Mon 03:43:27] TRAIN v3_no_energy seed 0 done in 24 min -> runs/v3_no_energy_s0_20261207-031850
+[Mon 03:46:54] DONE  v3_no_energy seed 0 in 28 min: lin_rmse 0.121 falls 0% | pushes: lin_rmse 0.160 falls 0%
+[Mon 03:46:56] START v3_no_energy seed 1  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~28 min
+[Mon 04:11:35] TRAIN v3_no_energy seed 1 done in 24 min -> runs/v3_no_energy_s1_20261207-034659
+[Mon 04:15:04] DONE  v3_no_energy seed 1 in 28 min: lin_rmse 0.110 falls 0% | pushes: lin_rmse 0.150 falls 0%
+[Mon 04:15:05] START v3_no_energy seed 2  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0)  est ~28 min
+[Mon 04:39:49] TRAIN v3_no_energy seed 2 done in 24 min -> runs/v3_no_energy_s2_20261207-041509
+[Mon 04:43:18] DONE  v3_no_energy seed 2 in 28 min: lin_rmse 0.114 falls 0% | pushes: lin_rmse 0.153 falls 0%
+[Mon 04:43:20] START v3_no_clearance seed 3  (configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0)  est ~28 min
+[Mon 05:07:57] TRAIN v3_no_clearance seed 3 done in 24 min -> runs/v3_no_clearance_s3_20261207-044324
+[Mon 05:11:24] DONE  v3_no_clearance seed 3 in 28 min: lin_rmse 0.103 falls 0% | pushes: lin_rmse 0.157 falls 0%
+[Mon 05:11:25] START go1_catwalk_v2 seed 3  (configs/cat_walk_v2.yaml )  est ~28 min
+[Mon 05:36:13] TRAIN go1_catwalk_v2 seed 3 done in 24 min -> runs/go1_catwalk_v2_s3_20261207-051129
+[Mon 05:39:40] DONE  go1_catwalk_v2 seed 3 in 28 min: lin_rmse 0.074 falls 0% | pushes: lin_rmse 0.123 falls 0%
+[Mon 05:39:42] START v3_local seed 0  (configs/cat_walk_v3.yaml )  est ~28 min
+[Mon 06:04:34] TRAIN v3_local seed 0 done in 24 min -> runs/v3_local_s0_20261207-053946
+[Mon 06:08:01] DONE  v3_local seed 0 in 28 min: lin_rmse 0.095 falls 0% | pushes: lin_rmse 0.139 falls 0%
+[Mon 06:08:02] START v3_local seed 1  (configs/cat_walk_v3.yaml )  est ~28 min
+[Mon 06:32:44] TRAIN v3_local seed 1 done in 24 min -> runs/v3_local_s1_20261207-060806
+[Mon 06:33:30] FAIL  v3_local seed 1 (no eval/default.json)
+[Mon 06:33:30] STOP  GPU not usable (driver update?). Reboot, then start this script again.
+[Mon 09:33:12] RESUME after reboot: evaluating runs/v3_local_s1_20261207-060806
+[Mon 09:36:58] DONE  v3_local seed 1 (evaluated after reboot)
+[Mon 09:36:58] RESUME restarting the phase-2 queue (deadline 10:45)
+[Mon 09:36:58] phase-2 queue waiting for the follow-up queue to finish
+[Mon 09:36:58] ===== phase-2 queue started (deadline Mon 10:45, plan runs/_queue/plan.txt) =====
+[Mon 09:37:00] START v3_local seed 2  (configs/cat_walk_v3.yaml )  est ~28 min
+[Mon 10:01:57] TRAIN v3_local seed 2 done in 24 min -> runs/v3_local_s2_20261207-093704
+[Mon 10:05:40] DONE  v3_local seed 2 in 28 min: lin_rmse 0.092 falls 0% | pushes: lin_rmse 0.136 falls 0%
+[Mon 10:05:40] IDLE  nothing in the plan fits before the deadline; checking again every 5 min
+[Mon 10:06:07] STOPPED by hand (user: finish early), queue done

@@ -1,0 +1,40 @@
+# Phase-2 plan, re-planned at check-in #2 (Mon 01:27). Previous versions: plan.v1.txt, plan.v2.txt.
+# Mon 09:38: user wants to finish by ~10:37. est 40 for v3_no_pose s0 = only starts if it begins by 10:05 (ends ~10:33); the rest on hold.
+# est_min kind name seed [ENV=VALUE ...] config [train.py args]. Done = runs/<name>_s<seed>_*/eval/default.json exists.
+# Measured: v3-type job 28 min, base quick 19 min.
+#
+# Terrain attempt 3. Attempts 1 (8192 envs) and 2 (4096 envs, got to 225M of 400M) died with Warp
+# "Failed to allocate 83 MB": JAX's growing allocator takes the GPU memory Warp's collision code needs.
+# Now JAX gets a fixed 60% of the GPU up front and cannot grow into the rest.
+#HOLD 75 terrain go1_cat_terrain 1 XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 configs/cat_terrain.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16
+#
+# v3_no_clearance (2 seeds) lost most of the cat walk: 3rd seed to confirm
+28 full v3_no_clearance 2 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0
+# feet_overlap row of the v3 ablation table = Fernanda's v2, which has only 1 seed
+28 full go1_catwalk_v2  1 configs/cat_walk_v2.yaml
+28 full go1_catwalk_v2  2 configs/cat_walk_v2.yaml
+#
+# Terrain block: ON HOLD. Attempt 3 (JAX capped at 60%) crashed at the same step (225M) as attempt 2: Warp's own
+# memory grows (83 MB collision buffer allocated every step). Needs a Warp memory-pool fix in train.py (user decision).
+#HOLD 75 terrain go1_cat_terrain_no_cat           0 XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 configs/experiments/terrain_no_cat.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16
+#HOLD 75 terrain go1_cat_terrain_no_curriculum    0 XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 configs/experiments/terrain_no_curriculum.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16
+#HOLD 75 terrain go1_cat_terrain_no_dr            0 XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 configs/experiments/terrain_no_dr.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16
+#HOLD 75 terrain go1_cat_terrain_no_leg_collision 0 XLA_PYTHON_CLIENT_PREALLOCATE=true XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 configs/experiments/terrain_no_leg_collision.yaml --set ppo.num_envs=4096 ppo.num_minibatches=16
+#
+# Filler (re-planned at the 03:13 extra check-in): more v3 reward ablations + a same-GPU v3 control.
+28 full v3_no_energy 0 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0
+28 full v3_no_energy 1 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0
+28 full v3_no_energy 2 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.energy=0.0
+28 full v3_no_clearance 3 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_clearance=0.0
+28 full go1_catwalk_v2  3 configs/cat_walk_v2.yaml
+# Control: v3 itself on this GPU (Fernanda's 3 seeds ran on Kaggle; GPU/run nondeterminism check)
+28 full v3_local 0 configs/cat_walk_v3.yaml
+28 full v3_local 1 configs/cat_walk_v3.yaml
+28 full v3_local 2 configs/cat_walk_v3.yaml
+# Base ablations that mattered (pose hurt, feet_air_time slightly): do they matter for the cat walk?
+#HOLD 40 full v3_no_pose          0 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.pose=0.0
+#HOLD 28 full v3_no_feet_air_time 0 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0
+#HOLD 28 full v3_no_pose          1 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.pose=0.0
+#HOLD 28 full v3_no_feet_air_time 1 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0
+#HOLD 28 full v3_no_pose          2 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.pose=0.0
+#HOLD 28 full v3_no_feet_air_time 2 configs/cat_walk_v3.yaml --set env.overrides.reward_config.scales.feet_air_time=0.0
