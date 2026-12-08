@@ -4,6 +4,8 @@
   python scripts/kaggle_run.py launch --name check --config configs/cat_walk_v2.yaml --quick   # smoke test
   python scripts/kaggle_run.py launch --name x --config configs/cat_walk.yaml --no-wait \
       --set env.overrides.reward_config.scales.direct_register=10.0
+  python scripts/kaggle_run.py launch --name v3-lat --config configs/cat_walk_v3.yaml \
+      --eval-run runs/go1_catwalk_v3_s0_x runs/go1_catwalk_v3_s1_y   # no training: latency tests of these runs
   python scripts/kaggle_run.py package        # only build the zip (no Kaggle account needed)
   python scripts/kaggle_run.py status | wait | fetch --name catwalk-v2
 
@@ -36,6 +38,7 @@ STATE_DIR = ROOT / "runs" / "kaggle"          # git-ignored
 DEFAULT_DATASET = "quadrucat-code"            # created (private) when no quadrucat dataset exists
 SECRET_NAMES = {"kaggle.json", "access_token", ".env", "credentials.json"}
 DONE_STATES = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
+EVAL_RUN_FILES = ("config.yaml", "params.pkl", "env_config.json", "algo_params.json")   # enough to evaluate a run
 
 
 # ---------------- packaging ----------------
@@ -49,9 +52,15 @@ def repo_files(root: pathlib.Path = ROOT) -> list[str]:
             and not (n.startswith(".") and "/" in n)]   # local tool folders (.vscode/ etc.)
 
 
-def build_package(out_zip: pathlib.Path, root: pathlib.Path = ROOT) -> str:
-    """Write quadrucat.zip and return its code version (hash of the packaged content)."""
+def build_package(out_zip: pathlib.Path, root: pathlib.Path = ROOT, eval_runs: tuple[str, ...] = ()) -> str:
+    """Write quadrucat.zip and return its code version (hash of the packaged content).
+
+    eval_runs: run folders (runs/<name>) whose config and parameters are packaged too, to evaluate them."""
     files = {n: (root / n).read_bytes() for n in repo_files(root)}
+    for run in eval_runs:
+        for f in EVAL_RUN_FILES:
+            if (root / run / f).is_file():
+                files[f"{run}/{f}"] = (root / run / f).read_bytes()
     digest = hashlib.sha256()
     for name, data in files.items():
         if pathlib.PurePosixPath(name).suffix in {".py", ".sh", ".yaml", ".toml", ".txt", ".md", ".ipynb"}:
@@ -264,6 +273,8 @@ def main() -> None:
     p.add_argument("--dataset", help="dataset slug (default: your only quadrucat* dataset, or a new one)")
     p.add_argument("--accelerator", default="NvidiaTeslaT4", help="Kaggle machine shape (T4 x2)")
     p.add_argument("--no-wait", action="store_true")
+    p.add_argument("--eval-run", nargs="+", default=[], metavar="runs/<name>",
+                   help="package these trained runs and only run the latency stress test on them (no training)")
     p = sub.add_parser("package", help="only build the zip")
     p.add_argument("--out", default=str(STATE_DIR / "quadrucat.zip"))
     for c in ("status", "wait", "fetch"):
@@ -281,6 +292,10 @@ def main() -> None:
         for c in args.config:
             if pathlib.PurePath(c).is_absolute() or not (ROOT / c).is_file():
                 sys.exit(f"--config must be a path inside the repo: {c}")
+        args.eval_run = [r.replace("\\", "/").rstrip("/") for r in args.eval_run]
+        for r in args.eval_run:
+            if not re.fullmatch(r"runs/[\w.\-]+", r) or not (ROOT / r / "params.pkl").is_file():
+                sys.exit(f"--eval-run must be runs/<name> with a params.pkl: {r}")
         for s in args.set:
             if not re.fullmatch(r"[\w.]+=[\w.,+\-\[\]]+", s):
                 sys.exit(f"--set value not supported (no spaces or quotes): {s}")
@@ -299,12 +314,13 @@ def main() -> None:
     else:
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         zip_path = STATE_DIR / "quadrucat.zip"
-        version = build_package(zip_path)
+        version = build_package(zip_path, eval_runs=tuple(args.eval_run))
         dataset, exists = find_dataset(api, user, args.dataset)
         upload_dataset(api, dataset, exists, version, zip_path, f"code {version}")
         params = {"QUICK": args.quick, "CONFIG_FILES": [c.replace("\\", "/") for c in args.config],
                   "EXPECTED_CODE": version, "SEED": args.seed, "NUM_ENVS": args.num_envs,
-                  "EXTRA_SET": " ".join(args.set), "NOTES": args.notes}
+                  "EXTRA_SET": " ".join(args.set), "NOTES": args.notes,
+                  "EVAL_RUNS": args.eval_run}
         nb = render_notebook(json.loads(NOTEBOOK.read_text(encoding="utf-8")), params)
         push_kernel(api, user, args.name, dataset, nb, args.accelerator)
         (STATE_DIR / f"{args.name}.json").write_text(json.dumps(params | {"dataset": dataset}, indent=2))
