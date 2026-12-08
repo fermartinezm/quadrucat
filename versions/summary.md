@@ -13,6 +13,7 @@ One folder per policy version: `mujoco/` and `gazebo/` hold the evaluation resul
 | [v1_500m](v1_500m/report.md) | cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8) | 3 | 22 ± 11% | 18.6 ± 0.6 | – | – | – |
 | [v3_local](v3_local/report.md) | cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.2 | – | – | – |
 | [v3_no_register](v3_no_register/report.md) | v3 ablation: direct_register = 0 | 3 | 0 ± 0% | 18.4 ± 1.6 | – | – | – |
+| [v3_no_register_kaggle](v3_no_register_kaggle/report.md) | v3 ablation direct_register = 0, Kaggle T4, seed 0 (reproducibility check of laptop s0; configs/experiments/cat_walk_v3_no_register.yaml) | 1 | 0% | 18.5 | – | – | – |
 | [v3_no_three_foot](v3_no_three_foot/report.md) | v3 ablation: three_foot_support = 0 | 4 | 0 ± 0% | 4.5 ± 6.5 | – | – | – |
 | [v3_no_track_width](v3_no_track_width/report.md) | v3 ablation: foot_track_width = 0 | 3 | 0 ± 0% | 0.9 ± 0.1 | – | – | – |
 | [v3_no_clearance](v3_no_clearance/report.md) | v3 ablation: feet_clearance = 0 | 4 | 0 ± 0% | 16.1 ± 6.8 | – | – | – |

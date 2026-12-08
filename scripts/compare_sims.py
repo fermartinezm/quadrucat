@@ -42,7 +42,10 @@ VERSIONS = {
     "go1_catwalk_500m": ("v1_500m", "cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8)"),
     "v3_local": ("v3_local", "cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml)"),
     "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
-    "v3_no_three_foot": ("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
+    "go1_catwalk_v3_no_register": ("v3_no_register_kaggle",
+                                   "v3 ablation direct_register = 0, Kaggle T4, seed 0 (reproducibility check of laptop s0; "
+                                   "configs/experiments/cat_walk_v3_no_register.yaml)"),
+    "v3_no_three_foot":("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
     "v3_no_track_width": ("v3_no_track_width", "v3 ablation: foot_track_width = 0"),
     "v3_no_clearance": ("v3_no_clearance", "v3 ablation: feet_clearance = 0"),
     "v3_no_energy": ("v3_no_energy", "v3 ablation: energy = 0"),
