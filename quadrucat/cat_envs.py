@@ -95,6 +95,15 @@ def feet_overlap_cost(feet, margin):
     return jp.sum(jp.clip(1.0 - d / margin, 0.0, 1.0))
 
 
+def delay_action(buffer, action, k):
+    """Push `action` into the latency buffer (row 0 = newest) and return (new buffer, row k).
+
+    buffer: [max_k + 1, n_act]; k = 0 returns `action` itself.
+    """
+    buffer = jp.concatenate([action[None], buffer[:-1]], axis=0)
+    return buffer, buffer[k]
+
+
 def update_front_print(front_print_xy, valid, front_xy, front_contact):
     """Front footprint = position of the front foot while it is on the ground.
 
@@ -167,6 +176,11 @@ def catwalk_default_config() -> config_dict.ConfigDict:
     r.register_hit_tol = 0.05      # [m] a touchdown closer than this counts as a "hit" (metric only)
     r.foot_track_halfwidth = 0.13  # [m] target |y| of stance feet in the body frame (Go1 default ~0.13)
     cfg.forward_prob = 0.0              # prob. of turning a sampled command with vx < 0 into vx > 0
+    # Action latency: each episode draws k in [min, max] control steps and the motors receive the
+    # action of k steps ago (k = 1 is 20 ms at ctrl_dt = 0.02). The observation keeps the action the
+    # policy sent (`last_act`), as on the robot. max = 0 (default) leaves the env untouched.
+    cfg.action_latency_steps_min = 0
+    cfg.action_latency_steps_max = 0
     cfg.register_in_privileged = True   # critic sees hind-to-print vectors (actor never does)
     return cfg
 
@@ -204,6 +218,12 @@ def _catwalk_class():
             info["print_valid"] = jp.zeros(2, dtype=bool)
             info["register_dist"] = jp.zeros(2)
             info["hind_touchdown"] = jp.zeros(2)
+            kmax = self._config.action_latency_steps_max
+            if kmax > 0:   # zero action = default pose while the buffer fills
+                kmin = min(self._config.action_latency_steps_min, kmax)
+                info["act_buf"] = jp.zeros((kmax + 1, self.action_size))
+                info["act_delay"] = jax.random.randint(jax.random.fold_in(rng, 11), (), kmin, kmax + 1)
+                info["act_cmd"] = jp.zeros(self.action_size)
             metrics = dict(state.metrics)
             metrics["hind_touchdowns"] = jp.zeros(())
             metrics["register_hits"] = jp.zeros(())
@@ -211,7 +231,13 @@ def _catwalk_class():
             return state.replace(obs=obs, info=info, metrics=metrics)
 
         def step(self, state, action):
-            state = super().step(state, action)
+            if self._config.action_latency_steps_max > 0:
+                buf, applied = delay_action(state.info["act_buf"], action, state.info["act_delay"])
+                state.info["act_buf"], state.info["act_cmd"] = buf, action
+                state = super().step(state, applied)
+                state.info["last_act"] = action    # obs and action_rate see what the policy sent
+            else:
+                state = super().step(state, action)
             state.metrics["hind_touchdowns"] = jp.sum(state.info["hind_touchdown"])
             tol = self._config.reward_config.register_hit_tol
             state.metrics["register_hits"] = jp.sum(
@@ -235,6 +261,8 @@ def _catwalk_class():
             return {**obs, "privileged_state": jp.concatenate([obs["privileged_state"], extra])}
 
         def _get_reward(self, data, action, info, metrics, done, first_contact, contact):
+            if "act_cmd" in info:   # with latency: smoothness terms use the commanded action
+                action = info["act_cmd"]
             rewards = super()._get_reward(data, action, info, metrics, done, first_contact, contact)
             rc = self._config.reward_config
             cmd = info["command"]

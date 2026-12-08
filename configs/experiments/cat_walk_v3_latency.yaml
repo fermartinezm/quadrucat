@@ -1,0 +1,10 @@
+# v3 + action latency in training: each episode the motors get the action of k control steps ago,
+# k uniform in {0, 1, 2} (0-40 ms at ctrl_dt = 0.02 s). Only change vs the v3 baseline.
+# Why: v3 falls in 44 ± 39% of the Gazebo runs where the PD torques arrive late over ROS
+# (0% when the same nodes keep up at 1/4 speed), and the training env has no latency at all.
+base: ../cat_walk_v3.yaml
+experiment_name: go1_catwalk_v3_latency
+env:
+  overrides:
+    action_latency_steps_min: 0
+    action_latency_steps_max: 2

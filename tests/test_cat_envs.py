@@ -130,6 +130,37 @@ def test_catwalk_register_bookkeeping():
             np.testing.assert_allclose(np.array(state.info["front_print"])[i], feet[i, :2], atol=1e-6)
 
 
+def test_delay_action_buffer():
+    buf = jp.zeros((3, 2))
+    out = []
+    for t in range(1, 5):
+        buf, a = cat_envs.delay_action(buf, jp.full(2, float(t)), 2)
+        out.append(float(a[0]))
+    assert out == [0.0, 0.0, 1.0, 2.0]          # 2 steps late, zeros (default pose) first
+    _, a = cat_envs.delay_action(buf, jp.full(2, 9.0), 0)
+    assert float(a[0]) == 9.0
+
+
+def test_catwalk_action_latency():
+    """latency 0 = no extra state; latency k = the physics of the undelayed env shifted by k steps."""
+    assert "act_buf" not in jax.jit(_env("Go1CatWalk").reset)(jax.random.PRNGKey(0)).info
+    k = 2
+    late = _env("Go1CatWalk", action_latency_steps_min=k, action_latency_steps_max=k)
+    ref = _env("Go1CatWalk")
+    s1, s2 = jax.jit(late.reset)(jax.random.PRNGKey(3)), jax.jit(ref.reset)(jax.random.PRNGKey(3))
+    assert int(s1.info["act_delay"]) == k
+    st1, st2 = jax.jit(late.step), jax.jit(ref.step)
+    rng = np.random.default_rng(0)
+    acts = [jp.array(rng.uniform(-0.5, 0.5, 12), dtype=jp.float32) for _ in range(30)]
+    zero = jp.zeros(12)
+    for t, a in enumerate(acts):
+        s1 = st1(s1, a)
+        s2 = st2(s2, acts[t - k] if t >= k else zero)
+        np.testing.assert_allclose(s1.data.qpos, s2.data.qpos, atol=1e-5)
+        np.testing.assert_allclose(np.array(s1.info["last_act"]), np.array(a))   # obs keeps the sent action
+    np.testing.assert_allclose(s1.obs["state"][:33], s2.obs["state"][:33], atol=1e-4)
+
+
 def test_wide_kernel_and_stride_weight():
     hind, prints = jp.array([[0.24, 0.0], [0.0, 0.0]]), jp.zeros((2, 2))
     td = jp.array([1.0, 0.0])

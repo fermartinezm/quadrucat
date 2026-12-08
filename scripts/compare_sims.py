@@ -42,6 +42,8 @@ VERSIONS = {
     "go1_catwalk_500m": ("v1_500m", "cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8)"),
     "v3_local": ("v3_local", "cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml)"),
     "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
+    "go1_catwalk_v3_latency": ("v3_latency", "v3 + random action latency of 0-40 ms in training "
+                               "(experiments/cat_walk_v3_latency.yaml)"),
     "v3_no_three_foot": ("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
     "v3_no_track_width": ("v3_no_track_width", "v3 ablation: foot_track_width = 0"),
     "v3_no_clearance": ("v3_no_clearance", "v3 ablation: feet_clearance = 0"),
@@ -83,6 +85,13 @@ PUSH_CONDITIONS = [
     ("Gazebo", "gazebo", ["gazebo_pd_pushes"]),
     ("Gazebo, PD over ROS", "gazebo", ["gazebo_pushes"]),
     ("Gazebo, PD over ROS, 1/4 speed", "gazebo", ["gazebo_pushes_slow"]),
+]
+# Action latency stress test (evaluate_cat.py --tag lat<k>: motors get the action of k control steps ago)
+LATENCY_CONDITIONS = [
+    ("no latency", "mujoco", ["eval_cat_default"]),
+    ("20 ms (1 step)", "mujoco", ["eval_cat_lat1"]),
+    ("40 ms (2 steps)", "mujoco", ["eval_cat_lat2"]),
+    ("60 ms (3 steps)", "mujoco", ["eval_cat_lat3"]),
 ]
 GAZEBO_NOTE = (
     "'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, "
@@ -193,6 +202,9 @@ def build_report(version: str, root: pathlib.Path) -> str | None:
     if any(n_seeds(c) for c in PUSH_CONDITIONS):
         lines += ["", "## Random pushes (Playground pert_config: kicks up to 3 m/s every 1-3 s)", ""]
         lines += table(PUSH_CONDITIONS)
+    if any(n_seeds(c) for c in LATENCY_CONDITIONS[1:]):
+        lines += ["", "## Action latency, MuJoCo MJX, no pushes (motors get the action of k control steps ago)", ""]
+        lines += table(LATENCY_CONDITIONS)
     lines += _terrain_section(vdir, seeds) + _fall_section(vdir, seeds)
     ff = [[v for s in seeds if (v := _value(vdir, "mujoco", s, ["eval_cat_footfalls"], k)) is not None] for k, *_ in FOOTFALLS]
     if any(ff):
