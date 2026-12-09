@@ -7,13 +7,13 @@ One folder per policy version: `mujoco/` and `gazebo/` hold the evaluation resul
 | [base](base/report.md) | Go1 velocity tracking (configs/base.yaml) | 3 | 0 ± 0% | 20.8 ± 1.3 | 0% | – | – |
 | [v1](v1/report.md) | cat walk v1 (configs/cat_walk.yaml) | 1 | 36% | 19.6 | – | – | – |
 | [v2](v2/report.md) | cat walk v2 (configs/cat_walk_v2.yaml) | 4 | 0 ± 0% | 0.8 ± 0.1 | – | – | – |
-| [v3](v3/report.md) | cat walk v3, the cat walk baseline (configs/cat_walk_v3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.1 | 0 ± 0% | 45% | 42% |
+| [v3](v3/report.md) | cat walk v3, the previous cat walk baseline (configs/cat_walk_v3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.1 | 0 ± 0% | 45% | 42% |
 | [terrain](terrain/report.md) | cat walk on rough ground, stairs, drops and beams (configs/cat_terrain.yaml) | 1 | 0% | 0.9 | – | 62% | 60% |
 | [terrain_blind](terrain_blind/report.md) | terrain ablation: no height scan (experiments/terrain_blind.yaml) | 1 | 0% | 0.9 | – | 61% | 60% |
 | [v1_500m](v1_500m/report.md) | cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8) | 3 | 22 ± 11% | 18.6 ± 0.6 | – | – | – |
 | [v3_local](v3_local/report.md) | cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.2 | – | – | – |
 | [v3_no_register](v3_no_register/report.md) | v3 ablation: direct_register = 0 | 3 | 0 ± 0% | 18.4 ± 1.6 | – | – | – |
-| [v3_latency](v3_latency/report.md) | v3 + random action latency of 0-40 ms in training (experiments/cat_walk_v3_latency.yaml) | 3 | 0 ± 0% | 1.1 ± 0.1 | – | – | – |
+| [v3_latency](v3_latency/report.md) | cat walk baseline since 2026-12-09: v3 + random action latency of 0-40 ms in training (experiments/cat_walk_v3_latency.yaml) | 3 | 0 ± 0% | 1.1 ± 0.1 | – | – | – |
 | [v3_no_three_foot](v3_no_three_foot/report.md) | v3 ablation: three_foot_support = 0 | 4 | 0 ± 0% | 4.5 ± 6.5 | – | – | – |
 | [v3_no_track_width](v3_no_track_width/report.md) | v3 ablation: foot_track_width = 0 | 3 | 0 ± 0% | 0.9 ± 0.1 | – | – | – |
 | [v3_no_clearance](v3_no_clearance/report.md) | v3 ablation: feet_clearance = 0 | 4 | 0 ± 0% | 16.1 ± 6.8 | – | – | – |
