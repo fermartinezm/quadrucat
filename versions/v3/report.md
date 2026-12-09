@@ -26,6 +26,17 @@ Seeds: 0, 1, 2. Mean ± std over the seeds that have each result; '–' = not ru
 | 3 feet on the ground | 78 ± 2% | 82 ± 4% | 81 ± 3% | 79 ± 3% |
 | duty factor | 0.67 ± 0.03 | 0.69 ± 0.03 | 0.69 ± 0.03 | 0.68 ± 0.03 |
 
+## Action latency, MuJoCo MJX, no pushes (motors get the action of k control steps ago)
+
+| metric | no latency (n=3) | 20 ms (1 step) (n=3) | 40 ms (2 steps) (n=3) | 60 ms (3 steps) (n=3) |
+|---|---|---|---|---|
+| falls | 0 ± 0% | 3 ± 5% | 93 ± 2% | 100 ± 0% |
+| lin. vel. error [m/s] | 0.102 ± 0.006 | 0.134 ± 0.024 | 0.327 ± 0.066 | 0.599 ± 0.055 |
+| register error [cm] | 0.9 ± 0.1 | 2.3 ± 0.2 | 18.0 ± 1.2 | 24.2 ± 0.6 |
+| register hits < 5 cm | 94 ± 3% | 73 ± 8% | 26 ± 6% | 3 ± 1% |
+| 3 feet on the ground | 80 ± 2% | 67 ± 4% | 26 ± 7% | 12 ± 1% |
+| duty factor | 0.67 ± 0.03 | 0.65 ± 0.03 | 0.45 ± 0.04 | 0.35 ± 0.01 |
+
 ## Terrain crossing, Gazebo (n=1): success rate (falls)
 
 Cross a 4 m tile at 0.4 m/s from edge to edge (`scripts/evaluate_terrain.py`).
