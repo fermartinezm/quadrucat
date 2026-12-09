@@ -40,11 +40,16 @@ Base code ready, no real policy trained yet.
 ## Cat mode
 
 Two extra tasks (see [EXPERIMENTS.md](EXPERIMENTS.md) §5-6):
-- **`configs/cat_walk_v3.yaml` (cat walk baseline)**: cat-like walk with *direct register* (each hind
-  foot lands where the same-side front foot stepped), 3-foot support, a narrow track, pushes during
-  training and no overlapping feet. Over 3 seeds: 0% falls under pushes, 94% clean register hits,
-  0.9 cm median register error. `configs/cat_walk.yaml` (v1) and `cat_walk_v2.yaml` are kept as the
-  earlier steps (EXPERIMENTS.md §5). Same observation as the base policy, so it deploys the same way.
+- **`configs/experiments/cat_walk_v3_latency.yaml` (cat walk baseline, since 2026-12-09)**: cat-like
+  walk with *direct register* (each hind foot lands where the same-side front foot stepped), 3-foot
+  support, a narrow track, pushes during training, no overlapping feet, and a random action delay of
+  0-40 ms during training. Over 3 seeds: 0% falls under pushes, 94% register hits, 1.1 cm median
+  register error, and no falls with up to 60 ms of delay. New experiments start from this config and
+  change one thing.
+- `configs/cat_walk_v3.yaml` (v3) is the previous baseline: the same walk without the delay in training.
+  It falls in 93% of the episodes when the motors get the action 40 ms late (EXPERIMENTS.md §5).
+  `configs/cat_walk.yaml` (v1) and `cat_walk_v2.yaml` are the earlier steps. All of them use the same
+  observation as the base policy, so they deploy the same way.
 - **`configs/cat_fall.yaml`**: dropped from a height with a random orientation, the robot must land
   on its feet and stand up. Limited by the hardware: no spine and no tail.
 

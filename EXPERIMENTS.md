@@ -199,6 +199,29 @@ closer than one diameter: possible only because the feet-only model has no foot-
 `cat_walk_v3.yaml` adds `feet_overlap` (penalty below 7 cm), which removes it at a small cost in hits and
 tracking. Still to check: more seeds, and 12% of v3 touchdowns come after a swing of <= 2 steps (contact chatter).
 
+### Cat walk with action delay (`configs/experiments/cat_walk_v3_latency.yaml`): the baseline since 2026-12-09
+
+v3 fell in 44 ± 39% of the Gazebo runs where the PD torques arrive late over ROS (0% when the same nodes keep
+up at 1/4 speed), and the training env had no delay at all. `v3_latency` = v3 + one change: each training
+episode the motors get the action of k control steps ago, k in {0, 1, 2} (0-40 ms at 50 Hz;
+`env.overrides.action_latency_steps_min/max`, default 0 = no delay). The observation keeps the action the
+policy sent, as on the robot. Delay stress test: `evaluate_cat.py --tag lat<k>` with min = max = k (the Kaggle
+notebook runs k = 1, 2, 3 on every cat walk run; `kaggle_run.py --eval-run` does it for already trained runs).
+
+MuJoCo MJX, no pushes, 3 seeds each (mean): falls / register hits / register error / lin. vel. error.
+
+| delay | v3 | v3_latency |
+|---|---|---|
+| 0 ms | 0% / 94% / 0.9 cm / 0.102 | 0% / 94% / 1.1 cm / 0.106 |
+| 20 ms | 3% / 73% / 2.3 cm / 0.134 | 0% / 94% / 1.0 cm / 0.108 |
+| 40 ms | 93% / 26% / 18.0 cm / 0.327 | 0% / 94% / 1.2 cm / 0.108 |
+| 60 ms (not trained) | 100% / 3% / 24.2 cm / 0.599 | 0% / 86% / 1.4 cm / 0.114 |
+
+Without delay the gait is the same (3 feet down 80 vs 76%, duty factor 0.67 vs 0.66, 0% falls with pushes,
+no overlapping feet); the cost is a little tracking (+0.004 m/s, +0.02 m/s with pushes). So v3_latency is
+the cat walk baseline: experiments start from it and change one thing. Still to do: Gazebo with the PD over
+ROS. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md` (delay table).
+
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
 **Task.** `Go1CatFall` extends Playground's `Go1Getup`: at reset the robot is released at a
