@@ -218,9 +218,25 @@ MuJoCo MJX, no pushes, 3 seeds each (mean): falls / register hits / register err
 | 60 ms (not trained) | 100% / 3% / 24.2 cm / 0.599 | 0% / 86% / 1.4 cm / 0.114 |
 
 Without delay the gait is the same (3 feet down 80 vs 76%, duty factor 0.67 vs 0.66, 0% falls with pushes,
-no overlapping feet); the cost is a little tracking (+0.004 m/s, +0.02 m/s with pushes). So v3_latency is
-the cat walk baseline: experiments start from it and change one thing. Still to do: Gazebo with the PD over
-ROS. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md` (delay table).
+no overlapping feet); the cost is a little tracking (+0.004 m/s, +0.014 m/s with pushes). So v3_latency is
+the cat walk baseline: experiments start from it and change one thing.
+
+**Gazebo (2026-12-10).** No artificial delay, only the real lag of the PD over ROS. That lag depends on the load
+of the PC, so v3 was run again the same day, alternating with v3_latency (both at about 0.5x real time). Mean of
+3 seeds, 3 repetitions each; falls = share of the 20 s commands (after a fall the remaining ones count too).
+
+| PD over ROS, full speed | v3 (same day) | v3_latency |
+|---|---|---|
+| falls, no pushes (runs with a fall) | 58% (6 of 9) | 0% (0 of 9) |
+| falls, pushes (runs with a fall) | 69% (7 of 9) | 6% (1 of 9) |
+| register hits, no pushes | 8% | 91% |
+| register error, no pushes | 34.3 cm | 2.0 cm |
+| lin. vel. error, no pushes | 0.151 m/s | 0.104 m/s |
+
+When the lag is absent v3 is still more precise: register hits 98 vs 82% (error 1.9 vs 2.9 cm) with the PD inside
+Gazebo, 100 vs 83% at 1/4 speed, 0% falls for both (these v3 numbers are from 2026-11-27). Runs where the robot was
+not upright when the policy started (bad start-up) were repeated, for both policies. Possible next step: recover
+that precision. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md`.
 
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
