@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Resume after the reboot that loads the new NVIDIA driver (written with Claude, 2026-12-07).
+# Resume after the reboot that loads the new NVIDIA driver (2026-12-07).
 # At ~06:30 unattended-upgrades replaced the driver libraries (580.178 -> 580.196) while the old kernel
 # module kept running: the GPU was unusable until a reboot, and the phase-2 queue stopped itself.
 #   1. evaluates v3_local seed 1, which had finished training (params.pkl saved) when the driver changed

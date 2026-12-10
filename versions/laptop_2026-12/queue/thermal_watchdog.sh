@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thermal watchdog for the overnight queue (written with Claude, 2026-12-06).
+# Thermal watchdog for the overnight queue (2026-12-06).
 #
 # Every 10 s it reads the GPU temperature (nvidia-smi) and the CPU temperature (k10temp Tctl,
 # AMD Ryzen 9 7940HS, rated up to 100 C). If one stays too hot for a while, it PAUSES the whole

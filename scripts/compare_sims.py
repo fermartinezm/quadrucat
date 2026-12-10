@@ -222,6 +222,8 @@ def build_report(version: str, root: pathlib.Path) -> str | None:
         lines += ["", "No Gazebo result yet: run the policy in Gazebo, then "
                   "`python scripts/analyze_gazebo_log.py <csv> --run-dir runs/<run> --tag gazebo` and "
                   "`python scripts/compare_sims.py collect runs/<run>`."]
+    if (vdir / "presentation" / "slides.md").exists():
+        lines += ["", "Figures, data and slide text: [presentation/slides.md](presentation/slides.md)"]
     runs = sorted(p.read_text().strip() for p in vdir.glob("mujoco/s*/run.txt"))
     if runs:
         lines += ["", "Runs: " + ", ".join(f"`{r}`" for r in runs)]

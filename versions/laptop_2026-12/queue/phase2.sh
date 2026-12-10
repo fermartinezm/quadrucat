@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase-2 queue (written with Claude, 2026-12-06). Waits for runs/_queue/followup.sh to finish, then
+# Phase-2 queue (2026-12-06). Waits for runs/_queue/followup.sh to finish, then
 # trains until the deadline (Mon 2026-12-07 10:45, so the laptop is free at 11:00).
 #
 # The jobs live in runs/_queue/plan.txt, one per line, re-read before every job: the plan can be

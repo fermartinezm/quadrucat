@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Overnight training queue, Sat 5 -> Sun 6 Dec 2026 (written with Claude).
+# Overnight training queue, Sat 5 -> Sun 6 Dec 2026.
 #
 # One training run at a time (the GPU is already at 100% with one run, and running two at once
 # would also distort the wall-clock numbers used for PPO vs SAC). After each run it evaluates it the

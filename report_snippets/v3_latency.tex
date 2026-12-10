@@ -1,0 +1,100 @@
+% Cat walk with action delay (v3_latency). Needs \usepackage{graphicx,booktabs}.
+% Upload the PNGs of versions/v3_latency/presentation/ to figures/ in Overleaf (or change the paths).
+\subsection{Robustness to action delay}
+\label{sec:action-delay}
+
+\paragraph{Motivation.}
+The cat walk policy \texttt{v3} does not fall in MuJoCo, but it does in Gazebo when the PD torques are sent over
+ROS~2. When the same nodes keep up with the simulation (1/4 speed), or when the PD loop runs inside Gazebo, it
+does not fall. The difference is the lag between the policy and the motors, which the training environment did
+not model.
+
+\paragraph{Method.}
+We changed one thing with respect to \texttt{v3}. Each parallel environment draws a delay
+$k \sim \mathcal{U}\{0, 1, 2\}$ control steps, and the motors receive the action
+\begin{equation}
+  a^{\mathrm{motor}}_t = a_{t-k}, \qquad k \in \{0, 1, 2\},
+\end{equation}
+that is, 0--40\,ms at the control rate of 50\,Hz. The observation and the action-rate penalty keep the action that
+the policy sent, as on the real robot. The reward, the network and the training steps are those of \texttt{v3}. We
+trained three seeds and evaluated them (i) in MuJoCo with a fixed delay of 0, 20, 40 and 60\,ms, the last one
+outside the training range, and (ii) in Gazebo with the PD over ROS and no artificial delay. In Gazebo each seed
+does three runs of four 20\,s commands. The lag depends on the load of the computer, so we ran \texttt{v3} again on
+the same day, alternating both policies. The runs where the robot was not upright when the policy started were
+repeated, for both policies.
+
+\paragraph{Results.}
+\begin{table}[htbp]
+  \centering
+  \caption{Fixed action delay in MuJoCo, without pushes (mean of 3 seeds). A register hit is a hind foot that lands
+    less than 5\,cm from the print of the front foot of the same side.}
+  \label{tab:delay-mujoco}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Falls} & \multicolumn{2}{c}{Register hits} & \multicolumn{2}{c}{Lin.\ vel.\ error [m/s]} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Delay & v3 & v3\_latency & v3 & v3\_latency & v3 & v3\_latency \\
+    \midrule
+    0\,ms  & 0\%   & 0\% & 94\% & 94\% & 0.102 & 0.106 \\
+    20\,ms & 3\%   & 0\% & 73\% & 94\% & 0.134 & 0.108 \\
+    40\,ms & 93\%  & 0\% & 26\% & 94\% & 0.327 & 0.108 \\
+    60\,ms & 100\% & 0\% & 3\%  & 86\% & 0.599 & 0.114 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Gazebo with the PD over ROS, both policies on the same day (3 seeds $\times$ 3 runs). Falls are the share
+    of the 20\,s commands; the robot is not reset, so the commands after a fall also count.}
+  \label{tab:delay-gazebo}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{No pushes} & \multicolumn{2}{c}{Random pushes} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    & v3 & v3\_latency & v3 & v3\_latency \\
+    \midrule
+    Runs with a fall        & 6 of 9 & 0 of 9 & 7 of 9 & 1 of 9 \\
+    Falls (commands)        & 58\%   & 0\%    & 69\%   & 6\%    \\
+    Register hits           & 8\%    & 91\%   & 8\%    & 86\%   \\
+    Register error [cm]     & 34.3   & 2.0    & 34.0   & 2.3    \\
+    Lin.\ vel.\ error [m/s] & 0.151  & 0.104  & 0.167  & 0.163  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/1_mujoco_falls_vs_delay.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/2_mujoco_register_vs_delay.png}
+  \caption{Falls (left) and register hits (right) in MuJoCo as the action delay grows.}
+  \label{fig:delay-mujoco}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/3_gazebo_ros_lag.png}
+  \caption{Gazebo with the real lag of the PD over ROS. Bars: mean of 3 seeds; dots: each seed.}
+  \label{fig:delay-gazebo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/4_without_lag.png}
+  \caption{Conditions without lag: the cost of training with delay.}
+  \label{fig:delay-cost}
+\end{figure}
+
+Table~\ref{tab:delay-mujoco} and Figure~\ref{fig:delay-mujoco} show that \texttt{v3} loses precision with one control step of
+delay and falls with two, while \texttt{v3\_latency} keeps the gait up to 40\,ms and does not fall at 60\,ms. The result
+transfers to Gazebo (Table~\ref{tab:delay-gazebo}, Figure~\ref{fig:delay-gazebo}): without pushes \texttt{v3} falls
+in 6 of 9 runs and \texttt{v3\_latency} in none.
+
+\paragraph{Discussion.}
+The robustness has a cost (Figure~\ref{fig:delay-cost}). In Gazebo without lag \texttt{v3} places the hind feet more
+precisely: 98\% against 82\% register hits with the PD inside Gazebo, and 100\% against 83\% at 1/4 speed. In MuJoCo
+the register is the same (94\%) and the velocity error grows by 0.004\,m/s, or 0.014\,m/s with pushes. A possible
+explanation, which we did not test, is that the policy cannot observe the delay and so learns one compromise for all
+of them. Two limits apply: there are only three seeds per policy, with a large spread between the \texttt{v3} seeds
+in Gazebo, and the Gazebo results of \texttt{v3} without lag come from an earlier day. We keep \texttt{v3\_latency}
+as the cat walk baseline.

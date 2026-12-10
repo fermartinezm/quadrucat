@@ -201,7 +201,7 @@ tracking. Still to check: more seeds, and 12% of v3 touchdowns come after a swin
 
 ### Cat walk with action delay (`configs/experiments/cat_walk_v3_latency.yaml`): the baseline since 2026-12-09
 
-v3 fell in 44 ± 39% of the Gazebo runs where the PD torques arrive late over ROS (0% when the same nodes keep
+v3 fell in 44 ± 39% of the Gazebo commands where the PD torques arrive late over ROS (0% when the same nodes keep
 up at 1/4 speed), and the training env had no delay at all. `v3_latency` = v3 + one change: each training
 episode the motors get the action of k control steps ago, k in {0, 1, 2} (0-40 ms at 50 Hz;
 `env.overrides.action_latency_steps_min/max`, default 0 = no delay). The observation keeps the action the
@@ -236,7 +236,8 @@ of the PC, so v3 was run again the same day, alternating with v3_latency (both a
 When the lag is absent v3 is still more precise: register hits 98 vs 82% (error 1.9 vs 2.9 cm) with the PD inside
 Gazebo, 100 vs 83% at 1/4 speed, 0% falls for both (these v3 numbers are from 2026-11-27). Runs where the robot was
 not upright when the policy started (bad start-up) were repeated, for both policies. Possible next step: recover
-that precision. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md`.
+that precision. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md`. Figures, CSVs and slide text:
+`versions/v3_latency/presentation/` (`python scripts/plot_latency.py`); report section: `report_snippets/v3_latency.tex`.
 
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
@@ -312,3 +313,4 @@ landing is ~20 steps after release); `action_mode` delta vs default; DR on/off.
 | Date | Run(s) | Change | Hypothesis | Result (lin RMSE / falls / video) | Explanation |
 |---|---|---|---|---|---|
 | | `go1_ppo_base_s{0,1,2}` | none (baseline) | reference | | |
+| 2026-12-10 | `go1_catwalk_v3_latency_s{0,1,2}` | v3 + random action delay of 0-40 ms in training | v3 falls in Gazebo because the torques arrive late, so training with delay should fix it | lin RMSE 0.106 (v3 0.102); falls at 40 ms in MuJoCo 0% (v3 93%); Gazebo, PD over ROS: 0 of 9 runs (v3 6 of 9) | Confirmed. Cost: fewer register hits in Gazebo without lag (82 vs 98%). New baseline |

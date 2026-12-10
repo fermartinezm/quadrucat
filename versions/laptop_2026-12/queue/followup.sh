@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Follow-up queue (written with Claude, 2026-12-06). Waits until runs/_queue/overnight.sh has
+# Follow-up queue (2026-12-06). Waits until runs/_queue/overnight.sh has
 # finished, then fills the GPU until 13:45. What it runs is decided when it starts, from the
 # first queue's results: the reward ablations that changed the policy most get extra seeds first
 # (runs/_queue/rank_ablations.py), then the robustness variants get theirs.

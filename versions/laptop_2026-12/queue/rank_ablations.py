@@ -1,4 +1,4 @@
-"""Rank reward ablations by how much removing the term changed the policy (written with Claude).
+"""Rank reward ablations by how much removing the term changed the policy.
 
 Compares each runs/ablate_<term>_s0_* with the mean of all runs/go1_ppo_base_s*_* runs on
 eval/default.json and eval/pushes.json:

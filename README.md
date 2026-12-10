@@ -34,8 +34,8 @@ Base code ready, no real policy trained yet.
 
 - MuJoCo side (train PPO/SAC, evaluate, video, export, sim2sim in plain MuJoCo): tested end to end with tiny CPU runs.
 - Gazebo side (generated Go1 URDF, world, controllers, launch, policy node, log analysis): written,
-  with the robot model, observation, PD control and metrics checked by tests, but **not yet run in Gazebo**
-  (see [`ros2/README.md`](ros2/README.md)).
+  with the robot model, observation, PD control and metrics checked by tests, and run in Gazebo Harmonic with
+  the cat walk policies (results in [`versions/`](versions/summary.md), setup in [`ros2/README.md`](ros2/README.md)).
 
 ## Cat mode
 
@@ -44,8 +44,9 @@ Two extra tasks (see [EXPERIMENTS.md](EXPERIMENTS.md) §5-6):
   walk with *direct register* (each hind foot lands where the same-side front foot stepped), 3-foot
   support, a narrow track, pushes during training, no overlapping feet, and a random action delay of
   0-40 ms during training. Over 3 seeds: 0% falls under pushes, 94% register hits, 1.1 cm median
-  register error, and no falls with up to 60 ms of delay. New experiments start from this config and
-  change one thing.
+  register error, and no falls with up to 60 ms of delay. In Gazebo with the PD over ROS it falls in 0 of 9
+  runs (v3: 6 of 9). New experiments start from this config and change one thing. Figures, data and slide
+  text: [`versions/v3_latency/presentation/`](versions/v3_latency/presentation/slides.md).
 - `configs/cat_walk_v3.yaml` (v3) is the previous baseline: the same walk without the delay in training.
   It falls in 93% of the episodes when the motors get the action 40 ms late (EXPERIMENTS.md §5).
   `configs/cat_walk.yaml` (v1) and `cat_walk_v2.yaml` are the earlier steps. All of them use the same
@@ -70,7 +71,7 @@ configs/          base.yaml, smoke.yaml, cat_walk.yaml, cat_fall.yaml, smoke_cat
 quadrucat/        configs, env construction (+ cat_envs.py: Go1CatWalk, Go1CatFall), Brax networks, and the deployment code shared with ROS2:
                   observation.py (policy input), policy_numpy.py (inference), metrics.py
 scripts/          train.py, evaluate.py, evaluate_cat.py, export_policy.py, sim2sim_mujoco.py, mjcf_to_urdf.py,
-                  analyze_gazebo_log.py, plot_results.py, run_ablations.sh, check_install.py
+                  analyze_gazebo_log.py, plot_results.py, plot_latency.py, run_ablations.sh, check_install.py
 ros2/             quadrucat_deploy ROS2 package (Go1 URDF, Gazebo world, controllers, launch, policy node)
 tests/            unit tests + consistency tests against the training model (need mujoco_playground)
 ```
