@@ -78,12 +78,14 @@ CONDITIONS = [
     ("MuJoCo C (sim2sim)", "mujoco", ["eval_sim2sim_effort"]),
     ("Gazebo", "gazebo", ["gazebo_pd"]),
     ("Gazebo, PD over ROS", "gazebo", ["gazebo"]),
+    ("Gazebo, PD over ROS, rerun 2026-12-10", "gazebo", ["gazebo_rerun"]),
     ("Gazebo, PD over ROS, 1/4 speed", "gazebo", ["gazebo_slow"]),
 ]
 PUSH_CONDITIONS = [
     ("MuJoCo MJX", "mujoco", ["eval_pushes", "eval_cat_pushes"]),
     ("Gazebo", "gazebo", ["gazebo_pd_pushes"]),
     ("Gazebo, PD over ROS", "gazebo", ["gazebo_pushes"]),
+    ("Gazebo, PD over ROS, rerun 2026-12-10", "gazebo", ["gazebo_pushes_rerun"]),
     ("Gazebo, PD over ROS, 1/4 speed", "gazebo", ["gazebo_pushes_slow"]),
 ]
 # Action latency stress test (evaluate_cat.py --tag lat<k>: motors get the action of k control steps ago)
@@ -104,7 +106,9 @@ GAZEBO_NOTE = (
     "repetitions at full speed (1 at 1/4 speed); the robot is not reset between commands, so after a fall the "
     "remaining commands count as falls. Feet count as on the ground when the foot centre is < 2.8 cm high "
     "(forward kinematics), MuJoCo uses its contact sensors, so the gait rows compare close but not "
-    "identical definitions.")
+    "identical definitions. The lag of 'PD over ROS' depends on the load of the PC, so v3 was run again on "
+    "2026-12-10, alternating with v3_latency (both at about 0.5x real time): compare v3_latency with that "
+    "'rerun' column.")
 METRICS = [
     ("fall_rate", "falls", "{:.0%}"),
     ("lin_vel_rmse", "lin. vel. error [m/s]", "{:.3f}"),
