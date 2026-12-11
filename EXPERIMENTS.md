@@ -239,6 +239,32 @@ not upright when the policy started (bad start-up) were repeated, for both polic
 that precision. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md`. Figures, CSVs and slide text:
 `versions/v3_latency/presentation/` (`python scripts/plot_latency.py`); report section: `report_snippets/v3_latency.tex`.
 
+### Cat walk with action history (`configs/experiments/cat_walk_v3_latency_hist3.yaml`)
+
+`v3_latency` + one change: the policy sees its last 3 actions (`env.overrides.action_history_len: 3`, default 1 =
+no change). Without it the observation holds only a_{t-2}; now also a_{t-1} and a_{t-3}, which are the actions the
+motors got in the last step with 0, 1 and 2 steps of delay. Hypothesis: the policy can infer the delay and place
+the feet better. Criterion set before the run: more register hits than v3_latency in Gazebo without lag, and still
+0% falls at 40 ms.
+
+3 seeds each, no pushes. Gazebo on 2026-12-11, both policies alternating, 3 repetitions (1 at 1/4 speed).
+Register hits / lin. vel. error [m/s]:
+
+| condition | v3_latency | v3_latency_hist3 |
+|---|---|---|
+| MuJoCo, no delay | 94% / 0.106 | 94% / 0.101 |
+| MuJoCo, 40 ms | 94% / 0.108 | 93% / 0.104 |
+| MuJoCo, 60 ms (not trained) | 86% / 0.114 | 88% / 0.114 |
+| Gazebo, no lag | 81 ± 8% / 0.082 | 93 ± 9% / 0.092 |
+| Gazebo, PD over ROS | 91 ± 1% / 0.103 | 97 ± 4% / 0.109 |
+| Gazebo, PD over ROS, 1/4 speed | 81 ± 10% / 0.092 | 95 ± 7% / 0.100 |
+
+No falls: 0 of 42 Gazebo runs for each policy (pushes included) and 0% in MuJoCo up to 60 ms. The criterion is met.
+The cost is the velocity error in Gazebo (+0.006 to +0.010 m/s without pushes). With 3 seeds the ranges still
+overlap (Gazebo without lag: 73-89% vs 83-98%). The comparison does not show that the policy really infers the
+delay. Three runs of v3_latency with a bad start-up were repeated. Report: `versions/v3_latency_hist3/report.md`;
+figures and slide text: `versions/v3_latency_hist3/presentation/`.
+
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
 **Task.** `Go1CatFall` extends Playground's `Go1Getup`: at reset the robot is released at a
@@ -314,3 +340,4 @@ landing is ~20 steps after release); `action_mode` delta vs default; DR on/off.
 |---|---|---|---|---|---|
 | | `go1_ppo_base_s{0,1,2}` | none (baseline) | reference | | |
 | 2026-12-10 | `go1_catwalk_v3_latency_s{0,1,2}` | v3 + random action delay of 0-40 ms in training | v3 falls in Gazebo because the torques arrive late, so training with delay should fix it | lin RMSE 0.106 (v3 0.102); falls at 40 ms in MuJoCo 0% (v3 93%); Gazebo, PD over ROS: 0 of 9 runs (v3 6 of 9) | Confirmed. Cost: fewer register hits in Gazebo without lag (82 vs 98%). New baseline |
+| 2026-12-11 | `go1_catwalk_v3_latency_hist3_s{0,1,2}` | v3_latency + the policy sees its last 3 actions | it can infer the delay and place the feet better | Gazebo without lag: register hits 93% (v3_latency 81%), lin RMSE 0.092 (0.082); 0 falls in 42 runs; 0% falls at 40 ms in MuJoCo | Criterion met. Cost: a little velocity tracking in Gazebo |

@@ -4,7 +4,7 @@ Seeds: 0, 1, 2. Mean ± std over the seeds that have each result; '–' = not ru
 
 ## No pushes
 
-| metric | MuJoCo MJX (n=3) | MuJoCo C (sim2sim) (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun 2026-12-10 (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
+| metric | MuJoCo MJX (n=3) | MuJoCo C (sim2sim) (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
 |---|---|---|---|---|---|---|
 | falls | 0 ± 0% | 0 ± 0% | 0 ± 0% | 44 ± 39% | 58 ± 52% | 0 ± 0% |
 | lin. vel. error [m/s] | 0.102 ± 0.006 | 0.099 ± 0.007 | 0.098 ± 0.013 | 0.123 ± 0.004 | 0.151 ± 0.058 | 0.107 ± 0.010 |
@@ -16,7 +16,7 @@ Seeds: 0, 1, 2. Mean ± std over the seeds that have each result; '–' = not ru
 
 ## Random pushes (Playground pert_config: kicks up to 3 m/s every 1-3 s)
 
-| metric | MuJoCo MJX (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun 2026-12-10 (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
+| metric | MuJoCo MJX (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
 |---|---|---|---|---|---|
 | falls | 0 ± 0% | 0 ± 0% | 11 ± 19% | 69 ± 39% | 0 ± 0% |
 | lin. vel. error [m/s] | 0.144 ± 0.004 | 0.153 ± 0.010 | 0.155 ± 0.003 | 0.167 ± 0.071 | 0.187 ± 0.009 |
@@ -58,6 +58,6 @@ Footfalls in MuJoCo MJX (`scripts/analyze_footfalls.py`):
 | stride [m] | 0.27 ± 0.01 |
 | swings of <= 2 steps | 10 ± 2% |
 
-'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, Kd 0.5, torque limits as in training) at every physics step, like the Go1's motor drivers (launch `pd:=gazebo`). The 'PD over ROS' columns instead compute the PD torques in the Python node at 500 Hz and send them through ros2_control. With the physics as fast as the PC allows (0.6-0.8x real time on the WSL laptop) the nodes compete with Gazebo for CPU and those torques arrive late; the '1/4 speed' columns cap the physics (`sim_rate_hz:=250`) so the same nodes keep up, which separates the physics gap from the communication delay. Each Gazebo seed is 3 repetitions at full speed (1 at 1/4 speed); the robot is not reset between commands, so after a fall the remaining commands count as falls. Feet count as on the ground when the foot centre is < 2.8 cm high (forward kinematics), MuJoCo uses its contact sensors, so the gait rows compare close but not identical definitions. The lag of 'PD over ROS' depends on the load of the PC, so v3 was run again on 2026-12-10, alternating with v3_latency (both at about 0.5x real time): compare v3_latency with that 'rerun' column.
+'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, Kd 0.5, torque limits as in training) at every physics step, like the Go1's motor drivers (launch `pd:=gazebo`). The 'PD over ROS' columns instead compute the PD torques in the Python node at 500 Hz and send them through ros2_control. With the physics as fast as the PC allows (0.6-0.8x real time on the WSL laptop) the nodes compete with Gazebo for CPU and those torques arrive late; the '1/4 speed' columns cap the physics (`sim_rate_hz:=250`) so the same nodes keep up, which separates the physics gap from the communication delay. Each Gazebo seed is 3 repetitions at full speed (1 at 1/4 speed); the robot is not reset between commands, so after a fall the remaining commands count as falls. Feet count as on the ground when the foot centre is < 2.8 cm high (forward kinematics), MuJoCo uses its contact sensors, so the gait rows compare close but not identical definitions. The lag of 'PD over ROS' depends on the load of the PC, so a 'rerun' column is the baseline measured again on the day its successor was evaluated, alternating both policies: v3 on 2026-12-10 (compare with v3_latency) and v3_latency on 2026-12-11 (compare with v3_latency_hist3).
 
 Runs: `go1_catwalk_v3_s0_20261125-184938`, `go1_catwalk_v3_s1_20261126-133539`, `go1_catwalk_v3_s2_20261126-133632`

@@ -1,0 +1,13 @@
+version,seed,condition,fall_rate,register_hit_rate,register_err_median,lin_vel_rmse,three_foot_frac,duty_factor,runs,runs_with_fall,real_time_factor
+v3_latency,0,no pushes,0.0,0.9204,0.0206,0.0993,0.7629,0.6759,3,0,0.46
+v3_latency,0,pushes,0.0,0.8576,0.0226,0.159,0.7534,0.6717,3,0,0.49
+v3_latency,1,no pushes,0.0,0.923,0.0194,0.1084,0.7901,0.6721,3,0,0.59
+v3_latency,1,pushes,0.0,0.8829,0.0249,0.1681,0.7766,0.6688,3,0,0.58
+v3_latency,2,no pushes,0.0,0.9013,0.0202,0.1,0.7532,0.6649,3,0,0.49
+v3_latency,2,pushes,0.0,0.8392,0.0224,0.1618,0.7303,0.6579,3,0,0.51
+v3_latency_hist3,0,no pushes,0.0,1.0,0.0113,0.1157,0.7511,0.6722,3,0,0.47
+v3_latency_hist3,0,pushes,0.0,0.9389,0.0122,0.1722,0.7468,0.6689,3,0,0.49
+v3_latency_hist3,1,no pushes,0.0,0.9916,0.0174,0.1089,0.7865,0.6862,3,0,0.59
+v3_latency_hist3,1,pushes,0.0,0.9243,0.021,0.1715,0.7722,0.6788,3,0,0.56
+v3_latency_hist3,2,no pushes,0.0,0.9263,0.0188,0.1033,0.7808,0.6798,3,0,0.49
+v3_latency_hist3,2,pushes,0.0,0.8742,0.0236,0.1648,0.7692,0.6746,3,0,0.51

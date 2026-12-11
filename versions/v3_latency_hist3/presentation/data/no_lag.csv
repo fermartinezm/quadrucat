@@ -1,0 +1,25 @@
+version,seed,condition,fall_rate,register_hit_rate,register_err_median,lin_vel_rmse,three_foot_frac,duty_factor
+v3_latency,0,MuJoCo,0.0,0.9593,0.0096,0.1063,0.7644,0.6619
+v3_latency,0,"MuJoCo, pushes",0.0,0.8978,0.0111,0.1594,0.7451,0.6551
+v3_latency,0,"Gazebo, PD inside",0.0,0.8882,0.0276,0.0788,0.7816,0.6903
+v3_latency,0,"Gazebo, 1/4 speed",0.0,0.8819,0.0221,0.092,0.7958,0.6849
+v3_latency,1,MuJoCo,0.0,0.9422,0.011,0.1062,0.7615,0.6587
+v3_latency,1,"MuJoCo, pushes",0.0,0.8812,0.0128,0.1585,0.7393,0.6513
+v3_latency,1,"Gazebo, PD inside",0.0,0.8291,0.0322,0.0872,0.8061,0.6769
+v3_latency,1,"Gazebo, 1/4 speed",0.0,0.854,0.0262,0.0981,0.7918,0.6724
+v3_latency,2,MuJoCo,0.0,0.9271,0.0116,0.1053,0.7631,0.6594
+v3_latency,2,"MuJoCo, pushes",0.0,0.8743,0.013,0.1549,0.7414,0.6515
+v3_latency,2,"Gazebo, PD inside",0.0,0.7271,0.0319,0.0813,0.8031,0.6763
+v3_latency,2,"Gazebo, 1/4 speed",0.0,0.6993,0.0229,0.0869,0.8034,0.6795
+v3_latency_hist3,0,MuJoCo,0.0,0.9156,0.0084,0.1033,0.7746,0.6647
+v3_latency_hist3,0,"MuJoCo, pushes",0.0,0.8567,0.0101,0.1587,0.7524,0.6574
+v3_latency_hist3,0,"Gazebo, PD inside",0.0,0.971,0.0239,0.0919,0.7916,0.6807
+v3_latency_hist3,0,"Gazebo, 1/4 speed",0.0,1.0,0.0168,0.1039,0.7689,0.6841
+v3_latency_hist3,1,MuJoCo,0.0,0.943,0.0084,0.0986,0.7785,0.6655
+v3_latency_hist3,1,"MuJoCo, pushes",0.0,0.8802,0.0098,0.154,0.7593,0.6587
+v3_latency_hist3,1,"Gazebo, PD inside",0.0,0.9813,0.0283,0.0963,0.7972,0.688
+v3_latency_hist3,1,"Gazebo, 1/4 speed",0.0,0.9821,0.0211,0.1014,0.7924,0.6884
+v3_latency_hist3,2,MuJoCo,0.0,0.9583,0.0088,0.1017,0.7763,0.664
+v3_latency_hist3,2,"MuJoCo, pushes",0.0,0.8984,0.0102,0.1546,0.7568,0.6576
+v3_latency_hist3,2,"Gazebo, PD inside",0.0,0.8271,0.0306,0.0882,0.7814,0.6848
+v3_latency_hist3,2,"Gazebo, 1/4 speed",0.0,0.8631,0.0224,0.0944,0.7905,0.6902

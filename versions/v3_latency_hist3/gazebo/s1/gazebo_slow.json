@@ -1,0 +1,104 @@
+{
+  "dt": 0.019999999999999574,
+  "episodes_per_command": 1,
+  "logs_dropped": 0,
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.11494363785214752,
+      "yaw_rate_rmse": 0.07362421124130168,
+      "fall_rate": 0.0,
+      "survival_s": 19.999999999999574,
+      "segment": 0,
+      "duty_factor": 0.7094736842105264,
+      "three_foot_frac": 0.8621052631578947,
+      "two_foot_frac": 0.08210526315789474,
+      "flight_frac": 0.045263157894736845,
+      "register_err_median": 0.02025747324960049,
+      "register_hit_rate": 0.9807692307692307,
+      "hind_steps_per_s": 2.736842105263216
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.10450613072526382,
+      "yaw_rate_rmse": 0.08304529537872223,
+      "fall_rate": 0.0,
+      "survival_s": 19.999999999999574,
+      "segment": 1,
+      "duty_factor": 0.6910526315789474,
+      "three_foot_frac": 0.783157894736842,
+      "two_foot_frac": 0.11894736842105263,
+      "flight_frac": 0.07157894736842105,
+      "register_err_median": 0.019934937034641994,
+      "register_hit_rate": 1.0,
+      "hind_steps_per_s": 4.000000000000085
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.08411914031012331,
+      "yaw_rate_rmse": 0.07285853718803989,
+      "fall_rate": 0.0,
+      "survival_s": 19.999999999999574,
+      "segment": 2,
+      "duty_factor": 0.66,
+      "three_foot_frac": 0.7157894736842105,
+      "two_foot_frac": 0.17684210526315788,
+      "flight_frac": 0.0968421052631579,
+      "register_err_median": 0.023563526397612212,
+      "register_hit_rate": 0.9741379310344828,
+      "hind_steps_per_s": 6.105263157894867
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "lin_vel_rmse": 0.10193144936989859,
+      "yaw_rate_rmse": 0.08365459574152474,
+      "fall_rate": 0.0,
+      "survival_s": 19.999999999999574,
+      "segment": 3,
+      "duty_factor": 0.6931578947368421,
+      "three_foot_frac": 0.8084210526315789,
+      "two_foot_frac": 0.12736842105263158,
+      "flight_frac": 0.05473684210526316,
+      "register_err_median": 0.020528809189589194,
+      "register_hit_rate": 0.9736842105263158,
+      "hind_steps_per_s": 4.000000000000085
+    }
+  ],
+  "mean": {
+    "lin_vel_rmse": 0.10137508956435831,
+    "yaw_rate_rmse": 0.07829565988739713,
+    "fall_rate": 0.0,
+    "survival_s": 19.999999999999574,
+    "three_foot_frac": 0.7923684210526316,
+    "two_foot_frac": 0.12631578947368421,
+    "duty_factor": 0.688421052631579,
+    "register_err_median": 0.02107118646786097,
+    "register_hit_rate": 0.9821478430825074,
+    "hind_steps_per_s": 4.210526315789563
+  },
+  "real_time_factor": 0.24243394220687642,
+  "contact": {
+    "source": "height",
+    "height_m": 0.028
+  },
+  "tag": "gazebo_slow",
+  "source": [
+    "gazebo_slow.csv"
+  ]
+}

@@ -1,10 +1,11 @@
-"""Figures and data for presenting the action delay experiment (v3 vs v3_latency).
+"""Figures and data for presenting an action delay experiment: the baseline against the new version.
 
-  python scripts/plot_latency.py                    # figures + CSVs from versions/v3 and versions/v3_latency
+  python scripts/plot_latency.py                    # v3 vs v3_latency, from the JSONs in versions/
+  python scripts/plot_latency.py --experiment v3_latency_hist3   # v3_latency vs v3_latency_hist3
   python scripts/plot_latency.py --runs runs/go1_catwalk_v3_s* runs/go1_catwalk_v3_latency_s*
                                                     # also refresh learning_curves.csv from metrics.jsonl
 
-Writes versions/v3_latency/presentation/: one PNG per figure and data/*.csv with the numbers behind it
+Writes versions/<experiment>/presentation/: one PNG per figure and data/*.csv with the numbers behind it
 (one row per seed). The learning curves are read back from data/learning_curves.csv, because runs/ is
 not in git.
 """
@@ -23,11 +24,21 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import PercentFormatter  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "versions" / "v3_latency" / "presentation"
 SEEDS = (0, 1, 2)
-NAMES = {"v3": "v3 (trained without delay)", "v3_latency": "v3_latency (trained with 0-40 ms)"}
-COLORS = {"v3": "#257de0", "v3_latency": "#f47230"}   # colour-blind safe pair
-MARKERS = {"v3": "o", "v3_latency": "s"}
+# new version -> labels of (baseline, new version), same-day Gazebo reruns of the baseline, notes of the figures
+EXPERIMENTS = {
+    "v3_latency": dict(
+        names={"v3": "v3 (trained without delay)", "v3_latency": "v3_latency (trained with 0-40 ms)"},
+        rerun=("gazebo", "gazebo_pushes"), date="2026-12-10",
+        lag_note="v3 in Gazebo was measured on 2026-11-27, v3_latency on 2026-12-10."),
+    "v3_latency_hist3": dict(
+        names={"v3_latency": "v3_latency (sees 1 action)", "v3_latency_hist3": "v3_latency_hist3 (sees 3 actions)"},
+        rerun=("gazebo", "gazebo_pushes", "gazebo_pd", "gazebo_slow"), date="2026-12-11",
+        lag_note="Gazebo: both policies on 2026-12-11, one after the other."),
+}
+COLORS = {"v3": "#257de0", "v3_latency": "#f47230", "v3_latency_hist3": "#00b894"}   # colour-blind safe
+MARKERS = {"v3": "o", "v3_latency": "s", "v3_latency_hist3": "D"}
+NAMES, OUT = {}, ROOT   # set in main()
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 METRICS = ["fall_rate", "register_hit_rate", "register_err_median", "lin_vel_rmse", "three_foot_frac", "duty_factor"]
 DELAYS = {0: "eval_cat_default", 20: "eval_cat_lat1", 40: "eval_cat_lat2", 60: "eval_cat_lat3"}
@@ -82,15 +93,16 @@ def delay_lines(rows, key, title, name) -> None:
                 markeredgecolor="white", clip_on=False, zorder=3)
         for d in DELAYS:
             vals = pick(rows, v, f"{d} ms", key)
-            ax.scatter([d + (-0.9 if v == "v3" else 0.9)] * len(vals), vals, s=16, color=COLORS[v], alpha=0.5,
+            ax.scatter([d + (-0.9 if v == next(iter(NAMES)) else 0.9)] * len(vals), vals, s=16, color=COLORS[v], alpha=0.5,
                        clip_on=False, zorder=2)
         for d, m in zip(DELAYS, means):
             other = st.mean(pick(rows, next(o for o in NAMES if o != v), f"{d} ms", key))
-            if d == 0 or (v == "v3_latency" and abs(m - other) < 0.05):
+            if d == 0 or (v != next(iter(NAMES)) and abs(m - other) < 0.05):
                 continue          # no difference to show: the two lines lie on each other
-            beside = v == "v3" and abs(m - other) < 0.05
+            beside = v == next(iter(NAMES)) and abs(m - other) < 0.05
             right = m < other and d < 60
-            ax.annotate(f"{m:.0%}", (d, m), xytext=(-24 if beside else 28 if right else 0, 14 if not right else 4),
+            same = f"{m:.0%}" == f"{other:.0%}" or not beside
+            ax.annotate(f"{m:.0%}" if same else f"{100 * m:.0f} / {other:.0%}", (d, m), xytext=(-24 if beside else 28 if right else 0, 14 if not right else 4),
                         textcoords="offset points", ha="center", fontsize=13)
     ax.set(xticks=list(DELAYS), xlabel="delay between the policy and the motors [ms]", ylim=(0, 1.08), yticks=[0, .2, .4, .6, .8, 1], title=title)
     ax.yaxis.set_major_formatter(PercentFormatter(1.0))
@@ -126,7 +138,7 @@ def learning_curves(runs: list[str]) -> None:
     if runs:
         rows = []
         for r in map(pathlib.Path, runs):
-            version = "v3_latency" if "_v3_latency_s" in r.name else "v3"
+            version = r.name.split("_s")[0].removeprefix("go1_catwalk_")
             seed = int(r.name.split("_s")[-1].split("_")[0])
             for line in (r / "metrics.jsonl").read_text(encoding="utf-8").splitlines():
                 m = json.loads(line)
@@ -152,15 +164,24 @@ def learning_curves(runs: list[str]) -> None:
         ax.set(title=title, xlabel="environment steps [millions]")
         ax.set_ylim(bottom=0)
     legend(fig, axes[0])
-    fig.tight_layout(rect=(0, 0.035, 1, 0.93))
-    save(fig, "5_learning_curves.png", "Line: mean of 3 seeds; band: min to max. Same reward for both; each policy is "
-         "evaluated in its own training env, so v3_latency is measured with the delay on.")
+    fig.tight_layout(rect=(0, 0.065, 1, 0.93))
+    save(fig, "5_learning_curves.png", "Line: mean of 3 seeds; band: min to max. Same reward for both.\n"
+         "Each policy is evaluated in its own training env: with the delay on if it was trained with it.")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", nargs="*", default=[], help="run folders with metrics.jsonl")
+    ap.add_argument("--experiment", choices=list(EXPERIMENTS), default="v3_latency")
     args = ap.parse_args()
+    global NAMES, OUT
+    exp = EXPERIMENTS[args.experiment]
+    NAMES, OUT = exp["names"], ROOT / "versions" / args.experiment / "presentation"
+    baseline = next(iter(NAMES))
+
+    def gz(version, stem):   # the baseline file measured on the same day, when there is one
+        return stem + "_rerun" if version == baseline and stem in exp["rerun"] else stem
+
     OUT.mkdir(parents=True, exist_ok=True)
 
     delay = [row(v, s, f"{d} ms", load(v, "mujoco", s, stem)["mean"]) for v in NAMES for s in SEEDS
@@ -170,12 +191,12 @@ def main() -> None:
     delay_lines(delay, "register_hit_rate", "Hind steps that land on the front print (< 5 cm)",
                 "2_mujoco_register_vs_delay.png")
 
-    # Gazebo, PD over ROS: v3 = the rerun of the same day (the ROS lag depends on the load of the PC)
+    # Gazebo, PD over ROS: baseline = the rerun of the same day (the ROS lag depends on the load of the PC)
     ros = []
     for v in NAMES:
         for s in SEEDS:
             for cond, stem in (("no pushes", "gazebo"), ("pushes", "gazebo_pushes")):
-                d = load(v, "gazebo", s, stem + ("_rerun" if v == "v3" else ""))
+                d = load(v, "gazebo", s, gz(v, stem))
                 n = d["episodes_per_command"]
                 # the robot is not reset between commands: fallen in the last one = the run had a fall
                 ros.append({**row(v, s, cond, d["mean"]), "runs": n,
@@ -193,14 +214,14 @@ def main() -> None:
              for v in NAMES for c, _ in conds}
     print("[plot] runs with a fall:", total)
     save(fig, "3_gazebo_ros_lag.png", "Gazebo at about 0.5x real time, PD torques over ROS (real lag, none added), both policies on "
-         "2026-12-10.\nBar: mean of 3 seeds x 3 runs; dots: each seed. Commands after a fall in the same run count as falls.")
+         f"{exp['date']}.\nBar: mean of 3 seeds x 3 runs; dots: each seed. Commands after a fall in the same run count as falls.")
 
     clean = []
     sources = [("MuJoCo", "mujoco", "eval_cat_default"), ("MuJoCo, pushes", "mujoco", "eval_cat_pushes"),
                ("Gazebo, PD inside", "gazebo", "gazebo_pd"), ("Gazebo, 1/4 speed", "gazebo", "gazebo_slow")]
     for v in NAMES:
         for s in SEEDS:
-            clean += [row(v, s, c, load(v, sim, s, stem)["mean"]) for c, sim, stem in sources]
+            clean += [row(v, s, c, load(v, sim, s, gz(v, stem))["mean"]) for c, sim, stem in sources]
     write_csv("no_lag.csv", clean)
     labels = [(c, c.replace(", ", "\n")) for c, *_ in sources]
     fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.8))
@@ -209,7 +230,7 @@ def main() -> None:
     legend(fig, axes[0])
     fig.tight_layout(rect=(0, 0.06, 1, 0.91), w_pad=3)
     save(fig, "4_without_lag.png", "Conditions without lag; no falls for either policy. Bar: mean of 3 seeds; dots: each seed.\n"
-         "v3 in Gazebo was measured on 2026-11-27, v3_latency on 2026-12-10.")
+         + exp["lag_note"])
     falls = {(r["version"], r["condition"]): r["fall_rate"] for r in clean if r["fall_rate"]}
     print("[plot] falls without lag:", falls or "none")
 

@@ -4,27 +4,27 @@ Seeds: 0, 1, 2. Mean ± std over the seeds that have each result; '–' = not ru
 
 ## No pushes
 
-| metric | MuJoCo MJX (n=3) | MuJoCo C (sim2sim) (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
-|---|---|---|---|---|---|
-| falls | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% |
-| lin. vel. error [m/s] | 0.106 ± 0.001 | 0.097 ± 0.001 | 0.082 ± 0.004 | 0.104 ± 0.006 | 0.093 ± 0.006 |
-| yaw rate error [rad/s] | 0.111 ± 0.007 | 0.084 ± 0.014 | 0.076 ± 0.003 | 0.120 ± 0.020 | 0.072 ± 0.008 |
-| register error [cm] | 1.1 ± 0.1 | – | 2.9 ± 0.2 | 2.0 ± 0.1 | 2.4 ± 0.4 |
-| register hits < 5 cm | 94 ± 2% | – | 82 ± 9% | 91 ± 2% | 83 ± 11% |
-| 3 feet on the ground | 76 ± 0% | – | 80 ± 1% | 77 ± 1% | 80 ± 0% |
-| duty factor | 0.66 ± 0.00 | – | 0.68 ± 0.01 | 0.67 ± 0.01 | 0.68 ± 0.01 |
+| metric | MuJoCo MJX (n=3) | MuJoCo C (sim2sim) (n=3) | Gazebo (n=3) | Gazebo, rerun (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) | Gazebo, PD over ROS, 1/4 speed, rerun (n=3) |
+|---|---|---|---|---|---|---|---|---|
+| falls | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% | 0 ± 0% |
+| lin. vel. error [m/s] | 0.106 ± 0.001 | 0.097 ± 0.001 | 0.082 ± 0.004 | 0.082 ± 0.004 | 0.104 ± 0.006 | 0.103 ± 0.005 | 0.093 ± 0.006 | 0.092 ± 0.006 |
+| yaw rate error [rad/s] | 0.111 ± 0.007 | 0.084 ± 0.014 | 0.076 ± 0.003 | 0.075 ± 0.003 | 0.120 ± 0.020 | 0.114 ± 0.025 | 0.072 ± 0.008 | 0.070 ± 0.007 |
+| register error [cm] | 1.1 ± 0.1 | – | 2.9 ± 0.2 | 3.1 ± 0.3 | 2.0 ± 0.1 | 2.0 ± 0.1 | 2.4 ± 0.4 | 2.4 ± 0.2 |
+| register hits < 5 cm | 94 ± 2% | – | 82 ± 9% | 81 ± 8% | 91 ± 2% | 91 ± 1% | 83 ± 11% | 81 ± 10% |
+| 3 feet on the ground | 76 ± 0% | – | 80 ± 1% | 80 ± 1% | 77 ± 1% | 77 ± 2% | 80 ± 0% | 80 ± 1% |
+| duty factor | 0.66 ± 0.00 | – | 0.68 ± 0.01 | 0.68 ± 0.01 | 0.67 ± 0.01 | 0.67 ± 0.01 | 0.68 ± 0.01 | 0.68 ± 0.01 |
 
 ## Random pushes (Playground pert_config: kicks up to 3 m/s every 1-3 s)
 
-| metric | MuJoCo MJX (n=3) | Gazebo (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) |
-|---|---|---|---|---|
-| falls | 0 ± 0% | 0 ± 0% | 6 ± 10% | 0 ± 0% |
-| lin. vel. error [m/s] | 0.158 ± 0.002 | 0.148 ± 0.005 | 0.163 ± 0.006 | 0.189 ± 0.009 |
-| yaw rate error [rad/s] | 0.136 ± 0.005 | 0.092 ± 0.004 | 0.135 ± 0.016 | 0.095 ± 0.008 |
-| register error [cm] | 1.2 ± 0.1 | 3.2 ± 0.3 | 2.3 ± 0.3 | 2.9 ± 0.2 |
-| register hits < 5 cm | 88 ± 1% | 80 ± 8% | 86 ± 2% | 80 ± 5% |
-| 3 feet on the ground | 74 ± 0% | 78 ± 1% | 75 ± 1% | 77 ± 0% |
-| duty factor | 0.65 ± 0.00 | 0.68 ± 0.01 | 0.67 ± 0.01 | 0.67 ± 0.01 |
+| metric | MuJoCo MJX (n=3) | Gazebo (n=3) | Gazebo, rerun (n=3) | Gazebo, PD over ROS (n=3) | Gazebo, PD over ROS, rerun (n=3) | Gazebo, PD over ROS, 1/4 speed (n=3) | Gazebo, PD over ROS, 1/4 speed, rerun (n=3) |
+|---|---|---|---|---|---|---|---|
+| falls | 0 ± 0% | 0 ± 0% | 0 ± 0% | 6 ± 10% | 0 ± 0% | 0 ± 0% | 0 ± 0% |
+| lin. vel. error [m/s] | 0.158 ± 0.002 | 0.148 ± 0.005 | 0.148 ± 0.004 | 0.163 ± 0.006 | 0.163 ± 0.005 | 0.189 ± 0.009 | 0.186 ± 0.011 |
+| yaw rate error [rad/s] | 0.136 ± 0.005 | 0.092 ± 0.004 | 0.091 ± 0.003 | 0.135 ± 0.016 | 0.130 ± 0.019 | 0.095 ± 0.008 | 0.093 ± 0.009 |
+| register error [cm] | 1.2 ± 0.1 | 3.2 ± 0.3 | 3.2 ± 0.3 | 2.3 ± 0.3 | 2.3 ± 0.1 | 2.9 ± 0.2 | 3.0 ± 0.2 |
+| register hits < 5 cm | 88 ± 1% | 80 ± 8% | 79 ± 8% | 86 ± 2% | 86 ± 2% | 80 ± 5% | 80 ± 5% |
+| 3 feet on the ground | 74 ± 0% | 78 ± 1% | 78 ± 1% | 75 ± 1% | 75 ± 2% | 77 ± 0% | 77 ± 1% |
+| duty factor | 0.65 ± 0.00 | 0.68 ± 0.01 | 0.68 ± 0.01 | 0.67 ± 0.01 | 0.67 ± 0.01 | 0.67 ± 0.01 | 0.67 ± 0.01 |
 
 ## Action latency, MuJoCo MJX, no pushes (motors get the action of k control steps ago)
 
@@ -46,7 +46,7 @@ Footfalls in MuJoCo MJX (`scripts/analyze_footfalls.py`):
 | stride [m] | 0.29 ± 0.00 |
 | swings of <= 2 steps | 11 ± 2% |
 
-'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, Kd 0.5, torque limits as in training) at every physics step, like the Go1's motor drivers (launch `pd:=gazebo`). The 'PD over ROS' columns instead compute the PD torques in the Python node at 500 Hz and send them through ros2_control. With the physics as fast as the PC allows (0.6-0.8x real time on the WSL laptop) the nodes compete with Gazebo for CPU and those torques arrive late; the '1/4 speed' columns cap the physics (`sim_rate_hz:=250`) so the same nodes keep up, which separates the physics gap from the communication delay. Each Gazebo seed is 3 repetitions at full speed (1 at 1/4 speed); the robot is not reset between commands, so after a fall the remaining commands count as falls. Feet count as on the ground when the foot centre is < 2.8 cm high (forward kinematics), MuJoCo uses its contact sensors, so the gait rows compare close but not identical definitions. The lag of 'PD over ROS' depends on the load of the PC, so v3 was run again on 2026-12-10, alternating with v3_latency (both at about 0.5x real time): compare v3_latency with that 'rerun' column.
+'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, Kd 0.5, torque limits as in training) at every physics step, like the Go1's motor drivers (launch `pd:=gazebo`). The 'PD over ROS' columns instead compute the PD torques in the Python node at 500 Hz and send them through ros2_control. With the physics as fast as the PC allows (0.6-0.8x real time on the WSL laptop) the nodes compete with Gazebo for CPU and those torques arrive late; the '1/4 speed' columns cap the physics (`sim_rate_hz:=250`) so the same nodes keep up, which separates the physics gap from the communication delay. Each Gazebo seed is 3 repetitions at full speed (1 at 1/4 speed); the robot is not reset between commands, so after a fall the remaining commands count as falls. Feet count as on the ground when the foot centre is < 2.8 cm high (forward kinematics), MuJoCo uses its contact sensors, so the gait rows compare close but not identical definitions. The lag of 'PD over ROS' depends on the load of the PC, so a 'rerun' column is the baseline measured again on the day its successor was evaluated, alternating both policies: v3 on 2026-12-10 (compare with v3_latency) and v3_latency on 2026-12-11 (compare with v3_latency_hist3).
 
 Figures, data and slide text: [presentation/slides.md](presentation/slides.md)
 
