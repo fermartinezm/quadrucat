@@ -149,6 +149,8 @@ def _terrain_class():
 
         def __init__(self, config=None, config_overrides=None):
             config = config or terrain_default_config()
+            if config.action_history_len != 1:
+                raise ValueError("action_history_len is only supported by Go1CatWalk")
             self._tmap = terrain.build_map(config.terrain)
             asset, geom, data = terrain.hfield_xml(self._tmap)
             path = pathlib.Path(tempfile.mkdtemp(prefix="go1_terrain_")) / "scene_terrain.xml"

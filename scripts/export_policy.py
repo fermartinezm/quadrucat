@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from quadrucat.config import load_config  # noqa: E402
-from quadrucat.observation import OBS_LAYOUT  # noqa: E402
+from quadrucat.observation import obs_layout  # noqa: E402
 
 def _get(cfg, key, default=None):
     try:
@@ -75,7 +75,8 @@ def main() -> None:
         arrays[f"b{i}"] = np.asarray(layers[name]["bias"], np.float32)
 
     obs_size = arrays["W0"].shape[0]
-    layout = list(OBS_LAYOUT)
+    history_len = int(_get(env_cfg, "action_history_len", 1))
+    layout = obs_layout(history_len)
     scan_meta = None
     if cfg["env"]["name"] == "Go1Terrain" and env_cfg.height_scan.in_actor:
         # terrain policy: the 48 values + the height scan; the deployment rebuilds the same map from
@@ -109,6 +110,7 @@ def main() -> None:
         "Kd": float(_get(env_cfg, "Kd", float("nan"))),
         "torque_limits": [float(mj.actuator_forcerange[i, 1]) for i in range(mj.nu)],
         "imu_offset": np.asarray(mj.site("imu").pos).tolist(),  # IMU site in trunk frame
+        "action_history_len": history_len,
         "action_history_quirk": "obs last_action slot holds a_{t-2}; see quadrucat.observation.ActionHistory",
         "run_dir": str(run_dir),
     }

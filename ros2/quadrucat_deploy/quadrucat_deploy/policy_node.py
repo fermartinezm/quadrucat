@@ -120,7 +120,7 @@ class PolicyNode(Node):
 
         self.q = self.dq = self.quat = self.gyro = self.trunk_linvel = None
         self.cmd = np.zeros(3)
-        self.history = ActionHistory(n)
+        self.history = ActionHistory(n, int(meta.get("action_history_len", 1)))
         self.q_target = self.default_pose.copy()
         self._index = None
         self._t_start = None
@@ -276,7 +276,8 @@ class PolicyNode(Node):
         obs = build_observation(
             local_linvel=linvel_imu, gyro=self.gyro, gravity=gravity,
             joint_pos=self.q, joint_vel=self.dq, default_pose=self.default_pose,
-            last_action=self.history.for_observation(), command=self.cmd)
+            last_action=self.history.for_observation(), command=self.cmd,
+            action_history=self.history.extra())
         if self.scan_pts is not None:
             obs = np.concatenate([obs, self._height_scan()])
         action = self.policy(obs)

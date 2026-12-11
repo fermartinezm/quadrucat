@@ -1,0 +1,10 @@
+# v3_latency + action history: the policy sees its last 3 actions instead of one. Only change vs the
+# v3_latency baseline.
+# Why: v3_latency does not fall with 0-40 ms of delay, but in Gazebo without lag it lands 82% of the hind
+# steps on the front print (v3: 98%). It cannot observe the delay, so it may learn one compromise for all of
+# them. With the last 3 actions and the joint states it can infer which action the motors got.
+base: cat_walk_v3_latency.yaml
+experiment_name: go1_catwalk_v3_latency_hist3
+env:
+  overrides:
+    action_history_len: 3

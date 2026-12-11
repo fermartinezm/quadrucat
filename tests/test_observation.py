@@ -1,6 +1,6 @@
 import numpy as np
 
-from quadrucat.observation import (OBS_SIZE, build_observation, is_fallen, projected_gravity,
+from quadrucat.observation import (OBS_LAYOUT, OBS_SIZE, build_observation, is_fallen, projected_gravity,
                                    quat_to_rotmat, velocity_at_point)
 
 
@@ -38,3 +38,22 @@ def test_build_observation_size_and_order():
     np.testing.assert_allclose(obs[:6], [1, 2, 3, 4, 5, 6])
     np.testing.assert_allclose(obs[9:21], 0)
     np.testing.assert_allclose(obs[-3:], [0.5, 0, 0.1])
+
+
+def test_action_history():
+    from quadrucat.observation import ActionHistory, obs_layout
+
+    one, three = ActionHistory(2), ActionHistory(2, 3)
+    for t in range(1, 5):
+        for h in (one, three):
+            h.push(np.full(2, float(t)))
+    np.testing.assert_allclose(one.for_observation(), 3.0)      # a_{t-2}, as before
+    assert one.extra().size == 0
+    np.testing.assert_allclose(three.for_observation(), 3.0)
+    np.testing.assert_allclose(three.extra(), [4.0, 4.0, 2.0, 2.0])   # a_{t-1}, a_{t-3}
+    assert obs_layout() == OBS_LAYOUT and sum(n for _, n in obs_layout(3)) == 72
+    h = ActionHistory(12, 3)
+    obs = build_observation(local_linvel=np.zeros(3), gyro=np.zeros(3), gravity=np.zeros(3), joint_pos=np.zeros(12),
+                            joint_vel=np.zeros(12), default_pose=np.zeros(12), last_action=h.for_observation(),
+                            command=np.zeros(3), action_history=h.extra())
+    assert obs.shape == (72,)

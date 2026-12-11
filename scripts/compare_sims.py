@@ -44,6 +44,8 @@ VERSIONS = {
     "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
     "go1_catwalk_v3_latency": ("v3_latency", "cat walk baseline since 2026-12-09: v3 + random action latency of "
                                "0-40 ms in training (experiments/cat_walk_v3_latency.yaml)"),
+    "go1_catwalk_v3_latency_hist3": ("v3_latency_hist3", "v3_latency + the policy sees its last 3 actions "
+                                     "(experiments/cat_walk_v3_latency_hist3.yaml)"),
     "v3_no_three_foot": ("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
     "v3_no_track_width": ("v3_no_track_width", "v3 ablation: foot_track_width = 0"),
     "v3_no_clearance": ("v3_no_clearance", "v3 ablation: feet_clearance = 0"),

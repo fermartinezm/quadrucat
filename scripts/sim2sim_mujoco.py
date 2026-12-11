@@ -70,7 +70,7 @@ def run_episode(model, data, policy, meta, cmd, steps, control, rng, obs_noise, 
         model.dof_damping[6:] = 0.0
     mujoco.mj_forward(model, data)
 
-    hist = ActionHistory(len(default))
+    hist = ActionHistory(len(default), meta.get("action_history_len", 1))
     q_target = default.copy()
     log_v, log_w, log_alive, frames = [], [], [], []
     alive = 1.0
@@ -86,7 +86,7 @@ def run_episode(model, data, policy, meta, cmd, steps, control, rng, obs_noise, 
             local_linvel=v_imu + noise("linvel", 3), gyro=w_body + noise("gyro", 3),
             gravity=gravity + noise("gravity", 3), joint_pos=qpos[7:] + noise("joint_pos", 12),
             joint_vel=qvel[6:] + noise("joint_vel", 12), default_pose=default,
-            last_action=hist.for_observation(), command=cmd)
+            last_action=hist.for_observation(), command=cmd, action_history=hist.extra())
         action = policy(obs)
         hist.push(action)
         q_target = default + scale * action

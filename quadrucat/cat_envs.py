@@ -104,6 +104,15 @@ def delay_action(buffer, action, k):
     return buffer, buffer[k]
 
 
+def older_actions(history):
+    """Observation slots added by action_history_len = N > 1, from the [N, n_act] history (row 0 = newest).
+
+    The base observation already holds the second newest action (the `last_act` quirk of Playground, see
+    quadrucat.observation.ActionHistory), so the extra slots are the newest one and the ones before it.
+    """
+    return jp.concatenate([history[:1], history[2:]], axis=0).ravel()
+
+
 def update_front_print(front_print_xy, valid, front_xy, front_contact):
     """Front footprint = position of the front foot while it is on the ground.
 
@@ -181,6 +190,10 @@ def catwalk_default_config() -> config_dict.ConfigDict:
     # policy sent (`last_act`), as on the robot. max = 0 (default) leaves the env untouched.
     cfg.action_latency_steps_min = 0
     cfg.action_latency_steps_max = 0
+    # The actor (and the critic) see the last N actions the policy sent instead of one: when it chooses a_t,
+    # N = 3 gives a_{t-1}, a_{t-2}, a_{t-3}, the actions the motors got in the last step with a delay of
+    # 0, 1 or 2 steps. The extra ones go at the end of the observation. 1 (default) leaves it untouched.
+    cfg.action_history_len = 1
     cfg.register_in_privileged = True   # critic sees hind-to-print vectors (actor never does)
     return cfg
 
@@ -224,13 +237,17 @@ def _catwalk_class():
                 info["act_buf"] = jp.zeros((kmax + 1, self.action_size))
                 info["act_delay"] = jax.random.randint(jax.random.fold_in(rng, 11), (), kmin, kmax + 1)
                 info["act_cmd"] = jp.zeros(self.action_size)
+            if self._config.action_history_len > 1:
+                info["act_hist"] = jp.zeros((self._config.action_history_len, self.action_size))
             metrics = dict(state.metrics)
             metrics["hind_touchdowns"] = jp.zeros(())
             metrics["register_hits"] = jp.zeros(())
-            obs = self._add_register_obs(state.obs, state.data, info)
+            obs = self._add_action_history(self._add_register_obs(state.obs, state.data, info), info)
             return state.replace(obs=obs, info=info, metrics=metrics)
 
         def step(self, state, action):
+            if self._config.action_history_len > 1:   # before super().step(), which builds the observation
+                state.info["act_hist"] = jp.concatenate([action[None], state.info["act_hist"][:-1]], axis=0)
             if self._config.action_latency_steps_max > 0:
                 buf, applied = delay_action(state.info["act_buf"], action, state.info["act_delay"])
                 state.info["act_buf"], state.info["act_cmd"] = buf, action
@@ -248,7 +265,13 @@ def _catwalk_class():
             obs = super()._get_obs(data, info)
             if "front_print" not in info:   # during super().reset(); added in reset()
                 return obs
-            return self._add_register_obs(obs, data, info)
+            return self._add_action_history(self._add_register_obs(obs, data, info), info)
+
+        def _add_action_history(self, obs, info):
+            if "act_hist" not in info:
+                return obs
+            extra = older_actions(info["act_hist"])
+            return {k: jp.concatenate([v, extra]) for k, v in obs.items()}
 
         def _add_register_obs(self, obs, data, info):
             if not self._config.register_in_privileged:

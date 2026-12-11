@@ -24,6 +24,12 @@ OBS_LAYOUT = [
 OBS_SIZE = sum(n for _, n in OBS_LAYOUT)
 
 
+def obs_layout(action_history_len: int = 1) -> list[tuple[str, int]]:
+    """OBS_LAYOUT plus the extra actions of env.overrides.action_history_len > 1 (Go1CatWalk)."""
+    extra = 12 * (action_history_len - 1)
+    return OBS_LAYOUT + ([("action_history", extra)] if extra else [])
+
+
 def quat_to_rotmat(quat: np.ndarray, order: str = "xyzw") -> np.ndarray:
     """Rotation matrix (body -> world) from a unit quaternion.
 
@@ -69,7 +75,9 @@ def build_observation(
     default_pose: np.ndarray,
     last_action: np.ndarray,
     command: np.ndarray,
+    action_history: np.ndarray | None = None,
 ) -> np.ndarray:
+    """action_history: ActionHistory.extra(), for policies trained with action_history_len > 1."""
     obs = np.concatenate([
         np.asarray(local_linvel, dtype=np.float64),
         np.asarray(gyro, dtype=np.float64),
@@ -81,6 +89,8 @@ def build_observation(
     ])
     if obs.shape != (OBS_SIZE,):
         raise ValueError(f"observation has shape {obs.shape}, expected ({OBS_SIZE},)")
+    if action_history is not None and len(action_history):
+        obs = np.concatenate([obs, np.asarray(action_history, dtype=np.float64)])
     return obs
 
 
@@ -100,15 +110,22 @@ class ActionHistory:
     choosing a_t is a_{t-2} (the action before the most recent one), not a_{t-1}.
     Deployment must reproduce this or the policy sees out-of-distribution inputs.
     Verified in tests/test_observation_matches_env.py.
+
+    With action_history_len = N > 1 the policy also sees a_{t-1} and a_{t-3} ... a_{t-N}, see extra().
     """
 
-    def __init__(self, action_size: int = 12):
-        self.latest = np.zeros(action_size)    # a_{t-1}: most recently applied action
-        self.previous = np.zeros(action_size)  # a_{t-2}: what the observation uses
+    def __init__(self, action_size: int = 12, history_len: int = 1):
+        self.history_len = history_len
+        self.actions = np.zeros((max(history_len, 2), action_size))   # row i = a_{t-1-i}
 
     def for_observation(self) -> np.ndarray:
-        return self.previous
+        return self.actions[1]
+
+    def extra(self) -> np.ndarray:
+        """Slots appended to the observation: a_{t-1}, a_{t-3}, ..., a_{t-N} (empty for N = 1)."""
+        if self.history_len == 1:
+            return np.zeros(0)
+        return np.concatenate([self.actions[:1], self.actions[2:]]).ravel()
 
     def push(self, action: np.ndarray) -> None:
-        self.previous = self.latest
-        self.latest = np.asarray(action, dtype=np.float64).copy()
+        self.actions = np.vstack([np.asarray(action, dtype=np.float64), self.actions[:-1]])
