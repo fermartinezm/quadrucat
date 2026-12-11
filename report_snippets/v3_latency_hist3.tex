@@ -1,0 +1,74 @@
+% Cat walk with action history (v3_latency_hist3). Needs \usepackage{graphicx,booktabs}. Goes after v3_latency.tex.
+% Upload the PNGs of versions/v3_latency_hist3/presentation/ to figures/hist3/ in Overleaf: they have the same names
+% as the ones of v3_latency, so keep them in their own folder.
+\subsection{Action history}
+\label{sec:action-history}
+
+\paragraph{Motivation.}
+Training with a random action delay made the cat walk robust (Section~\ref{sec:action-delay}), but in Gazebo without
+lag \texttt{v3\_latency} places the hind feet less precisely than \texttt{v3}. The policy cannot observe how late the
+motors are. Our hypothesis is that, if it sees more of the actions that it sent, it can infer the delay and place the
+feet better.
+
+\paragraph{Method.}
+We changed one thing with respect to \texttt{v3\_latency}: the policy sees its last three actions instead of one.
+When it chooses $a_t$, the original observation holds only $a_{t-2}$, due to the order of the updates in the
+Playground environment. We append $a_{t-1}$ and $a_{t-3}$, so the observation grows from 48 to 72 values and
+contains the actions that the motors executed in the last step with a delay of 0, 1 and 2 control steps. The critic
+receives the same values. The reward, the delay distribution and the training steps do not change. Before the run we
+set the criterion: more register hits than \texttt{v3\_latency} in Gazebo without lag, and still no falls with
+40\,ms of delay in MuJoCo. We trained three seeds. In Gazebo we ran both policies on the same day, one after the
+other, with three runs per seed and condition (one at 1/4 speed). Three runs of \texttt{v3\_latency} where the robot
+was not upright when the policy started were repeated.
+
+\paragraph{Results.}
+\begin{table}[htbp]
+  \centering
+  \caption{Effect of the action history (mean of 3 seeds, $\pm$ standard deviation for the register hits in Gazebo).
+    Without pushes unless stated. Neither policy falls in any of these conditions.}
+  \label{tab:history}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Register hits} & \multicolumn{2}{c}{Lin.\ vel.\ error [m/s]} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Condition & 1 action & 3 actions & 1 action & 3 actions \\
+    \midrule
+    MuJoCo, no delay                 & 94\% & 94\% & 0.106 & 0.101 \\
+    MuJoCo, 20\,ms                   & 94\% & 93\% & 0.108 & 0.100 \\
+    MuJoCo, 40\,ms                   & 94\% & 93\% & 0.108 & 0.104 \\
+    MuJoCo, 60\,ms (not trained)     & 86\% & 88\% & 0.114 & 0.114 \\
+    \midrule
+    Gazebo, no lag                   & 81 $\pm$ 8\%  & 93 $\pm$ 9\% & 0.082 & 0.092 \\
+    Gazebo, PD over ROS, 1/4 speed   & 81 $\pm$ 10\% & 95 $\pm$ 7\% & 0.092 & 0.100 \\
+    Gazebo, PD over ROS              & 91 $\pm$ 1\%  & 97 $\pm$ 4\% & 0.103 & 0.109 \\
+    Gazebo, PD over ROS, pushes      & 86 $\pm$ 2\%  & 91 $\pm$ 3\% & 0.163 & 0.170 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hist3/4_without_lag.png}
+  \caption{Conditions without lag, with one and three actions in the observation. Bars: mean of 3 seeds; dots: each
+    seed.}
+  \label{fig:history-no-lag}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hist3/3_gazebo_ros_lag.png}
+  \caption{Gazebo with the real lag of the PD over ROS, with one and three actions in the observation.}
+  \label{fig:history-ros}
+\end{figure}
+
+Table~\ref{tab:history} and Figures~\ref{fig:history-no-lag} and~\ref{fig:history-ros} show that the criterion is
+met. In Gazebo without lag the register hits grow from 81\% to 93\%, and they also grow with the PD over ROS, with and
+without pushes. The robustness is kept: neither policy falls in its 42 Gazebo runs, nor in MuJoCo with delays of up
+to 60\,ms.
+
+\paragraph{Discussion.}
+In MuJoCo the two policies are practically equal, so the gain only appears after the transfer to Gazebo. The cost is
+a slightly larger velocity error in Gazebo: 0.006--0.010\,m/s without pushes. Two limits apply. First, there are only
+three seeds per policy and the ranges overlap: 83--98\% of register hits against 73--89\% in Gazebo without lag.
+Second, the experiment shows that the history helps, but not that the policy infers the delay: the extra actions
+could help in other ways, and we did not test it. We adopt \texttt{v3\_latency\_hist3} as the new cat walk baseline.

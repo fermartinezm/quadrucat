@@ -96,5 +96,6 @@ precisely: 98\% against 82\% register hits with the PD inside Gazebo, and 100\% 
 the register is the same (94\%) and the velocity error grows by 0.004\,m/s, or 0.014\,m/s with pushes. A possible
 explanation, which we did not test, is that the policy cannot observe the delay and so learns one compromise for all
 of them. Two limits apply: there are only three seeds per policy, with a large spread between the \texttt{v3} seeds
-in Gazebo, and the Gazebo results of \texttt{v3} without lag come from an earlier day. We keep \texttt{v3\_latency}
-as the cat walk baseline.
+in Gazebo, and the Gazebo results of \texttt{v3} without lag come from an earlier day. \texttt{v3\_latency} replaced
+\texttt{v3} as the cat walk baseline, and the next experiment (Section~\ref{sec:action-history}) tries to recover the lost
+precision.

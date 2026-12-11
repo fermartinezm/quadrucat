@@ -1,7 +1,7 @@
 # Cat walk with action history (v3_latency_hist3): material for the presentation
 
 Figures and CSVs: `python scripts/plot_latency.py --experiment v3_latency_hist3`. Details: EXPERIMENTS.md §5,
-`versions/v3_latency_hist3/report.md`.
+`versions/v3_latency_hist3/report.md`. LaTeX section for the report: `report_snippets/v3_latency_hist3.tex`.
 
 ## Slide text
 
@@ -13,6 +13,8 @@ Figures and CSVs: `python scripts/plot_latency.py --experiment v3_latency_hist3`
 - **Cost.** Velocity tracking in Gazebo is a little worse: 0.092 vs 0.082 m/s without lag. In MuJoCo the two
   versions are practically equal, so the gain only shows after the transfer.
 - **Limits.** 3 seeds per version and the ranges overlap: 83-98% vs 73-89% of hits in Gazebo without lag.
+- **Decision.** v3_latency_hist3 is the new cat walk baseline: more precise in every Gazebo condition, equally
+  robust, for a small velocity cost.
 
 ## Key table (mean of 3 seeds; Gazebo: both versions on the same day)
 

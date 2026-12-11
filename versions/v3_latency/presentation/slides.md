@@ -14,7 +14,8 @@ Figures and CSVs are regenerated with `python scripts/plot_latency.py`. Details:
 - **Gazebo, real ROS lag.** Runs with a fall: v3 6 of 9, v3_latency 0 of 9. With random pushes: 7 of 9 vs 1 of 9.
 - **Cost.** Without lag v3 is more precise in Gazebo: 98% vs 82% of the hind steps on the front print. Velocity
   tracking in MuJoCo is slightly worse (+0.004 m/s; +0.014 m/s with pushes).
-- **Decision.** v3_latency is the new cat walk baseline. Next: recover the precision without losing the robustness.
+- **Decision.** v3_latency replaced v3 as the cat walk baseline. Next step: recover the precision without losing the
+  robustness (done in `versions/v3_latency_hist3`, the baseline since 2026-12-11).
 
 ## Key table (mean of 3 seeds)
 

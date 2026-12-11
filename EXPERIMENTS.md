@@ -199,7 +199,7 @@ closer than one diameter: possible only because the feet-only model has no foot-
 `cat_walk_v3.yaml` adds `feet_overlap` (penalty below 7 cm), which removes it at a small cost in hits and
 tracking. Still to check: more seeds, and 12% of v3 touchdowns come after a swing of <= 2 steps (contact chatter).
 
-### Cat walk with action delay (`configs/experiments/cat_walk_v3_latency.yaml`): the baseline since 2026-12-09
+### Cat walk with action delay (`configs/experiments/cat_walk_v3_latency.yaml`): the baseline from 2026-12-09 to 2026-12-11
 
 v3 fell in 44 ± 39% of the Gazebo commands where the PD torques arrive late over ROS (0% when the same nodes keep
 up at 1/4 speed), and the training env had no delay at all. `v3_latency` = v3 + one change: each training
@@ -219,7 +219,7 @@ MuJoCo MJX, no pushes, 3 seeds each (mean): falls / register hits / register err
 
 Without delay the gait is the same (3 feet down 80 vs 76%, duty factor 0.67 vs 0.66, 0% falls with pushes,
 no overlapping feet); the cost is a little tracking (+0.004 m/s, +0.014 m/s with pushes). So v3_latency is
-the cat walk baseline: experiments start from it and change one thing.
+the cat walk baseline after v3 (until 2026-12-11, see the next section).
 
 **Gazebo (2026-12-10).** No artificial delay, only the real lag of the PD over ROS. That lag depends on the load
 of the PC, so v3 was run again the same day, alternating with v3_latency (both at about 0.5x real time). Mean of
@@ -239,7 +239,7 @@ not upright when the policy started (bad start-up) were repeated, for both polic
 that precision. Reports: `versions/v3_latency/report.md`, `versions/v3/report.md`. Figures, CSVs and slide text:
 `versions/v3_latency/presentation/` (`python scripts/plot_latency.py`); report section: `report_snippets/v3_latency.tex`.
 
-### Cat walk with action history (`configs/experiments/cat_walk_v3_latency_hist3.yaml`)
+### Cat walk with action history (`configs/experiments/cat_walk_v3_latency_hist3.yaml`): the baseline since 2026-12-11
 
 `v3_latency` + one change: the policy sees its last 3 actions (`env.overrides.action_history_len: 3`, default 1 =
 no change). Without it the observation holds only a_{t-2}; now also a_{t-1} and a_{t-3}, which are the actions the
@@ -262,7 +262,10 @@ Register hits / lin. vel. error [m/s]:
 No falls: 0 of 42 Gazebo runs for each policy (pushes included) and 0% in MuJoCo up to 60 ms. The criterion is met.
 The cost is the velocity error in Gazebo (+0.006 to +0.010 m/s without pushes). With 3 seeds the ranges still
 overlap (Gazebo without lag: 73-89% vs 83-98%). The comparison does not show that the policy really infers the
-delay. Three runs of v3_latency with a bad start-up were repeated. Report: `versions/v3_latency_hist3/report.md`;
+delay. Three runs of v3_latency with a bad start-up were repeated.
+
+**Decision (2026-12-11):** v3_latency_hist3 is the cat walk baseline: experiments start from it and change one
+thing. Report section: `report_snippets/v3_latency_hist3.tex`. Report: `versions/v3_latency_hist3/report.md`;
 figures and slide text: `versions/v3_latency_hist3/presentation/`.
 
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
@@ -340,4 +343,4 @@ landing is ~20 steps after release); `action_mode` delta vs default; DR on/off.
 |---|---|---|---|---|---|
 | | `go1_ppo_base_s{0,1,2}` | none (baseline) | reference | | |
 | 2026-12-10 | `go1_catwalk_v3_latency_s{0,1,2}` | v3 + random action delay of 0-40 ms in training | v3 falls in Gazebo because the torques arrive late, so training with delay should fix it | lin RMSE 0.106 (v3 0.102); falls at 40 ms in MuJoCo 0% (v3 93%); Gazebo, PD over ROS: 0 of 9 runs (v3 6 of 9) | Confirmed. Cost: fewer register hits in Gazebo without lag (82 vs 98%). New baseline |
-| 2026-12-11 | `go1_catwalk_v3_latency_hist3_s{0,1,2}` | v3_latency + the policy sees its last 3 actions | it can infer the delay and place the feet better | Gazebo without lag: register hits 93% (v3_latency 81%), lin RMSE 0.092 (0.082); 0 falls in 42 runs; 0% falls at 40 ms in MuJoCo | Criterion met. Cost: a little velocity tracking in Gazebo |
+| 2026-12-11 | `go1_catwalk_v3_latency_hist3_s{0,1,2}` | v3_latency + the policy sees its last 3 actions | it can infer the delay and place the feet better | Gazebo without lag: register hits 93% (v3_latency 81%), lin RMSE 0.092 (0.082); 0 falls in 42 runs; 0% falls at 40 ms in MuJoCo | Criterion met. Cost: a little velocity tracking in Gazebo. New baseline |

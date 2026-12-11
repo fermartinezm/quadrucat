@@ -40,17 +40,22 @@ Base code ready, no real policy trained yet.
 ## Cat mode
 
 Two extra tasks (see [EXPERIMENTS.md](EXPERIMENTS.md) §5-6):
-- **`configs/experiments/cat_walk_v3_latency.yaml` (cat walk baseline, since 2026-12-09)**: cat-like
+- **`configs/experiments/cat_walk_v3_latency_hist3.yaml` (cat walk baseline, since 2026-12-11)**: cat-like
   walk with *direct register* (each hind foot lands where the same-side front foot stepped), 3-foot
-  support, a narrow track, pushes during training, no overlapping feet, and a random action delay of
-  0-40 ms during training. Over 3 seeds: 0% falls under pushes, 94% register hits, 1.1 cm median
-  register error, and no falls with up to 60 ms of delay. In Gazebo with the PD over ROS it falls in 0 of 9
-  runs (v3: 6 of 9). New experiments start from this config and change one thing. Figures, data and slide
-  text: [`versions/v3_latency/presentation/`](versions/v3_latency/presentation/slides.md).
-- `configs/cat_walk_v3.yaml` (v3) is the previous baseline: the same walk without the delay in training.
-  It falls in 93% of the episodes when the motors get the action 40 ms late (EXPERIMENTS.md §5).
-  `configs/cat_walk.yaml` (v1) and `cat_walk_v2.yaml` are the earlier steps. All of them use the same
-  observation as the base policy, so they deploy the same way.
+  support, a narrow track, pushes during training, no overlapping feet, a random action delay of 0-40 ms
+  during training, and a policy that sees its last 3 actions. Over 3 seeds in MuJoCo: 0% falls under pushes,
+  94% register hits, 0.9 cm median register error, and no falls with up to 60 ms of delay. In Gazebo: no falls
+  in 42 runs, 93% register hits without lag and 97% with the PD over ROS. New experiments start from this
+  config and change one thing. Figures, data and slide text:
+  [`versions/v3_latency_hist3/presentation/`](versions/v3_latency_hist3/presentation/slides.md).
+- `configs/experiments/cat_walk_v3_latency.yaml` (v3_latency) is the previous baseline: the same walk, but the
+  policy sees only one action. It does not fall with delay either, but in Gazebo it places the hind feet less
+  precisely (81% register hits without lag, 91% with the PD over ROS); it tracks the velocity slightly better
+  there (0.082 vs 0.092 m/s without lag). See EXPERIMENTS.md §5.
+- `configs/cat_walk_v3.yaml` (v3) has no delay in training and falls in 93% of the episodes when the motors get
+  the action 40 ms late. `configs/cat_walk.yaml` (v1) and `cat_walk_v2.yaml` are the earlier steps. All of these
+  use the same observation as the base policy; `v3_latency_hist3` adds 24 values (two more actions), which
+  `policy.npz` declares and the ROS node fills in by itself.
 - **`configs/cat_fall.yaml`**: dropped from a height with a random orientation, the robot must land
   on its feet and stand up. Limited by the hardware: no spine and no tail.
 

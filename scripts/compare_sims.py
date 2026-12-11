@@ -27,7 +27,7 @@ VERSIONS = {
     "go1_ppo_base": ("base", "Go1 velocity tracking (configs/base.yaml)"),
     "go1_catwalk": ("v1", "cat walk v1 (configs/cat_walk.yaml)"),
     "go1_catwalk_v2": ("v2", "cat walk v2 (configs/cat_walk_v2.yaml)"),
-    "go1_catwalk_v3": ("v3", "cat walk v3, the previous cat walk baseline (configs/cat_walk_v3.yaml)"),
+    "go1_catwalk_v3": ("v3", "cat walk v3, the cat walk baseline until 2026-12-09 (configs/cat_walk_v3.yaml)"),
     "go1_cat_terrain": ("terrain", "cat walk on rough ground, stairs, drops and beams (configs/cat_terrain.yaml)"),
     "go1_cat_terrain_blind": ("terrain_blind", "terrain ablation: no height scan (experiments/terrain_blind.yaml)"),
     "go1_cat_terrain_no_curriculum": ("terrain_no_curriculum",
@@ -42,9 +42,9 @@ VERSIONS = {
     "go1_catwalk_500m": ("v1_500m", "cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8)"),
     "v3_local": ("v3_local", "cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml)"),
     "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
-    "go1_catwalk_v3_latency": ("v3_latency", "cat walk baseline since 2026-12-09: v3 + random action latency of "
+    "go1_catwalk_v3_latency": ("v3_latency", "the previous cat walk baseline (2026-12-09 to 2026-12-11): v3 + random action latency of "
                                "0-40 ms in training (experiments/cat_walk_v3_latency.yaml)"),
-    "go1_catwalk_v3_latency_hist3": ("v3_latency_hist3", "v3_latency + the policy sees its last 3 actions "
+    "go1_catwalk_v3_latency_hist3": ("v3_latency_hist3", "cat walk baseline since 2026-12-11: v3_latency + the policy sees its last 3 actions "
                                      "(experiments/cat_walk_v3_latency_hist3.yaml)"),
     "v3_no_three_foot": ("v3_no_three_foot", "v3 ablation: three_foot_support = 0"),
     "v3_no_track_width": ("v3_no_track_width", "v3 ablation: foot_track_width = 0"),
