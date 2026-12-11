@@ -42,6 +42,9 @@ VERSIONS = {
     "go1_catwalk_500m": ("v1_500m", "cat walk v1 trained 500M steps (configs/cat_walk.yaml, ppo.num_timesteps=5e8)"),
     "v3_local": ("v3_local", "cat walk v3 re-trained on the laptop GPU, control for the v3 ablations (configs/cat_walk_v3.yaml)"),
     "v3_no_register": ("v3_no_register", "v3 ablation: direct_register = 0"),
+    "go1_catwalk_v3_no_register": ("v3_no_register_kaggle",
+                                   "v3 ablation direct_register = 0, Kaggle T4, seed 0 (reproducibility check of laptop s0; "
+                                   "configs/experiments/cat_walk_v3_no_register.yaml)"),
     "go1_catwalk_v3_latency": ("v3_latency", "the previous cat walk baseline (2026-12-09 to 2026-12-11): v3 + random action latency of "
                                "0-40 ms in training (experiments/cat_walk_v3_latency.yaml)"),
     "go1_catwalk_v3_latency_hist3": ("v3_latency_hist3", "cat walk baseline since 2026-12-11: v3_latency + the policy sees its last 3 actions "
