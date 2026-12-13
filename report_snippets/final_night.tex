@@ -1,0 +1,91 @@
+% Delay range x action memory (final night, 12-13 Dec 2026). Needs \usepackage{graphicx,booktabs}.
+% Goes after v3_latency_hist3.tex (Section "Action history"). Upload
+% versions/final_night_2026-12/presentation/delay_sweep.png to figures/final_night/ in Overleaf.
+% Every number comes from versions/final_night_2026-12/README.md (mean over seeds, scripts/final_night_tables.py).
+\subsection{Delay range and action memory}
+\label{sec:delay-memory}
+
+\paragraph{Motivation.}
+With a random action delay the problem becomes partially observable: the state no longer contains the actions that
+were sent but have not reached the motors yet, and the action history is a finite-memory stand-in for that missing
+state (Section~\ref{sec:action-history}). Two questions remain open: can the cat walk learn a larger delay range, and
+how many past actions must the policy see for it? Our hypothesis was that with up to four control steps of delay
+(80\,ms) a memory of three actions cannot cover the oldest action still on its way to the motors, so five actions
+should beat three.
+
+\paragraph{Method.}
+Starting from the baseline \texttt{v3\_latency\_hist3}, each variant changes the delay range in training
+(0--40\,ms or 0--80\,ms), the memory length (1, 3 or 5 past actions), or both. The baseline itself was re-trained on
+the same machine as the control. The four main variants have three seeds; the two one-action variants, added to fill
+the grid, have two seeds (0--40\,ms) and one seed (0--80\,ms). Each run trains for 300M steps with 8192 environments
+(about 25 minutes on an RTX~4060 laptop GPU). Besides the usual evaluations, every run was tested in MuJoCo MJX with a
+fixed delay of 20--100\,ms, so 100\,ms is outside every training range, and with the motor stiffness $K_p$ at
+0.8$\times$ and 1.2$\times$ the trained value. Twelve main runs and one fill run were also evaluated in Gazebo on
+native Linux, with the same six conditions as in Section~\ref{sec:action-history}.
+
+\paragraph{Results.}
+\begin{table}[htbp]
+  \centering
+  \caption{Delay range $\times$ action memory (mean over seeds). Clean test and delay sweep in MuJoCo MJX without
+    pushes; the delay sweep applies every action exactly $k \times 20$\,ms late. Gazebo: register hits with the PD in
+    Gazebo, without pushes. No variant falls in Gazebo in any condition.}
+  \label{tab:delay-memory}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccrrrrr}
+    \toprule
+    & & & \multicolumn{2}{c}{No delay} & \multicolumn{2}{c}{Falls} & \multicolumn{1}{c}{Hits} & \multicolumn{1}{c}{Gazebo} \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}\cmidrule(lr){9-9}
+    Actions & Delay & Seeds & Reg.\ err. & Hits & 80\,ms & 100\,ms & 100\,ms & hits \\
+    \midrule
+    1 & 0--40\,ms & 2 & 1.2\,cm & 95\% & 1\% & 70\% & 35\% & 96\%$^{*}$ \\
+    3 & 0--40\,ms & 3 & 0.9\,cm & 93\% & 6\% & 44\% & 36\% & 94\% \\
+    5 & 0--40\,ms & 3 & 0.9\,cm & 93\% & 0\% & 33\% & 42\% & 98\% \\
+    \midrule
+    1 & 0--80\,ms & 1 & 1.5\,cm & 89\% & 0\% & 0\% & 81\% & -- \\
+    3 & 0--80\,ms & 3 & 1.3\,cm & 92\% & 0\% & 0\% & 80\% & 90\% \\
+    5 & 0--80\,ms & 3 & 1.2\,cm & 91\% & 0\% & 0\% & 83\% & 87\% \\
+    \bottomrule
+    \multicolumn{9}{l}{\footnotesize $^{*}$ seed 0 only.}
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/final_night/delay_sweep.png}
+  \caption{Falls and register hits against a fixed action delay in MuJoCo MJX. The policies trained with 0--80\,ms
+    of delay do not fall up to 100\,ms; those trained with 0--40\,ms start to fall beyond their training range.}
+  \label{fig:delay-sweep}
+\end{figure}
+
+Table~\ref{tab:delay-memory} and Figure~\ref{fig:delay-sweep} show that \emph{the delay range in training is what
+matters}. Every policy trained with 0--80\,ms has 0\% falls at every tested delay, including 100\,ms, and keeps
+80--83\% register hits there; the policies trained with 0--40\,ms fall in 33--70\% of the episodes at 100\,ms and keep
+only 35--42\% hits. The cost is small: about 0.3\,cm more register error without delay, with the same gait, velocity
+tracking (0.096 vs 0.095\,m/s) and no falls under pushes. \emph{The memory length barely matters}: within the trained
+range one, three and five actions are within seed noise, and at 80\,ms three actions do as well as five (0\% falls,
+88 vs 89\% hits). Only beyond the trained range does a longer memory degrade more gracefully (70\,$\rightarrow$\,44\,$\rightarrow$\,33\% falls at 100\,ms).
+The hypothesis is therefore rejected. A changed motor stiffness ($K_p$ $\pm$20\%) causes no falls in any variant; a
+stiffer motor costs 3--8 points of register hits for all of them, so this robustness comes from the existing domain
+randomization and noise, not from the delay.
+
+In Gazebo all variants transfer with 0 falls in all six conditions (pushes and 1/4-speed physics included) and
+82--100\% register hits, and the differences between variants are within seed noise (standard deviations up to 16
+points). Training with 0--80\,ms buys nothing in Gazebo, where the delay is small.
+
+\paragraph{Gazebo on native Linux.}
+These were the first Gazebo runs on native Linux instead of WSL. Three environment problems, not the policy, first
+made the robot fall: OpenBLAS starting a thread per core for every small matrix product (Gazebo at 0.35$\times$ real
+time and the ``PD over ROS'' torques at about 140\,Hz instead of 500\,Hz), a Gazebo server surviving the previous
+launch, and a protobuf version clash in the policy node. With one environment variable or command for each, Gazebo
+runs at real time and ``PD over ROS'' is as good as the PD inside Gazebo. The one-action configuration
+(\texttt{v3\_latency}, seed 0) then reaches 96\% register hits, against 82\,$\pm$\,9\% under WSL, so part of the WSL gap
+that motivated the action history may have come from the machine. With a single seed this does not show that three
+actions are unnecessary in Gazebo.
+
+\paragraph{Discussion.}
+We keep \texttt{v3\_latency\_hist3} as the baseline. For a real robot whose delay could exceed 40\,ms (Wi-Fi, a loaded
+onboard computer), training with 0--80\,ms is cheap insurance: no falls up to 100\,ms for 0.3\,cm of register error.
+A likely reason why memory length matters so little is that the joint positions and velocities already show the
+effect of the actions that arrived, so the recent actions plus the measured state are enough; we did not test this.
+Limits: the one-action variants have only one or two seeds, the delay sweep uses a fixed delay while training uses a
+random one, only a symmetric $K_p$ scaling was tested, and the Gazebo evaluation has three repetitions per seed.
