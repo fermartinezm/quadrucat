@@ -1,0 +1,66 @@
+version,seed,condition,fall_rate,register_hit_rate,register_err_cm,lin_vel_rmse
+hist1_local,0,Gazebo PD,0.0,0.9587,2.12,0.0928
+hist1_local,0,PD over ROS,0.0,0.9836,1.68,0.0976
+hist1_local,0,"PD over ROS, 1/4 speed",0.0,0.9948,1.62,0.0978
+hist1_local,0,"Gazebo PD, pushes",0.0,0.9032,2.44,0.1533
+hist1_local,0,"PD over ROS, pushes",0.0,0.9323,1.69,0.157
+hist3_local,0,Gazebo PD,0.0,0.9784,2.39,0.0714
+hist3_local,0,PD over ROS,0.0,0.9879,1.61,0.0847
+hist3_local,0,"PD over ROS, 1/4 speed",0.0,1.0,1.64,0.0775
+hist3_local,0,"Gazebo PD, pushes",0.0,0.92,2.49,0.1457
+hist3_local,0,"PD over ROS, pushes",0.0,0.9117,2.07,0.1554
+hist3_local,1,Gazebo PD,0.0,0.8878,3.05,0.092
+hist3_local,1,PD over ROS,0.0,0.9387,2.6,0.1029
+hist3_local,1,"PD over ROS, 1/4 speed",0.0,0.9737,2.36,0.0969
+hist3_local,1,"Gazebo PD, pushes",0.0,0.8459,3.16,0.1583
+hist3_local,1,"PD over ROS, pushes",0.0,0.8349,2.8,0.1719
+hist3_local,2,Gazebo PD,0.0,0.9622,2.46,0.1089
+hist3_local,2,PD over ROS,0.0,0.9839,1.68,0.117
+hist3_local,2,"PD over ROS, 1/4 speed",0.0,1.0,1.89,0.1107
+hist3_local,2,"Gazebo PD, pushes",0.0,0.887,3.01,0.1683
+hist3_local,2,"PD over ROS, pushes",0.0,0.9225,2.23,0.1819
+hist5,0,Gazebo PD,0.0,0.9841,2.27,0.0697
+hist5,0,PD over ROS,0.0,0.9815,1.61,0.0854
+hist5,0,"PD over ROS, 1/4 speed",0.0,0.9912,1.72,0.0759
+hist5,0,"Gazebo PD, pushes",0.0,0.9317,2.22,0.1401
+hist5,0,"PD over ROS, pushes",0.0,0.8829,2.05,0.1545
+hist5,1,Gazebo PD,0.0,0.9931,2.4,0.0861
+hist5,1,PD over ROS,0.0,0.9972,1.54,0.0901
+hist5,1,"PD over ROS, 1/4 speed",0.0,1.0,1.77,0.0904
+hist5,1,"Gazebo PD, pushes",0.0,0.9444,2.51,0.1507
+hist5,1,"PD over ROS, pushes",0.0,0.948,1.95,0.1577
+hist5,2,Gazebo PD,0.0,0.9571,2.75,0.0827
+hist5,2,PD over ROS,0.0,0.8575,2.77,0.1079
+hist5,2,"PD over ROS, 1/4 speed",0.0,0.9948,2.17,0.0848
+hist5,2,"Gazebo PD, pushes",0.0,0.8854,3.08,0.1525
+hist5,2,"PD over ROS, pushes",0.0,0.8457,2.71,0.1656
+hist3_lat80,0,Gazebo PD,0.0,0.987,2.18,0.0648
+hist3_lat80,0,PD over ROS,0.0,0.9265,1.77,0.0792
+hist3_lat80,0,"PD over ROS, 1/4 speed",0.0,1.0,1.8,0.0717
+hist3_lat80,0,"Gazebo PD, pushes",0.0,0.9248,2.53,0.1476
+hist3_lat80,0,"PD over ROS, pushes",0.0,0.8954,2.1,0.1559
+hist3_lat80,1,Gazebo PD,0.0,0.8135,2.71,0.0841
+hist3_lat80,1,PD over ROS,0.0,0.8499,2.65,0.0833
+hist3_lat80,1,"PD over ROS, 1/4 speed",0.0,0.8495,2.64,0.0833
+hist3_lat80,1,"Gazebo PD, pushes",0.0,0.7836,3.15,0.1566
+hist3_lat80,1,"PD over ROS, pushes",0.0,0.8456,2.63,0.1584
+hist3_lat80,2,Gazebo PD,0.0,0.9128,2.42,0.0705
+hist3_lat80,2,PD over ROS,0.0,0.9723,1.97,0.0806
+hist3_lat80,2,"PD over ROS, 1/4 speed",0.0,0.9954,1.75,0.0769
+hist3_lat80,2,"Gazebo PD, pushes",0.0,0.8664,2.58,0.1494
+hist3_lat80,2,"PD over ROS, pushes",0.0,0.8732,2.24,0.1644
+hist5_lat80,0,Gazebo PD,0.0,0.679,3.49,0.0774
+hist5_lat80,0,PD over ROS,0.0,0.8423,1.98,0.0914
+hist5_lat80,0,"PD over ROS, 1/4 speed",0.0,0.7967,2.6,0.0805
+hist5_lat80,0,"Gazebo PD, pushes",0.0,0.687,3.39,0.1501
+hist5_lat80,0,"PD over ROS, pushes",0.0,0.8471,2.48,0.1635
+hist5_lat80,1,Gazebo PD,0.0,0.9857,2.48,0.0844
+hist5_lat80,1,PD over ROS,0.0,1.0,1.94,0.0931
+hist5_lat80,1,"PD over ROS, 1/4 speed",0.0,1.0,1.88,0.0932
+hist5_lat80,1,"Gazebo PD, pushes",0.0,0.8962,2.68,0.1629
+hist5_lat80,1,"PD over ROS, pushes",0.0,0.9224,2.06,0.1642
+hist5_lat80,2,Gazebo PD,0.0,0.9346,2.5,0.076
+hist5_lat80,2,PD over ROS,0.0,0.921,1.84,0.1009
+hist5_lat80,2,"PD over ROS, 1/4 speed",0.0,0.9713,1.95,0.0834
+hist5_lat80,2,"Gazebo PD, pushes",0.0,0.8688,2.53,0.1509
+hist5_lat80,2,"PD over ROS, pushes",0.0,0.8928,2.14,0.1579

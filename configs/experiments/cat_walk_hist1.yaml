@@ -1,0 +1,8 @@
+# Final night 2026-12-12 (laptop): memory of only the last action (= v3_latency), re-trained here
+# Compared with the cat walk baseline v3_latency_hist3 (0-40 ms random action delay in training, policy sees
+# its last 3 actions). Results: versions/final_night_2026-12/README.md, versions/hist1_local/report.md.
+base: cat_walk_v3_latency_hist3.yaml
+experiment_name: hist1_local
+env:
+  overrides:
+    action_history_len: 1

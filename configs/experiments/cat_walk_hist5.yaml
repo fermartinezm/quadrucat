@@ -1,0 +1,8 @@
+# Final night 2026-12-12 (laptop): does a longer action memory (5 actions) help by itself?
+# Compared with the cat walk baseline v3_latency_hist3 (0-40 ms random action delay in training, policy sees
+# its last 3 actions). Results: versions/final_night_2026-12/README.md, versions/hist5/report.md.
+base: cat_walk_v3_latency_hist3.yaml
+experiment_name: hist5
+env:
+  overrides:
+    action_history_len: 5

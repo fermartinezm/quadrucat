@@ -61,6 +61,20 @@ VERSIONS = {
         "action_rate", "energy", "feet_air_time", "feet_clearance", "feet_slip", "orientation", "pose",
         "termination")},
     "ablate_clearance_energy": ("base_no_clearance_energy", "base ablation: feet_clearance = energy = 0"),
+    # final night, 12-13 Dec 2026 (laptop): how much delay can the cat walk learn, and how many past actions must
+    # it see? One change each vs v3_latency_hist3, see versions/final_night_2026-12/README.md
+    "hist3_local": ("hist3_local", "v3_latency_hist3 (0-40 ms delay in training, sees its last 3 actions) re-trained "
+                    "on the laptop: control for the final-night variants (experiments/cat_walk_v3_latency_hist3.yaml)"),
+    "hist3_lat80": ("hist3_lat80", "v3_latency_hist3 trained with 0-80 ms of action delay instead of 0-40 ms "
+                    "(experiments/cat_walk_hist3_lat80.yaml)"),
+    "hist5": ("hist5", "v3_latency_hist3 with the last 5 actions in the observation instead of 3 "
+              "(experiments/cat_walk_hist5.yaml)"),
+    "hist5_lat80": ("hist5_lat80", "v3_latency_hist3 with 0-80 ms of delay and the last 5 actions "
+                    "(experiments/cat_walk_hist5_lat80.yaml)"),
+    "hist1_local": ("hist1_local", "v3_latency_hist3 with only the last action in the observation (= v3_latency), "
+                    "laptop (experiments/cat_walk_hist1.yaml)"),
+    "hist1_lat80": ("hist1_lat80", "v3_latency_hist3 with 0-80 ms of delay and only the last action "
+                    "(experiments/cat_walk_hist1_lat80.yaml)"),
 }
 
 # Terrain crossing (scripts/evaluate_terrain.py, Gazebo: analyze_gazebo_log.py --tag gazebo_terrain)
@@ -103,6 +117,14 @@ LATENCY_CONDITIONS = [
     ("20 ms (1 step)", "mujoco", ["eval_cat_lat1"]),
     ("40 ms (2 steps)", "mujoco", ["eval_cat_lat2"]),
     ("60 ms (3 steps)", "mujoco", ["eval_cat_lat3"]),
+    ("80 ms (4 steps)", "mujoco", ["eval_cat_lat4"]),
+    ("100 ms (5 steps)", "mujoco", ["eval_cat_lat5"]),
+]
+# Motor model mismatch (evaluate_cat.py --tag kp28/kp42: motor stiffness Kp 0.8x / 1.2x the trained 35 N m/rad)
+KP_CONDITIONS = [
+    ("Kp 35 (as trained)", "mujoco", ["eval_cat_default"]),
+    ("Kp 28 (0.8x)", "mujoco", ["eval_cat_kp28"]),
+    ("Kp 42 (1.2x)", "mujoco", ["eval_cat_kp42"]),
 ]
 GAZEBO_NOTE = (
     "'Gazebo': the policy node (ROS 2, 50 Hz) sends joint targets and Gazebo runs the PD (Kp 35, "
@@ -218,6 +240,9 @@ def build_report(version: str, root: pathlib.Path) -> str | None:
     if any(n_seeds(c) for c in LATENCY_CONDITIONS[1:]):
         lines += ["", "## Action latency, MuJoCo MJX, no pushes (motors get the action of k control steps ago)", ""]
         lines += table(LATENCY_CONDITIONS)
+    if any(n_seeds(c) for c in KP_CONDITIONS[1:]):
+        lines += ["", "## Motor stiffness mismatch, MuJoCo MJX, no pushes (Kp at test time, trained with 35)", ""]
+        lines += table(KP_CONDITIONS)
     lines += _terrain_section(vdir, seeds) + _fall_section(vdir, seeds)
     ff = [[v for s in seeds if (v := _value(vdir, "mujoco", s, ["eval_cat_footfalls"], k)) is not None] for k, *_ in FOOTFALLS]
     if any(ff):

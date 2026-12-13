@@ -1,0 +1,60 @@
+{
+  "tag": "noise2x",
+  "overrides": [
+    "env.overrides.pert_config.enable=false",
+    "env.overrides.noise_config.level=2.0"
+  ],
+  "episodes": 16,
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.10745911091737106,
+      "yaw_rate_rmse": 0.16408011230520686,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.10176430343392719,
+      "yaw_rate_rmse": 0.16141026137711223,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.10572054463485073,
+      "yaw_rate_rmse": 0.1774629898125446,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "lin_vel_rmse": 0.10848332331144944,
+      "yaw_rate_rmse": 0.1797774293290285,
+      "fall_rate": 0.0,
+      "survival_s": 20.0
+    }
+  ],
+  "mean": {
+    "lin_vel_rmse": 0.10585682057439962,
+    "yaw_rate_rmse": 0.17068269820597307,
+    "fall_rate": 0.0,
+    "survival_s": 20.0
+  }
+}

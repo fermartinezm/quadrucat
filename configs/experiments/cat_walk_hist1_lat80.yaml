@@ -1,0 +1,9 @@
+# Final night 2026-12-12 (laptop): 0-80 ms delay with only the last action
+# Compared with the cat walk baseline v3_latency_hist3 (0-40 ms random action delay in training, policy sees
+# its last 3 actions). Results: versions/final_night_2026-12/README.md, versions/hist1_lat80/report.md.
+base: cat_walk_v3_latency_hist3.yaml
+experiment_name: hist1_lat80
+env:
+  overrides:
+    action_history_len: 1
+    action_latency_steps_max: 4      # 0-4 control steps of 20 ms = 0-80 ms
