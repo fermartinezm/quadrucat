@@ -299,8 +299,9 @@ mkdir -p runs/_queue && cp versions/final_night_2026-12/queue/{final.sh,final_pl
 ```
 
 **4. Gazebo** (CPU only, ~30 min per run, can run next to training). Used here: Ubuntu 22.04, ROS 2 **Humble**, Gazebo
-**Harmonic** 8.11 with `gz_ros2_control` built from source for Harmonic (`GZ_VERSION=harmonic`). `ros2/README.md`
-describes a Jazzy setup instead, which should work the same. Build `ros2/quadrucat_deploy` in a colcon workspace
+**Harmonic** 8.11 with `gz_ros2_control` built from source for Harmonic (`GZ_VERSION=harmonic`). The install
+commands are in [`ros2/README.md`](../../ros2/README.md), section "Native Ubuntu 22.04 + ROS 2 Humble + Gazebo
+Harmonic"; the Jazzy setup there should work the same. Build `ros2/quadrucat_deploy` in a colcon workspace
 (here `~/quadrucat_ws`, with a symlink to the package). Then **edit the `source` lines at the top of
 `gz_eval.sh` to your own ROS workspaces**: the ones there are this laptop's. Keep its three environment fixes (see
 "Native Linux findings"). Then run:
