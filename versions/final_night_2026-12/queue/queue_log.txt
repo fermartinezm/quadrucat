@@ -1,0 +1,255 @@
+[Sat 22:27:05] ===== final-night queue started (GPU deadline Sun 07:30, plan runs/_queue/final_plan.txt) =====
+[Sat 22:27:07] START hist3_local seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml )  est ~33 min
+[Sat 22:52:40] TRAIN hist3_local seed 0 done in 25 min -> runs/hist3_local_s0_20261212-222711
+[Sat 22:59:36] DONE  hist3_local seed 0 in 32 min: register 1.0 cm hits 91% lin 0.091 | push falls 0% | delay falls 40ms 0% 80ms 12% 100ms 38%
+[Sat 22:59:37] START hist3_lat80 seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sat 23:25:07] TRAIN hist3_lat80 seed 0 done in 25 min -> runs/hist3_lat80_s0_20261212-225941
+[Sat 23:32:01] DONE  hist3_lat80 seed 0 in 32 min: register 1.4 cm hits 92% lin 0.094 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sat 23:32:02] START hist5 seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5)  est ~33 min
+[Sat 23:57:47] TRAIN hist5 seed 0 done in 25 min -> runs/hist5_s0_20261212-233206
+[Sun 00:04:42] DONE  hist5 seed 0 in 32 min: register 1.2 cm hits 88% lin 0.094 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 25%
+[Sun 00:04:43] START hist5_lat80 seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5 env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sun 00:30:25] TRAIN hist5_lat80 seed 0 done in 25 min -> runs/hist5_lat80_s0_20261213-000447
+[Sun 00:37:20] DONE  hist5_lat80 seed 0 in 32 min: register 1.0 cm hits 94% lin 0.105 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 00:37:22] START hist3_local seed 1  (configs/experiments/cat_walk_v3_latency_hist3.yaml )  est ~33 min
+[Sun 01:02:02] GZ hist3_local_s0_20261212-222711 pd_r0
+[Sun 01:02:10] GZ WARN pd_r0 wrote no CSV, see runs/hist3_local_s0_20261212-222711/gazebo_logs/pd_r0.launch.log
+[Sun 01:02:10] GZ hist3_local_s0_20261212-222711 pd_push_r0
+[Sun 01:02:19] GZ WARN pd_push_r0 wrote no CSV, see runs/hist3_local_s0_20261212-222711/gazebo_logs/pd_push_r0.launch.log
+[Sun 01:02:19] GZ hist3_local_s0_20261212-222711 ros_r0
+[Sun 01:02:49] TRAIN hist3_local seed 1 done in 25 min -> runs/hist3_local_s1_20261213-003725
+[Sun 01:03:54] GZ hist3_local_s0_20261212-222711 ros_push_r0
+[Sun 01:04:05] GZ WARN ros_push_r0 wrote no CSV, see runs/hist3_local_s0_20261212-222711/gazebo_logs/ros_push_r0.launch.log
+[Sun 01:04:05] GZ hist3_local_s0_20261212-222711 pd_r1
+[Sun 01:04:13] GZ WARN pd_r1 wrote no CSV, see runs/hist3_local_s0_20261212-222711/gazebo_logs/pd_r1.launch.log
+[Sun 01:04:13] GZ hist3_local_s0_20261212-222711 pd_push_r1
+[Sun 01:04:23] GZ WARN pd_push_r1 wrote no CSV, see runs/hist3_local_s0_20261212-222711/gazebo_logs/pd_push_r1.launch.log
+[Sun 01:04:23] GZ hist3_local_s0_20261212-222711 ros_r1
+[Sun 01:04:47] GZ hist3_local_s0_20261212-222711 pd_r0
+[Sun 01:06:24] GZ hist3_local_s0_20261212-222711 pd_push_r0
+[Sun 01:08:03] GZ hist3_local_s0_20261212-222711 ros_r0
+[Sun 01:09:40] GZ hist3_local_s0_20261212-222711 ros_push_r0
+[Sun 01:11:18] GZ hist3_local_s0_20261212-222711 pd_r1
+[Sun 01:11:50] DONE  hist3_local seed 1 in 34 min: register 0.8 cm hits 94% lin 0.088 | push falls 0% | delay falls 40ms 0% 80ms 2% 100ms 53%
+[Sun 01:11:52] START hist3_lat80 seed 1  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sun 01:13:12] GZ hist3_local_s0_20261212-222711 pd_push_r1
+[Sun 01:14:44] GZ hist3_local_s0_20261212-222711 ros_r1
+[Sun 01:16:16] GZ hist3_local_s0_20261212-222711 ros_push_r1
+[Sun 01:17:49] GZ hist3_local_s0_20261212-222711 pd_r2
+[Sun 01:19:20] GZ hist3_local_s0_20261212-222711 pd_push_r2
+[Sun 01:20:52] GZ hist3_local_s0_20261212-222711 ros_r2
+[Sun 01:22:24] GZ hist3_local_s0_20261212-222711 ros_push_r2
+[Sun 01:23:57] GZ hist3_local_s0_20261212-222711 slow_r0
+[Sun 01:29:35] GZ hist3_local_s0_20261212-222711 slow_push_r0
+[Sun 01:35:18] GZ hist3_local_s0_20261212-222711 Gazebo evaluation done
+[Sun 01:35:30] GZ hist5_lat80_s0_20261213-000447 pd_r0
+[Sun 01:37:02] GZ hist5_lat80_s0_20261213-000447 pd_push_r0
+[Sun 01:37:42] TRAIN hist3_lat80 seed 1 done in 25 min -> runs/hist3_lat80_s1_20261213-011156
+[Sun 01:38:35] GZ hist5_lat80_s0_20261213-000447 ros_r0
+[Sun 01:40:20] GZ hist5_lat80_s0_20261213-000447 ros_push_r0
+[Sun 01:41:57] GZ hist5_lat80_s0_20261213-000447 pd_r1
+[Sun 01:43:36] GZ hist5_lat80_s0_20261213-000447 pd_push_r1
+[Sun 01:45:12] GZ hist5_lat80_s0_20261213-000447 ros_r1
+[Sun 01:46:47] GZ hist5_lat80_s0_20261213-000447 ros_push_r1
+[Sun 01:46:54] DONE  hist3_lat80 seed 1 in 35 min: register 1.3 cm hits 90% lin 0.095 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 01:46:56] START hist5 seed 1  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5)  est ~33 min
+[Sun 01:48:45] GZ hist5_lat80_s0_20261213-000447 pd_r2
+[Sun 01:50:17] GZ hist5_lat80_s0_20261213-000447 pd_push_r2
+[Sun 01:51:49] GZ hist5_lat80_s0_20261213-000447 ros_r2
+[Sun 01:53:21] GZ hist5_lat80_s0_20261213-000447 ros_push_r2
+[Sun 01:54:54] GZ hist5_lat80_s0_20261213-000447 slow_r0
+[Sun 02:00:32] GZ hist5_lat80_s0_20261213-000447 slow_push_r0
+[Sun 02:06:15] GZ hist5_lat80_s0_20261213-000447 Gazebo evaluation done
+[Sun 02:06:16] GZ hist3_lat80_s0_20261212-225941 pd_r0
+[Sun 02:07:47] GZ hist3_lat80_s0_20261212-225941 pd_push_r0
+[Sun 02:09:19] GZ hist3_lat80_s0_20261212-225941 ros_r0
+[Sun 02:10:51] GZ hist3_lat80_s0_20261212-225941 ros_push_r0
+[Sun 02:12:24] GZ hist3_lat80_s0_20261212-225941 pd_r1
+[Sun 02:13:19] TRAIN hist5 seed 1 done in 26 min -> runs/hist5_s1_20261213-014700
+[Sun 02:13:57] GZ hist3_lat80_s0_20261212-225941 pd_push_r1
+[Sun 02:15:40] GZ hist3_lat80_s0_20261212-225941 ros_r1
+[Sun 02:17:16] GZ hist3_lat80_s0_20261212-225941 ros_push_r1
+[Sun 02:18:54] GZ hist3_lat80_s0_20261212-225941 pd_r2
+[Sun 02:20:30] GZ hist3_lat80_s0_20261212-225941 pd_push_r2
+[Sun 02:22:06] GZ hist3_lat80_s0_20261212-225941 ros_r2
+[Sun 02:22:13] DONE  hist5 seed 1 in 35 min: register 0.8 cm hits 96% lin 0.094 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 30%
+[Sun 02:22:14] START hist5_lat80 seed 1  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5 env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sun 02:24:02] GZ hist3_lat80_s0_20261212-225941 ros_push_r2
+[Sun 02:25:35] GZ hist3_lat80_s0_20261212-225941 slow_r0
+[Sun 02:31:13] GZ hist3_lat80_s0_20261212-225941 slow_push_r0
+[Sun 02:36:56] GZ hist3_lat80_s0_20261212-225941 Gazebo evaluation done
+[Sun 02:36:57] GZ hist5_s0_20261212-233206 pd_r0
+[Sun 02:38:29] GZ hist5_s0_20261212-233206 pd_push_r0
+[Sun 02:40:00] GZ hist5_s0_20261212-233206 ros_r0
+[Sun 02:41:33] GZ hist5_s0_20261212-233206 ros_push_r0
+[Sun 02:43:05] GZ hist5_s0_20261212-233206 pd_r1
+[Sun 02:44:37] GZ hist5_s0_20261212-233206 pd_push_r1
+[Sun 02:46:09] GZ hist5_s0_20261212-233206 ros_r1
+[Sun 02:47:41] GZ hist5_s0_20261212-233206 ros_push_r1
+[Sun 02:48:42] TRAIN hist5_lat80 seed 1 done in 26 min -> runs/hist5_lat80_s1_20261213-022218
+[Sun 02:49:15] GZ hist5_s0_20261212-233206 pd_r2
+[Sun 02:50:59] GZ hist5_s0_20261212-233206 pd_push_r2
+[Sun 02:52:36] GZ hist5_s0_20261212-233206 ros_r2
+[Sun 02:54:14] GZ hist5_s0_20261212-233206 ros_push_r2
+[Sun 02:55:52] GZ hist5_s0_20261212-233206 slow_r0
+[Sun 02:57:40] DONE  hist5_lat80 seed 1 in 35 min: register 1.1 cm hits 91% lin 0.101 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 02:57:41] START hist3_local seed 2  (configs/experiments/cat_walk_v3_latency_hist3.yaml )  est ~33 min
+[Sun 03:01:41] GZ hist5_s0_20261212-233206 slow_push_r0
+[Sun 03:07:24] GZ hist5_s0_20261212-233206 Gazebo evaluation done
+[Sun 03:07:31] GZ hist3_local_s1_20261213-003725 pd_r0
+[Sun 03:09:03] GZ hist3_local_s1_20261213-003725 pd_push_r0
+[Sun 03:10:35] GZ hist3_local_s1_20261213-003725 ros_r0
+[Sun 03:12:07] GZ hist3_local_s1_20261213-003725 ros_push_r0
+[Sun 03:13:39] GZ hist3_local_s1_20261213-003725 pd_r1
+[Sun 03:15:11] GZ hist3_local_s1_20261213-003725 pd_push_r1
+[Sun 03:16:43] GZ hist3_local_s1_20261213-003725 ros_r1
+[Sun 03:18:15] GZ hist3_local_s1_20261213-003725 ros_push_r1
+[Sun 03:19:47] GZ hist3_local_s1_20261213-003725 pd_r2
+[Sun 03:21:19] GZ hist3_local_s1_20261213-003725 pd_push_r2
+[Sun 03:22:51] GZ hist3_local_s1_20261213-003725 ros_r2
+[Sun 03:23:20] TRAIN hist3_local seed 2 done in 25 min -> runs/hist3_local_s2_20261213-025745
+[Sun 03:24:26] GZ hist3_local_s1_20261213-003725 ros_push_r2
+[Sun 03:26:11] GZ hist3_local_s1_20261213-003725 slow_r0
+[Sun 03:31:51] GZ hist3_local_s1_20261213-003725 slow_push_r0
+[Sun 03:32:00] DONE  hist3_local seed 2 in 34 min: register 0.8 cm hits 95% lin 0.107 | push falls 0% | delay falls 40ms 0% 80ms 3% 100ms 42%
+[Sun 03:32:01] START hist3_lat80 seed 2  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sun 03:37:43] GZ hist3_local_s1_20261213-003725 Gazebo evaluation done
+[Sun 03:37:44] GZ hist5_lat80_s1_20261213-022218 pd_r0
+[Sun 03:39:16] GZ hist5_lat80_s1_20261213-022218 pd_push_r0
+[Sun 03:40:48] GZ hist5_lat80_s1_20261213-022218 ros_r0
+[Sun 03:42:20] GZ hist5_lat80_s1_20261213-022218 ros_push_r0
+[Sun 03:43:53] GZ hist5_lat80_s1_20261213-022218 pd_r1
+[Sun 03:45:24] GZ hist5_lat80_s1_20261213-022218 pd_push_r1
+[Sun 03:46:56] GZ hist5_lat80_s1_20261213-022218 ros_r1
+[Sun 03:48:28] GZ hist5_lat80_s1_20261213-022218 ros_push_r1
+[Sun 03:50:00] GZ hist5_lat80_s1_20261213-022218 pd_r2
+[Sun 03:51:32] GZ hist5_lat80_s1_20261213-022218 pd_push_r2
+[Sun 03:53:04] GZ hist5_lat80_s1_20261213-022218 ros_r2
+[Sun 03:54:36] GZ hist5_lat80_s1_20261213-022218 ros_push_r2
+[Sun 03:56:08] GZ hist5_lat80_s1_20261213-022218 slow_r0
+[Sun 03:57:44] TRAIN hist3_lat80 seed 2 done in 25 min -> runs/hist3_lat80_s2_20261213-033205
+[Sun 04:01:47] GZ hist5_lat80_s1_20261213-022218 slow_push_r0
+[Sun 04:05:24] DONE  hist3_lat80 seed 2 in 33 min: register 1.1 cm hits 93% lin 0.099 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 04:05:26] START hist5 seed 2  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5)  est ~33 min
+[Sun 04:07:41] GZ hist5_lat80_s1_20261213-022218 Gazebo evaluation done
+[Sun 04:07:42] GZ hist3_lat80_s1_20261213-011156 pd_r0
+[Sun 04:09:14] GZ hist3_lat80_s1_20261213-011156 pd_push_r0
+[Sun 04:10:46] GZ hist3_lat80_s1_20261213-011156 ros_r0
+[Sun 04:12:18] GZ hist3_lat80_s1_20261213-011156 ros_push_r0
+[Sun 04:13:50] GZ hist3_lat80_s1_20261213-011156 pd_r1
+[Sun 04:15:22] GZ hist3_lat80_s1_20261213-011156 pd_push_r1
+[Sun 04:16:53] GZ hist3_lat80_s1_20261213-011156 ros_r1
+[Sun 04:18:26] GZ hist3_lat80_s1_20261213-011156 ros_push_r1
+[Sun 04:19:58] GZ hist3_lat80_s1_20261213-011156 pd_r2
+[Sun 04:21:30] GZ hist3_lat80_s1_20261213-011156 pd_push_r2
+[Sun 04:23:02] GZ hist3_lat80_s1_20261213-011156 ros_r2
+[Sun 04:24:34] GZ hist3_lat80_s1_20261213-011156 ros_push_r2
+[Sun 04:26:06] GZ hist3_lat80_s1_20261213-011156 slow_r0
+[Sun 04:31:17] TRAIN hist5 seed 2 done in 25 min -> runs/hist5_s2_20261213-040530
+[Sun 04:31:45] GZ hist3_lat80_s1_20261213-011156 slow_push_r0
+[Sun 04:37:31] GZ hist3_lat80_s1_20261213-011156 Gazebo evaluation done
+[Sun 04:37:32] GZ hist5_s1_20261213-014700 pd_r0
+[Sun 04:39:02] DONE  hist5 seed 2 in 33 min: register 0.8 cm hits 94% lin 0.093 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 45%
+[Sun 04:39:03] START hist5_lat80 seed 2  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=5 env.overrides.action_latency_steps_max=4)  est ~33 min
+[Sun 04:39:06] GZ hist5_s1_20261213-014700 pd_push_r0
+[Sun 04:41:03] GZ hist5_s1_20261213-014700 ros_r0
+[Sun 04:42:35] GZ hist5_s1_20261213-014700 ros_push_r0
+[Sun 04:44:07] GZ hist5_s1_20261213-014700 pd_r1
+[Sun 04:45:39] GZ hist5_s1_20261213-014700 pd_push_r1
+[Sun 04:47:11] GZ hist5_s1_20261213-014700 ros_r1
+[Sun 04:48:43] GZ hist5_s1_20261213-014700 ros_push_r1
+[Sun 04:50:15] GZ hist5_s1_20261213-014700 pd_r2
+[Sun 04:51:47] GZ hist5_s1_20261213-014700 pd_push_r2
+[Sun 04:53:19] GZ hist5_s1_20261213-014700 ros_r2
+[Sun 04:54:51] GZ hist5_s1_20261213-014700 ros_push_r2
+[Sun 04:56:23] GZ hist5_s1_20261213-014700 slow_r0
+[Sun 05:02:02] GZ hist5_s1_20261213-014700 slow_push_r0
+[Sun 05:05:07] TRAIN hist5_lat80 seed 2 done in 26 min -> runs/hist5_lat80_s2_20261213-043907
+[Sun 05:07:49] GZ hist5_s1_20261213-014700 Gazebo evaluation done
+[Sun 05:08:00] GZ hist3_local_s2_20261213-025745 pd_r0
+[Sun 05:09:38] GZ hist3_local_s2_20261213-025745 pd_push_r0
+[Sun 05:11:14] GZ hist3_local_s2_20261213-025745 ros_r0
+[Sun 05:12:51] GZ hist3_local_s2_20261213-025745 ros_push_r0
+[Sun 05:13:20] DONE  hist5_lat80 seed 2 in 34 min: register 1.3 cm hits 88% lin 0.095 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 05:13:22] START hist1_local seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=1)  est ~36 min
+[Sun 05:14:26] GZ hist3_local_s2_20261213-025745 pd_r1
+[Sun 05:16:19] GZ hist3_local_s2_20261213-025745 pd_push_r1
+[Sun 05:17:51] GZ hist3_local_s2_20261213-025745 ros_r1
+[Sun 05:19:23] GZ hist3_local_s2_20261213-025745 ros_push_r1
+[Sun 05:20:55] GZ hist3_local_s2_20261213-025745 pd_r2
+[Sun 05:22:27] GZ hist3_local_s2_20261213-025745 pd_push_r2
+[Sun 05:23:59] GZ hist3_local_s2_20261213-025745 ros_r2
+[Sun 05:25:31] GZ hist3_local_s2_20261213-025745 ros_push_r2
+[Sun 05:27:03] GZ hist3_local_s2_20261213-025745 slow_r0
+[Sun 05:32:42] GZ hist3_local_s2_20261213-025745 slow_push_r0
+[Sun 05:38:25] GZ hist3_local_s2_20261213-025745 Gazebo evaluation done
+[Sun 05:38:26] GZ hist5_lat80_s2_20261213-043907 pd_r0
+[Sun 05:39:12] TRAIN hist1_local seed 0 done in 25 min -> runs/hist1_local_s0_20261213-051326
+[Sun 05:39:59] GZ hist5_lat80_s2_20261213-043907 pd_push_r0
+[Sun 05:41:43] GZ hist5_lat80_s2_20261213-043907 ros_r0
+[Sun 05:43:21] GZ hist5_lat80_s2_20261213-043907 ros_push_r0
+[Sun 05:44:59] GZ hist5_lat80_s2_20261213-043907 pd_r1
+[Sun 05:46:36] GZ hist5_lat80_s2_20261213-043907 pd_push_r1
+[Sun 05:48:04] DONE  hist1_local seed 0 in 34 min: register 1.2 cm hits 94% lin 0.112 | push falls 0% | delay falls 40ms 0% 80ms 0% 100ms 77%
+[Sun 05:48:06] START hist1_lat80 seed 0  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=1 env.overrides.action_latency_steps_max=4)  est ~36 min
+[Sun 05:48:10] GZ hist5_lat80_s2_20261213-043907 ros_r1
+[Sun 05:50:07] GZ hist5_lat80_s2_20261213-043907 ros_push_r1
+[Sun 05:51:39] GZ hist5_lat80_s2_20261213-043907 pd_r2
+[Sun 05:53:11] GZ hist5_lat80_s2_20261213-043907 pd_push_r2
+[Sun 05:54:43] GZ hist5_lat80_s2_20261213-043907 ros_r2
+[Sun 05:56:15] GZ hist5_lat80_s2_20261213-043907 ros_push_r2
+[Sun 05:57:47] GZ hist5_lat80_s2_20261213-043907 slow_r0
+[Sun 06:03:26] GZ hist5_lat80_s2_20261213-043907 slow_push_r0
+[Sun 06:09:08] GZ hist5_lat80_s2_20261213-043907 Gazebo evaluation done
+[Sun 06:09:10] GZ hist3_lat80_s2_20261213-033205 pd_r0
+[Sun 06:10:41] GZ hist3_lat80_s2_20261213-033205 pd_push_r0
+[Sun 06:12:13] GZ hist3_lat80_s2_20261213-033205 ros_r0
+[Sun 06:13:45] GZ hist3_lat80_s2_20261213-033205 ros_push_r0
+[Sun 06:14:11] TRAIN hist1_lat80 seed 0 done in 26 min -> runs/hist1_lat80_s0_20261213-054810
+[Sun 06:15:21] GZ hist3_lat80_s2_20261213-033205 pd_r1
+[Sun 06:17:05] GZ hist3_lat80_s2_20261213-033205 pd_push_r1
+[Sun 06:18:42] GZ hist3_lat80_s2_20261213-033205 ros_r1
+[Sun 06:20:20] GZ hist3_lat80_s2_20261213-033205 ros_push_r1
+[Sun 06:21:56] GZ hist3_lat80_s2_20261213-033205 pd_r2
+[Sun 06:23:00] DONE  hist1_lat80 seed 0 in 34 min: register 1.5 cm hits 89% lin 0.108 | push falls 3% | delay falls 40ms 0% 80ms 0% 100ms 0%
+[Sun 06:23:01] START hist1_local seed 1  (configs/experiments/cat_walk_v3_latency_hist3.yaml --set env.overrides.action_history_len=1)  est ~36 min
+[Sun 06:23:30] GZ hist3_lat80_s2_20261213-033205 pd_push_r2
+[Sun 06:25:24] GZ hist3_lat80_s2_20261213-033205 ros_r2
+[Sun 06:26:56] GZ hist3_lat80_s2_20261213-033205 ros_push_r2
+[Sun 06:28:29] GZ hist3_lat80_s2_20261213-033205 slow_r0
+[Sun 06:34:07] GZ hist3_lat80_s2_20261213-033205 slow_push_r0
+[Sun 06:39:50] GZ hist3_lat80_s2_20261213-033205 Gazebo evaluation done
+[Sun 06:39:51] GZ hist5_s2_20261213-040530 pd_r0
+[Sun 06:41:23] GZ hist5_s2_20261213-040530 pd_push_r0
+[Sun 06:42:55] GZ hist5_s2_20261213-040530 ros_r0
+[Sun 06:44:27] GZ hist5_s2_20261213-040530 ros_push_r0
+[Sun 06:45:59] GZ hist5_s2_20261213-040530 pd_r1
+[Sun 06:47:31] GZ hist5_s2_20261213-040530 pd_push_r1
+[Sun 06:48:28] TRAIN hist1_local seed 1 done in 25 min -> runs/hist1_local_s1_20261213-062305
+[Sun 06:49:04] GZ hist5_s2_20261213-040530 ros_r1
+[Sun 06:50:49] GZ hist5_s2_20261213-040530 ros_push_r1
+[Sun 06:52:26] GZ hist5_s2_20261213-040530 pd_r2
+[Sun 06:54:04] GZ hist5_s2_20261213-040530 pd_push_r2
+[Sun 06:55:40] GZ hist5_s2_20261213-040530 ros_r2
+[Sun 06:57:16] GZ hist5_s2_20261213-040530 ros_push_r2
+[Sun 06:57:22] DONE  hist1_local seed 1 in 34 min: register 1.3 cm hits 95% lin 0.093 | push falls 0% | delay falls 40ms 0% 80ms 2% 100ms 62%
+[Sun 06:57:22] IDLE  nothing left in the plan that fits before the deadline
+[Sun 06:57:22] ===== final-night queue finished =====
+[Sun 06:58:48] GZ hist5_s2_20261213-040530 slow_r0
+[Sun 07:04:26] GZ hist5_s2_20261213-040530 slow_push_r0
+[Sun 07:10:09] GZ hist5_s2_20261213-040530 Gazebo evaluation done
+[Sun 07:10:12] GZ hist1_local_s0_20261213-051326 pd_r0
+[Sun 07:11:44] GZ hist1_local_s0_20261213-051326 pd_push_r0
+[Sun 07:13:16] GZ hist1_local_s0_20261213-051326 ros_r0
+[Sun 07:14:48] GZ hist1_local_s0_20261213-051326 ros_push_r0
+[Sun 07:16:20] GZ hist1_local_s0_20261213-051326 pd_r1
+[Sun 07:17:52] GZ hist1_local_s0_20261213-051326 pd_push_r1
+[Sun 07:19:24] GZ hist1_local_s0_20261213-051326 ros_r1
+[Sun 07:20:56] GZ hist1_local_s0_20261213-051326 ros_push_r1
+[Sun 07:22:28] GZ hist1_local_s0_20261213-051326 pd_r2
+[Sun 07:24:00] GZ hist1_local_s0_20261213-051326 pd_push_r2
+[Sun 07:25:32] GZ hist1_local_s0_20261213-051326 ros_r2
+[Sun 07:27:04] GZ hist1_local_s0_20261213-051326 ros_push_r2
+[Sun 07:28:36] GZ hist1_local_s0_20261213-051326 slow_r0
+[Sun 07:34:15] GZ hist1_local_s0_20261213-051326 slow_push_r0
+[Sun 07:39:58] GZ hist1_local_s0_20261213-051326 Gazebo evaluation done

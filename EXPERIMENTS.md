@@ -268,6 +268,30 @@ delay. Three runs of v3_latency with a bad start-up were repeated.
 thing. Report section: `report_snippets/v3_latency_hist3.tex`. Report: `versions/v3_latency_hist3/report.md`;
 figures and slide text: `versions/v3_latency_hist3/presentation/`.
 
+### Final night: action delay range × action memory (2026-12-12/13)
+
+Starting from `v3_latency_hist3`, each variant changes the delay range in training (0-40 → 0-80 ms,
+`action_latency_steps_max: 4`), the memory length (`action_history_len` 1, 3 or 5), or both:
+- `hist3_local`, `hist3_lat80`, `hist5`, `hist5_lat80`: 3 seeds each
+- `hist1_local`: 2 seeds
+- `hist1_lat80`: 1 seed
+
+Every run was also tested with a fixed delay of 20-100 ms and with motor stiffness Kp 28 and 42 (trained with 35).
+
+**Hypothesis:** with up to 80 ms of delay, 3 remembered actions are too few, so 5 should be better.
+
+**Result:**
+- **Delay range:** 0-80 ms training gives 0% falls at every delay up to 100 ms, with 80-83% register hits at
+  100 ms. The 0-40 ms policies fall in 33-70% of episodes at 100 ms.
+- **Cost:** +0.3 cm of register error.
+- **Memory length:** within seed noise. At 80 ms, 3 actions do as well as 5, so the hypothesis is rejected.
+- **Kp ±20%:** no falls for any variant.
+- **Gazebo (native Linux):** 0 falls everywhere, 82-100% register hits; the differences between variants are within
+  seed noise.
+
+**Decision:** `v3_latency_hist3` stays the baseline; use 0-80 ms training for a real robot with a possibly larger
+delay. Tables, figures, Gazebo environment findings and a reproduce guide: `versions/final_night_2026-12/README.md`.
+
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
 **Task.** `Go1CatFall` extends Playground's `Go1Getup`: at reset the robot is released at a
@@ -344,3 +368,4 @@ landing is ~20 steps after release); `action_mode` delta vs default; DR on/off.
 | | `go1_ppo_base_s{0,1,2}` | none (baseline) | reference | | |
 | 2026-12-10 | `go1_catwalk_v3_latency_s{0,1,2}` | v3 + random action delay of 0-40 ms in training | v3 falls in Gazebo because the torques arrive late, so training with delay should fix it | lin RMSE 0.106 (v3 0.102); falls at 40 ms in MuJoCo 0% (v3 93%); Gazebo, PD over ROS: 0 of 9 runs (v3 6 of 9) | Confirmed. Cost: fewer register hits in Gazebo without lag (82 vs 98%). New baseline |
 | 2026-12-11 | `go1_catwalk_v3_latency_hist3_s{0,1,2}` | v3_latency + the policy sees its last 3 actions | it can infer the delay and place the feet better | Gazebo without lag: register hits 93% (v3_latency 81%), lin RMSE 0.092 (0.082); 0 falls in 42 runs; 0% falls at 40 ms in MuJoCo | Criterion met. Cost: a little velocity tracking in Gazebo. New baseline |
+| 2026-12-13 | `hist{1,3,5}_local`, `hist{1,3,5}_lat80` (`hist5` = 5 actions, 0-40 ms) | delay in training 0-40 vs 0-80 ms × 1/3/5 past actions | with 80 ms of delay, 5 actions beat 3 | 0-80 ms training: 0% falls up to 100 ms (0-40 ms: 33-70% at 100 ms), +0.3 cm register error; memory length within seed noise; Gazebo 0 falls for all | Rejected: the delay range matters, the memory length does not. Baseline unchanged. `versions/final_night_2026-12/` |

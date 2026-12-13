@@ -1,0 +1,93 @@
+{
+  "tag": "kp28",
+  "kind": "walk",
+  "env": "Go1CatWalk",
+  "overrides": [
+    "env.overrides.pert_config.enable=false",
+    "env.overrides.Kp=28.0"
+  ],
+  "zero_policy": false,
+  "per_command": [
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.08840434883141682,
+      "yaw_rate_rmse": 0.09931351062707812,
+      "fall_rate": 0.0,
+      "survival_s": 20.0,
+      "duty_factor": 0.7044078947368421,
+      "three_foot_frac": 0.8786184210526315,
+      "two_foot_frac": 0.05625,
+      "flight_frac": 0.06375,
+      "register_err_median": 0.016325341537594795,
+      "register_hit_rate": 0.9425901201602136,
+      "hind_steps_per_s": 2.463815789473684
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.08541373034062057,
+      "yaw_rate_rmse": 0.10039960838794663,
+      "fall_rate": 0.0,
+      "survival_s": 20.0,
+      "duty_factor": 0.6732236842105264,
+      "three_foot_frac": 0.797171052631579,
+      "two_foot_frac": 0.09480263157894737,
+      "flight_frac": 0.10677631578947368,
+      "register_err_median": 0.01248664315789938,
+      "register_hit_rate": 0.9848612279226241,
+      "hind_steps_per_s": 3.911184210526316
+    },
+    {
+      "command": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "lin_vel_rmse": 0.09065337350297464,
+      "yaw_rate_rmse": 0.10129476483639342,
+      "fall_rate": 0.0,
+      "survival_s": 20.0,
+      "duty_factor": 0.6269407894736843,
+      "three_foot_frac": 0.6823684210526316,
+      "two_foot_frac": 0.13473684210526315,
+      "flight_frac": 0.18013157894736842,
+      "register_err_median": 0.0099739208817482,
+      "register_hit_rate": 0.9849462365591398,
+      "hind_steps_per_s": 6.118421052631579
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.4
+      ],
+      "lin_vel_rmse": 0.08568347421587284,
+      "yaw_rate_rmse": 0.10809326998074265,
+      "fall_rate": 0.0,
+      "survival_s": 20.0,
+      "duty_factor": 0.6758717105263158,
+      "three_foot_frac": 0.8027631578947368,
+      "two_foot_frac": 0.09223684210526316,
+      "flight_frac": 0.1030921052631579,
+      "register_err_median": 0.014356052502989769,
+      "register_hit_rate": 0.986336464560205,
+      "hind_steps_per_s": 3.851973684210526
+    }
+  ],
+  "mean": {
+    "lin_vel_rmse": 0.08753873172272122,
+    "fall_rate": 0.0,
+    "register_err_median": 0.013285489520058036,
+    "register_hit_rate": 0.9746835123005456,
+    "three_foot_frac": 0.7902302631578948,
+    "duty_factor": 0.6701110197368421,
+    "hind_steps_per_s": 4.0863486842105265
+  }
+}

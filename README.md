@@ -30,7 +30,10 @@ If the Gazebo transfer fails, the MuJoCo experiments are still a complete projec
 
 ## Status
 
-Base code ready, no real policy trained yet.
+Project complete: trained, evaluated in MuJoCo MJX, MuJoCo C and Gazebo, and documented per version in
+[`versions/`](versions/summary.md). The last experiment (2026-12-13) is
+[`versions/final_night_2026-12/`](versions/final_night_2026-12/README.md): action delay range × action memory, with
+delay and motor-stiffness stress tests and Gazebo on native Linux. It includes a step-by-step reproduce guide.
 
 - MuJoCo side (train PPO/SAC, evaluate, video, export, sim2sim in plain MuJoCo): tested end to end with tiny CPU runs.
 - Gazebo side (generated Go1 URDF, world, controllers, launch, policy node, log analysis): written,
@@ -48,6 +51,15 @@ Two extra tasks (see [EXPERIMENTS.md](EXPERIMENTS.md) §5-6):
   in 42 runs, 93% register hits without lag and 97% with the PD over ROS. New experiments start from this
   config and change one thing. Figures, data and slide text:
   [`versions/v3_latency_hist3/presentation/`](versions/v3_latency_hist3/presentation/slides.md).
+- **Final night (2026-12-13), delay range × action memory**
+  ([write-up](versions/final_night_2026-12/README.md)): variants of the baseline trained with 0-40 or 0-80 ms of
+  delay, seeing 1, 3 or 5 past actions (`configs/experiments/cat_walk_hist{1,5}*.yaml`, `cat_walk_hist3_lat80.yaml`).
+  - **The delay range matters:** 0-80 ms training gives 0% falls at every tested delay up to 100 ms, for about
+    +0.3 cm of register error. With 0-40 ms training, 33-70% of episodes fall at 100 ms.
+  - **The memory length barely matters.**
+  - **Gazebo:** all variants transfer with 0 falls.
+  - **Baseline unchanged:** `v3_latency_hist3` stays the baseline. 0-80 ms training is recommended for a real robot
+    whose delay could exceed 40 ms.
 - `configs/experiments/cat_walk_v3_latency.yaml` (v3_latency) is the previous baseline: the same walk, but the
   policy sees only one action. It does not fall with delay either, but in Gazebo it places the hind feet less
   precisely (81% register hits without lag, 91% with the PD over ROS); it tracks the velocity slightly better
@@ -76,7 +88,9 @@ configs/          base.yaml, smoke.yaml, cat_walk.yaml, cat_fall.yaml, smoke_cat
 quadrucat/        configs, env construction (+ cat_envs.py: Go1CatWalk, Go1CatFall), Brax networks, and the deployment code shared with ROS2:
                   observation.py (policy input), policy_numpy.py (inference), metrics.py
 scripts/          train.py, evaluate.py, evaluate_cat.py, export_policy.py, sim2sim_mujoco.py, mjcf_to_urdf.py,
-                  analyze_gazebo_log.py, plot_results.py, plot_latency.py, run_ablations.sh, check_install.py
+                  analyze_gazebo_log.py, compare_sims.py (versions/ reports), plot_results.py, plot_latency.py,
+                  plot_final_night.py, final_night_tables.py, run_ablations.sh, check_install.py
+versions/         results per version (per-seed JSONs, report.md), summary.md, final_night_2026-12/ (last experiment)
 ros2/             quadrucat_deploy ROS2 package (Go1 URDF, Gazebo world, controllers, launch, policy node)
 tests/            unit tests + consistency tests against the training model (need mujoco_playground)
 ```
@@ -86,7 +100,7 @@ tests/            unit tests + consistency tests against the training model (nee
 JAX on GPU requires **Linux or WSL2** (not native Windows).
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.11 -m venv .venv && source .venv/bin/activate    # used: Python 3.11 (training venv)
 pip install -r requirements.txt
 pip install -e . --no-deps
 python scripts/check_install.py      # should list a CUDA device
@@ -135,7 +149,7 @@ The notebook checks that the mounted dataset holds exactly the code that was upl
 
 ### MuJoCo vs Gazebo per version
 
-`versions/<base|v1|v2|v3>/` has a `mujoco/` and a `gazebo/` folder with the evaluation results of
+`versions/<version>/` (base, v1-v3, v3_latency, v3_latency_hist3, the final-night hist* variants, ...) has a `mujoco/` and a `gazebo/` folder with the evaluation results of
 each seed and a generated `report.md` (MuJoCo MJX, MJX with pushes, MuJoCo C, Gazebo side by side);
 `versions/summary.md` compares the versions. The code itself is shared; a version is a config.
 
