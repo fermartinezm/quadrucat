@@ -241,11 +241,89 @@ stop the server on exit. That is not done: it changes the deploy package, so it 
   results: same seeds and steps, and the evaluation is deterministic per seed.
 - **No hardware test.**
 
-## How it was run
+## How to reproduce
+
+Everything below runs from the repo root. Trained runs go to `runs/`, which git ignores (as for every version in
+this repo). So the trained policies are not in git; the committed results are the per-seed JSONs in
+`versions/<variant>/`. Same seed and config should give results within the seed noise of the tables. Bit-identical
+numbers are not guaranteed on another GPU or driver.
+
+**1. Setup** as in the main [README](../../README.md#setup): Python 3.11 venv in `.venv`, `pip install -r
+requirements.txt`, `pip install -e . --no-deps`. Used here: one RTX 4060 8 GB. One run (300M steps, 8192 environments)
+takes ~25 min to train and ~8 min for the evaluations below.
+
+**2. Train one variant and seed.** The configs are the exact settings the runs used: each run's resolved
+`runs/<run>/config.yaml` equals them, except for the notes. `--name` sets the version name that `compare_sims.py`
+groups by:
+
+```bash
+source .venv/bin/activate
+export MUJOCO_GL=egl JAX_PLATFORMS=cuda
+python scripts/train.py --config configs/experiments/cat_walk_v3_latency_hist3.yaml --seed 0 --name hist3_local
+python scripts/train.py --config configs/experiments/cat_walk_hist3_lat80.yaml      --seed 0 --name hist3_lat80
+python scripts/train.py --config configs/experiments/cat_walk_hist5.yaml            --seed 0 --name hist5
+python scripts/train.py --config configs/experiments/cat_walk_hist5_lat80.yaml      --seed 0 --name hist5_lat80
+python scripts/train.py --config configs/experiments/cat_walk_hist1.yaml            --seed 0 --name hist1_local
+python scripts/train.py --config configs/experiments/cat_walk_hist1_lat80.yaml      --seed 0 --name hist1_lat80
+```
+
+Seeds used: 0, 1, 2 for the four main variants, 0 and 1 for `hist1_local`, 0 for `hist1_lat80`. The plan
+(`queue/final_plan.txt`) wrote the same variants as `--set` overrides of the baseline config; they are equivalent.
+
+**3. Evaluate the run** (`R=runs/<name>_s<seed>_<date>`). These are the commands of `evaluate()` in
+`queue/final.sh`:
+
+```bash
+NOPUSH=env.overrides.pert_config.enable=false; PUSH=env.overrides.pert_config.enable=true
+python scripts/evaluate.py $R --video --set $NOPUSH
+python scripts/evaluate.py $R --tag pushes --set $PUSH
+python scripts/evaluate.py $R --tag noise2x --set $NOPUSH env.overrides.noise_config.level=2.0
+python scripts/evaluate_cat.py $R --video --set $NOPUSH
+python scripts/evaluate_cat.py $R --tag pushes --set $PUSH
+for k in 1 2 3 4 5; do       # delay sweep: every action k x 20 ms late
+  python scripts/evaluate_cat.py $R --tag lat$k --set $NOPUSH \
+    env.overrides.action_latency_steps_min=$k env.overrides.action_latency_steps_max=$k
+done
+python scripts/evaluate_cat.py $R --tag kp28 --set $NOPUSH env.overrides.Kp=28.0     # motor stiffness 0.8x
+python scripts/evaluate_cat.py $R --tag kp42 --set $NOPUSH env.overrides.Kp=42.0     # motor stiffness 1.2x
+python scripts/analyze_footfalls.py $R
+python scripts/export_policy.py $R          # -> $R/policy.npz, needed for Gazebo
+python scripts/sim2sim_mujoco.py $R
+```
+
+To run the whole night unattended instead, copy the queue to `runs/_queue/`, where its paths point. Set the
+`DEADLINE` line in `final.sh` to your own time, then start it as its header says:
+
+```bash
+mkdir -p runs/_queue && cp versions/final_night_2026-12/queue/{final.sh,final_plan.txt,gz_eval.sh,gz_chain.sh,thermal_watchdog.sh} runs/_queue/
+```
+
+**4. Gazebo** (CPU only, ~30 min per run, can run next to training). Used here: Ubuntu 22.04, ROS 2 **Humble**, Gazebo
+**Harmonic** 8.11 with `gz_ros2_control` built from source for Harmonic (`GZ_VERSION=harmonic`). `ros2/README.md`
+describes a Jazzy setup instead, which should work the same. Build `ros2/quadrucat_deploy` in a colcon workspace
+(here `~/quadrucat_ws`, with a symlink to the package). Then **edit the `source` lines at the top of
+`gz_eval.sh` to your own ROS workspaces**: the ones there are this laptop's. Keep its three environment fixes (see
+"Native Linux findings"). Then run:
+
+```bash
+bash runs/_queue/gz_eval.sh $R                     # 14 headless launches -> $R/eval/gazebo*.json
+bash runs/_queue/gz_chain.sh runs/<run1> runs/<run2>  # several runs one after another, skips finished ones
+```
+
+`REPS=3` (the default) is the number of repetitions at full speed.
+
+**5. Tables and figures:**
+
+```bash
+python scripts/compare_sims.py collect runs/hist*_s*_2026*   # -> versions/<variant>/{mujoco,gazebo}/s<seed>/, report.md
+python scripts/final_night_tables.py                         # the markdown tables of this README
+python scripts/plot_final_night.py                           # presentation/*.png and presentation/data/*.csv
+```
+
+## How it was run (this night)
 
 `queue/final.sh` trained the jobs of `queue/final_plan.txt` until a GPU deadline of 07:30. It re-reads the plan
 before every job, and each job is train → evaluate → stress tests → export → sim2sim → plots.
 `queue/thermal_watchdog.sh` was ready to pause training if the GPU or CPU got too hot; it never needed to (GPU
 ≤ 81 °C). `queue/gz_eval.sh` is one Gazebo evaluation, and `queue/gz_chain.sh` ran several of them one after another
-on the CPU. `queue/queue_log.txt` is the log of every job. The figures come from `scripts/plot_final_night.py`, which
-also writes the numbers behind them to `presentation/data/*.csv`.
+on the CPU. `queue/queue_log.txt` is the log of every job.
