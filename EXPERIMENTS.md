@@ -292,6 +292,23 @@ Every run was also tested with a fixed delay of 20-100 ms and with motor stiffne
 **Decision:** `v3_latency_hist3` stays the baseline; use 0-80 ms training for a real robot with a possibly larger
 delay. Tables, figures, Gazebo environment findings and a reproduce guide: `versions/final_night_2026-12/README.md`.
 
+### Flat vs rough ground, MuJoCo vs Gazebo (2026-12-14)
+
+The baseline `v3_latency_hist3` (trained on flat ground, blind; the 3 `hist3_local` seeds) on the terrain map,
+with the same crossing test in both simulators (4 m tile at 0.4 m/s; 5 terrain types × levels 0/3/6/9). The
+terrain-trained `cat_terrain` policy (1 seed) is shown for context.
+
+**Result:**
+- **Rough ground:** 100% of the tiles crossed up to ±7 cm bumps in MuJoCo and Gazebo, 96% / 92% at ±10 cm
+  (one fall in 12 Gazebo crossings). The cost is speed tracking (MuJoCo 0.092 → 0.129 m/s), not falls.
+- **With random pushes** (MuJoCo only): still 100% up to ±7 cm and 94% at ±10 cm; the beam suffers most.
+- **Stairs and drops** need terrain training: the baseline fails stairs from level 3 (6.7 cm steps); the
+  terrain policy crosses them at 100%.
+- **Simulators agree:** whole map 50 ± 3% MuJoCo vs 54 ± 6% Gazebo (terrain policy 62% / 60%); the hardest
+  level passed is the same in 9 of 10 policy/terrain pairs.
+
+Write-up, figures, tables and reproduce guide: `versions/flat_vs_rough_2026-12/README.md`.
+
 ## 6. Landing on the feet after a drop (`configs/cat_fall.yaml`)
 
 **Task.** `Go1CatFall` extends Playground's `Go1Getup`: at reset the robot is released at a
@@ -369,3 +386,4 @@ landing is ~20 steps after release); `action_mode` delta vs default; DR on/off.
 | 2026-12-10 | `go1_catwalk_v3_latency_s{0,1,2}` | v3 + random action delay of 0-40 ms in training | v3 falls in Gazebo because the torques arrive late, so training with delay should fix it | lin RMSE 0.106 (v3 0.102); falls at 40 ms in MuJoCo 0% (v3 93%); Gazebo, PD over ROS: 0 of 9 runs (v3 6 of 9) | Confirmed. Cost: fewer register hits in Gazebo without lag (82 vs 98%). New baseline |
 | 2026-12-11 | `go1_catwalk_v3_latency_hist3_s{0,1,2}` | v3_latency + the policy sees its last 3 actions | it can infer the delay and place the feet better | Gazebo without lag: register hits 93% (v3_latency 81%), lin RMSE 0.092 (0.082); 0 falls in 42 runs; 0% falls at 40 ms in MuJoCo | Criterion met. Cost: a little velocity tracking in Gazebo. New baseline |
 | 2026-12-13 | `hist{1,3,5}_local`, `hist{1,3,5}_lat80` (`hist5` = 5 actions, 0-40 ms) | delay in training 0-40 vs 0-80 ms × 1/3/5 past actions | with 80 ms of delay, 5 actions beat 3 | 0-80 ms training: 0% falls up to 100 ms (0-40 ms: 33-70% at 100 ms), +0.3 cm register error; memory length within seed noise; Gazebo 0 falls for all | Rejected: the delay range matters, the memory length does not. Baseline unchanged. `versions/final_night_2026-12/` |
+| 2026-12-14 | `hist3_local` on the terrain map (MuJoCo, MuJoCo + pushes, Gazebo) | flat-trained blind baseline on rough ground, stairs, drops and beams | rough ground costs tracking, not falls; stairs need terrain training | rough ±10 cm: 96% MuJoCo / 92% Gazebo crossed; whole map 50% / 54% (terrain policy 62% / 60%) | Confirmed. Baseline unchanged. `versions/flat_vs_rough_2026-12/` |
