@@ -66,7 +66,8 @@ cd ~/quadrucat_ws && colcon build --symlink-install
 
 In every shell, source in this order: `/opt/ros/humble/setup.bash`, `export GZ_VERSION=harmonic`,
 `~/gz_ros2_control_ws/install/setup.bash`, `~/quadrucat_ws/install/setup.bash`. Then run
-`export PYTHONPATH=/path/to/quadrucat` instead of the `pip install -e`. The ROS Python here is the system 3.10,
+`export PYTHONPATH=/path/to/quadrucat:$PYTHONPATH` instead of the `pip install -e` (prepend: the ROS setup
+files put ROS's own Python packages in `PYTHONPATH`, and overwriting it breaks `ros2`). The ROS Python here is the system 3.10,
 while the training venv is 3.11.
 
 ## Environment settings (needed on native Linux)
@@ -135,7 +136,7 @@ run-up 0.6 m before the tile, facing it; the node holds heading 0 (as the traini
 for policies with a height scan, computes the scan from the odometry pose on the same map.
 
 ```bash
-export PYTHONPATH=$PWD        # from the repo root: the node and the launch file import quadrucat
+export PYTHONPATH=$PWD:$PYTHONPATH   # from the repo root: the node and the launch file import quadrucat
 ros2 launch quadrucat_deploy gazebo.launch.py policy_path:=$PWD/runs/<run>/policy.npz headless:=true     pd:=gazebo terrain_type:=beam terrain_level:=3 eval_commands:="[0.4,0,0]" eval_segment_s:=14     log_csv:=/tmp/beam_l3_r0.csv
 # every type x level 0/3/6/9, 2 repetitions, analysis and versions/ report (~25 min):
 ros2/terrain_eval.sh runs/<run>

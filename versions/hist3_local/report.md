@@ -48,6 +48,18 @@ Seeds: 0, 1, 2. Mean ± std over the seeds that have each result; '–' = not ru
 | 3 feet on the ground | 77 ± 2% | 79 ± 2% | 74 ± 1% |
 | duty factor | 0.67 ± 0.00 | 0.68 ± 0.00 | 0.66 ± 0.00 |
 
+## Terrain crossing, Gazebo (n=3): success rate (falls)
+
+Cross a 4 m tile at 0.4 m/s from edge to edge (`scripts/evaluate_terrain.py`).
+
+| terrain | level 0 | level 3 | level 6 | level 9 |
+|---|---|---|---|---|
+| rough | 100% (0%) | 100% (0%) | 100% (0%) | 92% (8%) |
+| stairs_up | 100% (0%) | 0% (92%) | 0% (100%) | 0% (100%) |
+| stairs_down | 100% (0%) | 42% (58%) | 0% (100%) | 0% (100%) |
+| boxes | 100% (0%) | 83% (17%) | 0% (100%) | 0% (100%) |
+| beam | 100% (0%) | 100% (0%) | 67% (33%) | 0% (100%) |
+
 Footfalls in MuJoCo MJX (`scripts/analyze_footfalls.py`):
 
 | metric | MuJoCo MJX |
