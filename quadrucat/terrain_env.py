@@ -149,8 +149,6 @@ def _terrain_class():
 
         def __init__(self, config=None, config_overrides=None):
             config = config or terrain_default_config()
-            if config.action_history_len != 1:
-                raise ValueError("action_history_len is only supported by Go1CatWalk")
             self._tmap = terrain.build_map(config.terrain)
             asset, geom, data = terrain.hfield_xml(self._tmap)
             path = pathlib.Path(tempfile.mkdtemp(prefix="go1_terrain_")) / "scene_terrain.xml"
@@ -298,6 +296,9 @@ def _terrain_class():
                 "last_last_act": jp.zeros_like(info["last_last_act"]),
                 "print_valid": jp.zeros(2, dtype=bool), "hind_valid": jp.zeros(2, dtype=bool),
             }
+            for k in ("act_hist", "act_buf", "act_cmd"):   # CatWalk action memory and delay buffer
+                if k in info:
+                    fresh[k] = jp.zeros_like(info[k])
             for k, v in fresh.items():
                 info[k] = jp.where(new_ep, v, info[k]) if k != "terrain_level" else v
             return state.replace(data=data, info=info)

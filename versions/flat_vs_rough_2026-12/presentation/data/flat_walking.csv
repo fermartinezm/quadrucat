@@ -1,0 +1,8 @@
+version,sim,seed,fall_rate,lin_vel_rmse,register_hit_rate,register_err_cm
+hist3_local,mujoco,0,0.0,0.0905,0.9065,1.04
+hist3_local,mujoco,1,0.0,0.0878,0.9378,0.83
+hist3_local,mujoco,2,0.0,0.1067,0.949,0.81
+hist3_local,gazebo,0,0.0,0.0714,0.9784,2.39
+hist3_local,gazebo,1,0.0,0.092,0.8878,3.05
+hist3_local,gazebo,2,0.0,0.1089,0.9622,2.46
+terrain,mujoco,0,0.0,0.0853,0.9966,0.92

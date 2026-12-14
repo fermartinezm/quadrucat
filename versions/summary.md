@@ -33,7 +33,7 @@ One folder per policy version: `mujoco/` and `gazebo/` hold the evaluation resul
 | [base_no_pose](base_no_pose/report.md) | base ablation: pose = 0 | 3 | 1 ± 1% | – | – | – | – |
 | [base_no_termination](base_no_termination/report.md) | base ablation: termination = 0 | 3 | 0 ± 0% | – | – | – | – |
 | [base_no_clearance_energy](base_no_clearance_energy/report.md) | base ablation: feet_clearance = energy = 0 | 3 | 0 ± 0% | – | – | – | – |
-| [hist3_local](hist3_local/report.md) | v3_latency_hist3 (0-40 ms delay in training, sees its last 3 actions) re-trained on the laptop: control for the final-night variants (experiments/cat_walk_v3_latency_hist3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.1 | 0 ± 0% | – | – |
+| [hist3_local](hist3_local/report.md) | v3_latency_hist3 (0-40 ms delay in training, sees its last 3 actions) re-trained on the laptop: control for the final-night variants (experiments/cat_walk_v3_latency_hist3.yaml) | 3 | 0 ± 0% | 0.9 ± 0.1 | 0 ± 0% | 50 ± 3% | 54 ± 4% |
 | [hist3_lat80](hist3_lat80/report.md) | v3_latency_hist3 trained with 0-80 ms of action delay instead of 0-40 ms (experiments/cat_walk_hist3_lat80.yaml) | 3 | 0 ± 0% | 1.3 ± 0.1 | 0 ± 0% | – | – |
 | [hist5](hist5/report.md) | v3_latency_hist3 with the last 5 actions in the observation instead of 3 (experiments/cat_walk_hist5.yaml) | 3 | 0 ± 0% | 0.9 ± 0.2 | 0 ± 0% | – | – |
 | [hist5_lat80](hist5_lat80/report.md) | v3_latency_hist3 with 0-80 ms of delay and the last 5 actions (experiments/cat_walk_hist5_lat80.yaml) | 3 | 0 ± 0% | 1.2 ± 0.1 | 0 ± 0% | – | – |

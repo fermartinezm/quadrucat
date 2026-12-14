@@ -142,6 +142,13 @@ legs: expect good results up to ~90° and partial ones upside down.
 
 ## 5. Known limits
 
+- MuJoCo Warp backend artefact (found 2026-12-14): evaluating a flat-trained policy on the terrain map with the
+  default Warp backend tips the robot over on the level-0 tiles of the outer rows (flat ground), with
+  "opt.ccd_iterations needs to be increased" in the log. Use `--set env.overrides.impl=jax` for those runs, as the
+  v3 baseline was evaluated; see `versions/flat_vs_rough_2026-12/README.md`.
+- Policies with an action history (`action_history_len > 1`, e.g. `v3_latency_hist3`) work in `Go1Terrain` since
+  2026-12-14.
+
 - Feet-only collision model (as all Playground Go1 joystick tasks); `leg_collision` is a penalty, not
   physics. Gazebo has full-body collisions, so Gazebo is the honest check for stairs.
 - A stair edge is a ramp one grid cell wide (4 cm) in both MuJoCo and Gazebo.
