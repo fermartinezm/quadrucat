@@ -1,0 +1,192 @@
+{
+  "tag": "flat_policy_pushes",
+  "blind": true,
+  "speed": 0.4,
+  "levels": [
+    0,
+    3,
+    6,
+    9
+  ],
+  "episodes": 16,
+  "overrides": [
+    "env.overrides.impl=jax",
+    "env.overrides.pert_config.enable=true"
+  ],
+  "per_tile": [
+    {
+      "type": "rough",
+      "level": 0,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.1444535971038016
+    },
+    {
+      "type": "rough",
+      "level": 3,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.1605104336357206
+    },
+    {
+      "type": "rough",
+      "level": 6,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.1549677003400549
+    },
+    {
+      "type": "rough",
+      "level": 9,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.15778819810454914
+    },
+    {
+      "type": "stairs_up",
+      "level": 0,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.18279204215780112
+    },
+    {
+      "type": "stairs_up",
+      "level": 3,
+      "success_rate": 0.125,
+      "fall_rate": 0.875,
+      "progress": 0.25803476572036743,
+      "lin_vel_rmse": 0.3176793684239898
+    },
+    {
+      "type": "stairs_up",
+      "level": 6,
+      "success_rate": 0.0,
+      "fall_rate": 0.9375,
+      "progress": 0.06495320051908493,
+      "lin_vel_rmse": 0.44096567092771344
+    },
+    {
+      "type": "stairs_up",
+      "level": 9,
+      "success_rate": 0.0,
+      "fall_rate": 0.75,
+      "progress": 0.013270186260342598,
+      "lin_vel_rmse": 0.47220747720777645
+    },
+    {
+      "type": "stairs_down",
+      "level": 0,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.15939192007783415
+    },
+    {
+      "type": "stairs_down",
+      "level": 3,
+      "success_rate": 0.125,
+      "fall_rate": 0.875,
+      "progress": 0.8088017702102661,
+      "lin_vel_rmse": 0.29709717127017
+    },
+    {
+      "type": "stairs_down",
+      "level": 6,
+      "success_rate": 0.0,
+      "fall_rate": 1.0,
+      "progress": 0.6228272914886475,
+      "lin_vel_rmse": 0.38565975388731005
+    },
+    {
+      "type": "stairs_down",
+      "level": 9,
+      "success_rate": 0.0,
+      "fall_rate": 1.0,
+      "progress": 0.24391697347164154,
+      "lin_vel_rmse": 1.2066976030578345
+    },
+    {
+      "type": "boxes",
+      "level": 0,
+      "success_rate": 1.0,
+      "fall_rate": 0.0,
+      "progress": 1.0,
+      "lin_vel_rmse": 0.1645431583171951
+    },
+    {
+      "type": "boxes",
+      "level": 3,
+      "success_rate": 0.875,
+      "fall_rate": 0.125,
+      "progress": 0.9963862895965576,
+      "lin_vel_rmse": 0.16383316231012057
+    },
+    {
+      "type": "boxes",
+      "level": 6,
+      "success_rate": 0.0,
+      "fall_rate": 0.875,
+      "progress": 0.8389841318130493,
+      "lin_vel_rmse": 0.2597388739424809
+    },
+    {
+      "type": "boxes",
+      "level": 9,
+      "success_rate": 0.0,
+      "fall_rate": 1.0,
+      "progress": 0.8884725570678711,
+      "lin_vel_rmse": 0.25143404183603607
+    },
+    {
+      "type": "beam",
+      "level": 0,
+      "success_rate": 0.625,
+      "fall_rate": 0.375,
+      "progress": 0.8181627988815308,
+      "lin_vel_rmse": 0.16900785556515005
+    },
+    {
+      "type": "beam",
+      "level": 3,
+      "success_rate": 0.4375,
+      "fall_rate": 0.5625,
+      "progress": 0.7773615121841431,
+      "lin_vel_rmse": 0.19642824634078468
+    },
+    {
+      "type": "beam",
+      "level": 6,
+      "success_rate": 0.0625,
+      "fall_rate": 0.9375,
+      "progress": 0.3719506859779358,
+      "lin_vel_rmse": 0.2926582142600084
+    },
+    {
+      "type": "beam",
+      "level": 9,
+      "success_rate": 0.0,
+      "fall_rate": 1.0,
+      "progress": 0.01430465467274189,
+      "lin_vel_rmse": 0.0
+    }
+  ],
+  "mean": {
+    "success_rough": 1.0,
+    "max_level_rough": 9.0,
+    "success_stairs_up": 0.28125,
+    "max_level_stairs_up": 0.0,
+    "success_stairs_down": 0.28125,
+    "max_level_stairs_down": 0.0,
+    "success_boxes": 0.46875,
+    "max_level_boxes": 3.0,
+    "success_beam": 0.28125,
+    "max_level_beam": -1.0,
+    "terrain_success": 0.4625,
+    "terrain_fall_rate": 0.515625
+  }
+}

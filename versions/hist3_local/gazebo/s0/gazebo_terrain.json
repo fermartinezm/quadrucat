@@ -5,238 +5,278 @@
     {
       "type": "rough",
       "level": 0,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.06212546916164437
+      "lin_vel_rmse": 0.06406863939021903
     },
     {
       "type": "rough",
       "level": 3,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.06276459115647841
+      "lin_vel_rmse": 0.06518697039246643
     },
     {
       "type": "rough",
       "level": 6,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.06902232906873577
+      "lin_vel_rmse": 0.07044382513709176
     },
     {
       "type": "rough",
       "level": 9,
-      "episodes": 2,
-      "success_rate": 1.0,
-      "fall_rate": 0.0,
-      "progress": 1.0,
-      "lin_vel_rmse": 0.07571872947376865
+      "episodes": 4,
+      "success_rate": 0.75,
+      "fall_rate": 0.25,
+      "progress": 0.8034181429017809,
+      "lin_vel_rmse": 0.08400346502448147
     },
     {
       "type": "stairs_up",
       "level": 0,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.07605233418129656
+      "lin_vel_rmse": 0.07754387310718612
     },
     {
       "type": "stairs_up",
       "level": 3,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.2616339799730225,
-      "lin_vel_rmse": 0.10120652681246581
+      "progress": 0.2618644901664663,
+      "lin_vel_rmse": 0.10663126362966303
     },
     {
       "type": "stairs_up",
       "level": 6,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.23230545386929774,
-      "lin_vel_rmse": 0.08629505840702778
+      "progress": 0.23225588786397172,
+      "lin_vel_rmse": 0.09436405674813968
     },
     {
       "type": "stairs_up",
       "level": 9,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.22630708948914985,
-      "lin_vel_rmse": 0.08509762440657542
+      "progress": 0.2260423474919255,
+      "lin_vel_rmse": 0.09358404529644755
     },
     {
       "type": "stairs_down",
       "level": 0,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.07551655085009852
+      "lin_vel_rmse": 0.07719117581248128
     },
     {
       "type": "stairs_down",
       "level": 3,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.7989868439343821,
-      "lin_vel_rmse": 0.1356824539132204
+      "progress": 0.7960228313298778,
+      "lin_vel_rmse": 0.13887930061402856
     },
     {
       "type": "stairs_down",
       "level": 6,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.7672464080751348,
-      "lin_vel_rmse": 0.214110294652243
+      "progress": 0.7676173740470197,
+      "lin_vel_rmse": 0.20345530804978704
     },
     {
       "type": "stairs_down",
       "level": 9,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.7002312170378449,
-      "lin_vel_rmse": 0.4879354012640263
+      "progress": 0.5514120828189107,
+      "lin_vel_rmse": 0.43009371650738604
     },
     {
       "type": "boxes",
       "level": 0,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.06282129792050418
+      "lin_vel_rmse": 0.06497822710961769
     },
     {
       "type": "boxes",
       "level": 3,
-      "episodes": 2,
-      "success_rate": 1.0,
-      "fall_rate": 0.0,
-      "progress": 1.0,
-      "lin_vel_rmse": 0.0782469110118261
+      "episodes": 4,
+      "success_rate": 0.75,
+      "fall_rate": 0.25,
+      "progress": 0.9945111610325972,
+      "lin_vel_rmse": 0.07841117044058683
     },
     {
       "type": "boxes",
       "level": 6,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.26227883576047073,
-      "lin_vel_rmse": 0.10380114242719225
+      "progress": 0.26211077138523636,
+      "lin_vel_rmse": 0.10747418359247693
     },
     {
       "type": "boxes",
       "level": 9,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.925115985737095,
-      "lin_vel_rmse": 0.09209670956152176
+      "progress": 0.925789005147706,
+      "lin_vel_rmse": 0.09445211858879538
     },
     {
       "type": "beam",
       "level": 0,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.06235968294419069
+      "lin_vel_rmse": 0.06421002785129071
     },
     {
       "type": "beam",
       "level": 3,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 1.0,
       "fall_rate": 0.0,
       "progress": 1.0,
-      "lin_vel_rmse": 0.061414960021818676
+      "lin_vel_rmse": 0.06397806439529326
     },
     {
       "type": "beam",
       "level": 6,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.8064673697120169,
-      "lin_vel_rmse": 0.07582359349974531
+      "progress": 0.8003089452165888,
+      "lin_vel_rmse": 0.08120742890326943
     },
     {
       "type": "beam",
       "level": 9,
-      "episodes": 2,
+      "episodes": 4,
       "success_rate": 0.0,
       "fall_rate": 1.0,
-      "progress": 0.17509405630851152,
-      "lin_vel_rmse": 0.1808115217919951
+      "progress": 0.17670062659806252,
+      "lin_vel_rmse": 0.1815820838085028
     }
   ],
   "mean": {
-    "success_rough": 1.0,
-    "max_level_rough": 9.0,
+    "success_rough": 0.9375,
+    "max_level_rough": 6.0,
     "success_stairs_up": 0.25,
     "max_level_stairs_up": 0.0,
     "success_stairs_down": 0.25,
     "max_level_stairs_down": 0.0,
-    "success_boxes": 0.5,
-    "max_level_boxes": 3.0,
+    "success_boxes": 0.4375,
+    "max_level_boxes": 0.0,
     "success_beam": 0.5,
     "max_level_beam": 3.0,
-    "terrain_success": 0.5,
-    "terrain_fall_rate": 0.5
+    "terrain_success": 0.475,
+    "terrain_fall_rate": 0.525
   },
   "source": [
     "beam_l0_r0.csv",
     "beam_l0_r1.csv",
+    "beam_l0_r2.csv",
+    "beam_l0_r3.csv",
     "beam_l3_r0.csv",
     "beam_l3_r1.csv",
+    "beam_l3_r2.csv",
+    "beam_l3_r3.csv",
     "beam_l6_r0.csv",
     "beam_l6_r1.csv",
+    "beam_l6_r2.csv",
+    "beam_l6_r3.csv",
     "beam_l9_r0.csv",
     "beam_l9_r1.csv",
+    "beam_l9_r2.csv",
+    "beam_l9_r3.csv",
     "boxes_l0_r0.csv",
     "boxes_l0_r1.csv",
+    "boxes_l0_r2.csv",
+    "boxes_l0_r3.csv",
     "boxes_l3_r0.csv",
     "boxes_l3_r1.csv",
+    "boxes_l3_r2.csv",
+    "boxes_l3_r3.csv",
     "boxes_l6_r0.csv",
     "boxes_l6_r1.csv",
+    "boxes_l6_r2.csv",
+    "boxes_l6_r3.csv",
     "boxes_l9_r0.csv",
     "boxes_l9_r1.csv",
+    "boxes_l9_r2.csv",
+    "boxes_l9_r3.csv",
     "rough_l0_r0.csv",
     "rough_l0_r1.csv",
+    "rough_l0_r2.csv",
+    "rough_l0_r3.csv",
     "rough_l3_r0.csv",
     "rough_l3_r1.csv",
+    "rough_l3_r2.csv",
+    "rough_l3_r3.csv",
     "rough_l6_r0.csv",
     "rough_l6_r1.csv",
+    "rough_l6_r2.csv",
+    "rough_l6_r3.csv",
     "rough_l9_r0.csv",
     "rough_l9_r1.csv",
+    "rough_l9_r2.csv",
+    "rough_l9_r3.csv",
     "stairs_down_l0_r0.csv",
     "stairs_down_l0_r1.csv",
+    "stairs_down_l0_r2.csv",
+    "stairs_down_l0_r3.csv",
     "stairs_down_l3_r0.csv",
     "stairs_down_l3_r1.csv",
+    "stairs_down_l3_r2.csv",
+    "stairs_down_l3_r3.csv",
     "stairs_down_l6_r0.csv",
     "stairs_down_l6_r1.csv",
+    "stairs_down_l6_r2.csv",
+    "stairs_down_l6_r3.csv",
     "stairs_down_l9_r0.csv",
     "stairs_down_l9_r1.csv",
+    "stairs_down_l9_r2.csv",
+    "stairs_down_l9_r3.csv",
     "stairs_up_l0_r0.csv",
     "stairs_up_l0_r1.csv",
+    "stairs_up_l0_r2.csv",
+    "stairs_up_l0_r3.csv",
     "stairs_up_l3_r0.csv",
     "stairs_up_l3_r1.csv",
+    "stairs_up_l3_r2.csv",
+    "stairs_up_l3_r3.csv",
     "stairs_up_l6_r0.csv",
     "stairs_up_l6_r1.csv",
+    "stairs_up_l6_r2.csv",
+    "stairs_up_l6_r3.csv",
     "stairs_up_l9_r0.csv",
-    "stairs_up_l9_r1.csv"
+    "stairs_up_l9_r1.csv",
+    "stairs_up_l9_r2.csv",
+    "stairs_up_l9_r3.csv"
   ]
 }

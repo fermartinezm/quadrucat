@@ -17,7 +17,8 @@ trained in (MuJoCo MJX) and the one it was transferred to (Gazebo, through ROS 2
 - The robot starts at the edge of a 4 m tile, is commanded 0.4 m/s forward, and must reach the far side without
   falling.
 - Tiles: 5 terrain types × levels 0, 3, 6, 9.
-- Episodes per tile: 16 in MuJoCo; 2 per seed in Gazebo, with the PD running inside Gazebo.
+- Episodes per tile: 16 in MuJoCo; 4 per seed in Gazebo, with the PD running inside Gazebo.
+- MuJoCo was also run with the training's random pushes (kicks up to 3 m/s every 1-3 s), the dotted lines.
 - **Flat vs rough:** a *rough* tile at level 0 is flat ground. Levels 3, 6 and 9 add random bumps of ±3, ±7 and
   ±10 cm.
 
@@ -34,7 +35,8 @@ The usual flat-ground walking test (cat-walk commands, register metrics) is in t
 | policy | simulator | seeds | flat (level 0) | ±3 cm (level 3) | ±7 cm (level 6) | ±10 cm (level 9) |
 |---|---|---|---|---|---|---|
 | baseline v3_latency_hist3 (trained on flat ground, blind) | MuJoCo MJX | 3 | 100% ± 0% (0.092 ± 0.004) | 100% ± 0% (0.096 ± 0.004) | 100% ± 0% (0.109 ± 0.002) | 96% ± 4% (0.129 ± 0.003) |
-| baseline v3_latency_hist3 (trained on flat ground, blind) | Gazebo | 3 | 100% ± 0% (0.079 ± 0.017) | 100% ± 0% (0.080 ± 0.017) | 100% ± 0% (0.081 ± 0.014) | 100% ± 0% (0.087 ± 0.011) |
+| baseline v3_latency_hist3 (trained on flat ground, blind) | MuJoCo MJX, random pushes | 3 | 100% ± 0% (0.148 ± 0.003) | 100% ± 0% (0.168 ± 0.007) | 100% ± 0% (0.160 ± 0.004) | 94% ± 6% (0.170 ± 0.010) |
+| baseline v3_latency_hist3 (trained on flat ground, blind) | Gazebo | 3 | 100% ± 0% (0.080 ± 0.016) | 100% ± 0% (0.081 ± 0.016) | 100% ± 0% (0.083 ± 0.014) | 92% ± 14% (0.091 ± 0.008) |
 | terrain-trained cat_terrain (height scan) | MuJoCo MJX | 1 | 100% (0.088) | 100% (0.089) | 100% (0.097) | 100% (0.094) |
 | terrain-trained cat_terrain (height scan) | Gazebo | 1 | 100% (0.065) | 100% (0.067) | 100% (0.077) | 100% (0.077) |
 
@@ -43,7 +45,8 @@ The usual flat-ground walking test (cat-walk commands, register metrics) is in t
 | policy | simulator | seeds | Rough ground (bumps) | Stairs up | Stairs down | Drops and blocks | Narrow beam | all tiles |
 |---|---|---|---|---|---|---|---|---|
 | baseline v3_latency_hist3 (trained on flat ground, blind) | MuJoCo MJX | 3 | 99% ± 1% | 27% ± 2% | 28% ± 6% | 42% ± 8% | 53% ± 2% | 50% ± 3% |
-| baseline v3_latency_hist3 (trained on flat ground, blind) | Gazebo | 3 | 100% ± 0% | 25% ± 0% | 33% ± 7% | 46% ± 7% | 67% ± 14% | 54% ± 4% |
+| baseline v3_latency_hist3 (trained on flat ground, blind) | MuJoCo MJX, random pushes | 3 | 98% ± 2% | 26% ± 2% | 26% ± 2% | 45% ± 4% | 33% ± 7% | 46% ± 2% |
+| baseline v3_latency_hist3 (trained on flat ground, blind) | Gazebo | 3 | 98% ± 4% | 25% ± 0% | 35% ± 10% | 46% ± 4% | 67% ± 14% | 54% ± 6% |
 | terrain-trained cat_terrain (height scan) | MuJoCo MJX | 1 | 100% | 50% | 55% | 58% | 50% | 62% |
 | terrain-trained cat_terrain (height scan) | Gazebo | 1 | 100% | 50% | 50% | 50% | 50% | 60% |
 
@@ -59,13 +62,15 @@ The usual flat-ground walking test (cat-walk commands, register metrics) is in t
 
 1. **Flat vs rough ground: the cat walk keeps walking in both simulators.**
    - **Crossings:** the baseline was never trained on uneven ground, yet it crosses every rough tile from flat up to
-     ±7 cm bumps in MuJoCo and in Gazebo, with 0 falls. At ±10 cm it still crosses 96% in MuJoCo and 100% in Gazebo.
-     The terrain-trained policy crosses 100% everywhere.
+     ±7 cm bumps in MuJoCo and in Gazebo, with 0 falls. At ±10 cm it still crosses 96% in MuJoCo and 92% in Gazebo
+     (one fall in 12 Gazebo crossings). The terrain-trained policy crosses 100% everywhere.
+   - **With random pushes** (MuJoCo) the baseline still crosses 100% up to ±7 cm and 94% at ±10 cm.
    - **The cost is speed tracking, not falls.** From flat to ±10 cm, the baseline's speed error rises by 40% in
-     MuJoCo (0.092 → 0.129 m/s) and by 10% in Gazebo (0.079 → 0.087 m/s).
+     MuJoCo (0.092 → 0.129 m/s) and by 14% in Gazebo (0.080 → 0.091 m/s). Pushes add more than the bumps do
+     (0.148 m/s already on flat ground).
    - **The height scan keeps tracking flat on bumps:** the terrain policy's MuJoCo error is 0.088 → 0.094 m/s.
 2. **MuJoCo and Gazebo agree.**
-   - **Whole map:** the baseline crosses 50 ± 3% of all tiles in MuJoCo and 54 ± 4% in Gazebo. The terrain policy
+   - **Whole map:** the baseline crosses 50 ± 3% of all tiles in MuJoCo and 54 ± 6% in Gazebo. The terrain policy
      crosses 62% and 60%.
    - **Per terrain type,** the hardest level crossed at least 80% of the time is the same in both simulators in
      9 of 10 policy/terrain pairs.
@@ -73,14 +78,15 @@ The usual flat-ground walking test (cat-walk commands, register metrics) is in t
      80% line.
    - So the terrain result transfers sim-to-sim, like the flat cat walk.
 3. **Bumps are easy; stairs and drops are where terrain training pays off.**
-   - **Baseline on stairs:** fails from the 6.7 cm steps of level 3 (0-33% crossed, mostly by falling).
+   - **Baseline on stairs:** fails from the 6.7 cm steps of level 3 (0-42% crossed, mostly by falling).
    - **Baseline on blocks:** already loses some crossings at level 3 (67% MuJoCo, 83% Gazebo) and fails from
      level 6.
    - **Terrain-trained policy:** crosses stairs and blocks at level 3 at 100%, in both simulators. Nothing crosses
      level 9.
 4. **The beam is the exception.** On the level-6 beam (~0.3 m wide), the blind baseline gets across 25% of the time
    in MuJoCo and 67% in Gazebo. The terrain policy with the height scan stops in front of it (0%, as already noted
-   in `TERRAIN.md`).
+   in `TERRAIN.md`). The beam is also where pushes hurt most: with kicks the baseline crosses 33% of the beam tiles
+   instead of 53%, while the other terrain types barely change.
 5. **Flat ground, the usual walking test:** the baseline has 0 falls and 93-94% register hits in both simulators.
    Register error is 0.9 cm in MuJoCo and 2.6 cm in Gazebo.
 
@@ -111,13 +117,13 @@ The usual flat-ground walking test (cat-walk commands, register metrics) is in t
 
 - **Terrain-trained policy:** 1 seed, evaluated on Kaggle on 2026-11-28; the baseline has 3 seeds evaluated on
   this laptop.
-- **Gazebo repetitions:** 2 per tile and seed, so a Gazebo tile success is 0, 50 or 100% per seed.
+- **Gazebo repetitions:** 4 per tile and seed (12 crossings per tile over the 3 seeds).
 - **Speed error:** it is measured while walking, from the trunk velocity. Gazebo and MuJoCo compute it from
   different signals (odometry vs the simulator state), so compare trends within a simulator, not absolute values
   across them.
 - **Collision model:** the baseline is blind, and MuJoCo's Go1 collides only with its feet. Gazebo has full-body
   collisions, so it is the stricter check on stairs (see `TERRAIN.md`, "Known limits").
-- **No push disturbances** in the crossing test.
+- **Pushes only in MuJoCo:** the Gazebo crossing test runs without pushes (`terrain_eval.sh` has no push option).
 
 ## How to reproduce
 
@@ -126,9 +132,11 @@ From the repo root, for a trained run `R=runs/<run>`:
 ```bash
 # MuJoCo MJX, all tiles, 16 episodes each (~1 min per run on an RTX 4060):
 python scripts/evaluate_terrain.py $R --tag flat_policy --set env.overrides.impl=jax
-# Gazebo, all tiles, 2 repetitions (~16 min per run, CPU). Use your own ROS setup, then:
+# The same with the training's random pushes:
+python scripts/evaluate_terrain.py $R --tag flat_policy_pushes --set env.overrides.impl=jax env.overrides.pert_config.enable=true
+# Gazebo, all tiles, 4 repetitions (~32 min per run, CPU). Use your own ROS setup, then:
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
-bash ros2/terrain_eval.sh $R
+bash ros2/terrain_eval.sh $R "0 3 6 9" 4
 # Collect, then figures and tables:
 python scripts/compare_sims.py collect $R
 python scripts/plot_flat_vs_rough.py --tables
@@ -136,6 +144,7 @@ python scripts/plot_flat_vs_rough.py --tables
 
 `queue/` holds the two wrapper scripts used on 2026-12-14, which ran the three seeds one after another:
 - `terrain_mj.sh`: MuJoCo, GPU.
-- `gz_terrain.sh`: Gazebo, CPU, with the ROS environment of this laptop.
+- `terrain_mj_pushes.sh`: MuJoCo with pushes, GPU.
+- `gz_terrain.sh`: Gazebo, CPU, with the ROS environment of this laptop (`REPS=4` adds repetitions to finished runs).
 
 Copy them to `runs/_queue/` to use them.

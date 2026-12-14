@@ -34,7 +34,9 @@ POLICIES = {
                     "eval_terrain_flat_policy"),
     "terrain": ("terrain-trained cat_terrain (height scan)", "#00a37a", "D", "eval_terrain_default"),
 }
-SIMS = {"mujoco": ("MuJoCo MJX", "-"), "gazebo": ("Gazebo", "--")}
+SIMS = {"mujoco": ("MuJoCo MJX", "-"), "mujoco_pushes": ("MuJoCo MJX, random pushes", ":"), "gazebo": ("Gazebo", "--")}
+# sim -> (versions/ subfolder, terrain file stem suffix after the policy's MuJoCo stem; None = Gazebo file)
+SIM_SOURCE = {"mujoco": ("mujoco", ""), "mujoco_pushes": ("mujoco", "_pushes"), "gazebo": ("gazebo", None)}
 TYPES = ["rough", "stairs_up", "stairs_down", "boxes", "beam"]
 TYPE_TITLES = {"rough": "Rough ground (bumps)", "stairs_up": "Stairs up", "stairs_down": "Stairs down",
                "boxes": "Drops and blocks", "beam": "Narrow beam"}
@@ -60,9 +62,9 @@ def load(path: pathlib.Path) -> dict | None:
 def terrain_rows() -> list[dict]:
     rows = []
     for v, (_, _, _, mj_stem) in POLICIES.items():
-        for sim in SIMS:
-            stem = mj_stem if sim == "mujoco" else "gazebo_terrain"
-            for sd in seeds(v, sim):
+        for sim, (folder, suffix) in SIM_SOURCE.items():
+            stem = "gazebo_terrain" if suffix is None else mj_stem + suffix
+            for sd in seeds(v, folder):
                 d = load(sd / f"{stem}.json")
                 if not d:
                     continue
@@ -120,7 +122,7 @@ def plot_series(ax, rows, key, t, jitter=True):
             pts = [(lv, m) for lv, m in pts if m]
             if not pts:
                 continue
-            dx = (j - 0.5) * 0.12 if jitter else 0.0
+            dx = (j - (len(SIMS) - 1) / 2) * 0.1 if jitter else 0.0
             ax.plot([lv + dx for lv, _ in pts], [m[0] for _, m in pts], color=color, ls=ls, lw=2.2, marker=marker,
                     ms=8, markeredgecolor="white", markeredgewidth=1.5, clip_on=False, zorder=3)
             for lv, (_, vals) in pts:
@@ -151,13 +153,13 @@ def plot_flat_vs_rough(rows) -> None:
         ax.set_title(title, pad=12)
     axes[0].set_ylim(0, 1.0)
     axes[0].yaxis.set_major_formatter(PercentFormatter(1.0))
-    axes[0].text(4.5, 0.55, "all lines at 94-100%:\nrough ground up to ±10 cm does not\nmake either policy fall, in either simulator",
+    axes[0].text(4.5, 0.55, "all lines at 92-100%, pushes included:\nrough ground up to ±10 cm almost never\nmakes either policy fall, in either simulator",
                  ha="center", va="center", color=INK, fontsize=11)
     axes[1].set_ylim(bottom=0)
     fig.legend(handles=legend_handles(rows), loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.035), fontsize=11)
     fig.tight_layout(rect=(0, 0.2, 1, 1), w_pad=3)
-    fig.text(0.01, 0.005, "Same test in both simulators: cross a 4 m tile at 0.4 m/s. Solid: MuJoCo MJX, dashed: Gazebo "
-             "(PD in Gazebo). Line: mean over seeds; dots: each seed.", fontsize=10, color=MUTED)
+    fig.text(0.01, 0.005, "Cross a 4 m tile at 0.4 m/s. Solid: MuJoCo MJX, dotted: MuJoCo with random pushes, dashed: Gazebo. "
+             "Line: mean over seeds; dots: each seed.", fontsize=10, color=MUTED)
     fig.savefig(OUT / "flat_vs_rough.png", dpi=180)
     plt.close(fig)
     print(f"[plot] {(OUT / 'flat_vs_rough.png').relative_to(ROOT)}")
@@ -177,7 +179,7 @@ def plot_all_terrains(rows) -> None:
     fig.legend(handles=legend_handles(rows), loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.035), fontsize=11)
     fig.tight_layout(rect=(0, 0.21, 1, 1), w_pad=1.5)
     fig.text(0.01, 0.005, "Level 0 = easiest (rough level 0 is flat), level 9 = hardest: bumps ±10 cm, steps 14 cm, "
-             "beam 15 cm wide. Solid: MuJoCo MJX, dashed: Gazebo.", fontsize=10, color=MUTED)
+             "beam 15 cm wide. Solid: MuJoCo MJX, dotted: MuJoCo with random pushes, dashed: Gazebo.", fontsize=10, color=MUTED)
     fig.savefig(OUT / "all_terrains.png", dpi=180)
     plt.close(fig)
     print(f"[plot] {(OUT / 'all_terrains.png').relative_to(ROOT)}")
