@@ -1,0 +1,47 @@
+% Why the project focused on the reward rather than the observation, and the next steps.
+% Goes in the discussion/conclusion, before "Future work". All numbers from README "Results at a glance".
+% Bib keys: lee2020terrain (Lee et al. 2020), already cited for the terrain work.
+\subsection{Why we shaped the reward and not the observation}
+\label{sec:reward-vs-obs}
+
+Almost all of our iterations changed the reward (v1 $\rightarrow$ v2 $\rightarrow$ v3, the ablations) and kept the
+actor's 48-value observation of the Playground Go1. This was a deliberate choice, for three reasons.
+
+\begin{enumerate}\itemsep0pt
+  \item \textbf{The cat walk is a change of \emph{what} we ask for, not of what the robot can sense.} The base policy
+    already walks well with these inputs; it trots because the reward does not ask for anything else. The cat gait is
+    a timing-and-placement pattern that a proprioceptive policy can produce on flat ground. The data confirm this:
+    the reward changes move the register hits from 0\% (v1, and v3 without \texttt{direct\_register}) to 94\%, while
+    the actor's observation never changed.
+  \item \textbf{The observation is the interface to the robot.} The same 48 values are computed by the ROS~2 node in
+    Gazebo and could be computed on a real Go1. Every new input must exist outside simulation, be computed the same
+    way in the node and be checked by our consistency tests. A reward term lives only in training and costs nothing
+    at deployment.
+  \item \textbf{Privileged information can go to the critic instead.} The signal that the reward needs, the distance
+    from the hind foot to the print, is not measurable on the robot. The asymmetric critic
+    (Section~\ref{sec:actor-critic}) uses it during training without making the actor depend on it.
+\end{enumerate}
+
+When we did change the observation, the effect was small or limited to one condition. Seeing the last three actions
+instead of one helped only after the transfer to Gazebo (81\% $\rightarrow$ 93\% register hits without lag) and was
+equal in MuJoCo; five actions were no better than three (Section~\ref{sec:delay-memory}). On the terrain map the
+height scan gave 62\% crossings against 61\% for the same training without it, so the curriculum did the work, not
+the new input. In short, in this project the reward decided \emph{which} gait was learned, and the observation only
+helped where the problem was partially observable (the delay).
+
+\paragraph{Next steps: an observation-centred study.}
+This also shows what we did not study, and what we would do next:
+\begin{enumerate}\itemsep0pt
+  \item \textbf{Observation ablations as systematic as the reward ones:} remove or add noise to one input group at a
+    time (base velocity, gyro, joint velocities, last action) and measure falls and register, in MuJoCo and Gazebo.
+  \item \textbf{Remove the base linear velocity from the actor.} It is a noisy but direct simulator value; a real Go1
+    has no sensor for it. It should be replaced by a learned estimator from the IMU and joint history.
+  \item \textbf{Teacher--student distillation:} train a student actor to imitate the privileged teacher from a history
+    of proprioception~\cite{lee2020terrain}. This would let the actor infer the delay, the contacts and even where the
+    front print is, instead of only the critic knowing it.
+  \item \textbf{Memory instead of a fixed action history:} a recurrent or temporal-convolution policy, compared with
+    the 1/3/5-action variants.
+  \item \textbf{Make the height scan matter:} our blind and scanning terrain policies performed the same. A curriculum
+    where the blind policy must fail (gaps, beams, high steps), and a scan given first to the critic and then
+    distilled into the actor, would test whether perception can extend the cat walk to stairs and beams.
+\end{enumerate}
