@@ -1,0 +1,62 @@
+% Exact reward computation, noise and randomization, and the PPO loop (answers to the questions asked at the
+% defense). Checked against playground 0.2.0 go1/joystick.py, quadrucat/cat_envs.py and configs/. Merge into the
+% existing reward, training and actor-critic text; add only what is missing.
+
+\paragraph{How the reward is computed.}
+At every control step ($\Delta t=0.02$\,s) each term $k$ gives a value $c_k(s_t,a_t)$ and the reward is
+\[
+r_t=\mathrm{clip}\Big(\Delta t\sum_k w_k\,c_k(s_t,a_t),\;0,\;10^4\Big),
+\]
+with the weights $w_k$ of the config (positive = reward, negative = penalty; $w_k=0$ removes a term, which is how
+the ablations work). The clip at 0 means that a step whose penalties outweigh its rewards is worth 0, not a negative
+amount. The cat terms are computed in our environment subclass, added to the same dictionary as the 16 Playground
+terms and go through the same weighted sum:
+\begin{itemize}\itemsep0pt
+  \item \texttt{direct\_register} ($w=5$ in v1, 10 from v2): at each touchdown of a hind foot $h$ while walking
+    forward ($v_x^{\text{cmd}}>0.1$\,m/s), with $d$ the distance to the last print of the front foot on the same side,
+    $c=\sum_{h} \big[0.4\,e^{-(d/0.06)^2}+0.6\,e^{-(d/0.25)^2}\big]\cdot\mathrm{clip}(\ell_h/0.376,0,1)$, where $\ell_h$
+    is the forward stride of that foot (v1: only the narrow kernel with $\sigma=5$\,cm and no stride factor).
+  \item \texttt{three\_foot\_support} ($w=0.3$): 1 when exactly three feet touch the ground and the command is not zero.
+  \item \texttt{foot\_track\_width} ($w=-1$): $\sum_{\text{feet in contact}}\big||y_f|-0.13\big|$, the lateral distance
+    of each stance foot from a narrow track (body frame, metres).
+  \item \texttt{feet\_overlap} ($w=-5$, from v3): $\sum_{\text{sides}}\mathrm{clip}(1-\|p_\text{hind}-p_\text{front}\|/0.07,0,1)$,
+    which penalises a hind foot inside the front one (the model lets feet pass through each other).
+\end{itemize}
+
+\paragraph{Noise and randomization.}
+Three kinds of randomness are present during training, all from the Playground recipe except the pushes and the
+delay:
+\begin{itemize}\itemsep0pt
+  \item \textbf{Sensor noise} on the actor's inputs, uniform and independent at every step: joint angles $\pm0.03$\,rad,
+    joint velocities $\pm1.5$\,rad/s, gyro $\pm0.2$\,rad/s, gravity vector $\pm0.05$, base velocity $\pm0.1$\,m/s. The
+    actions in the observation (last action and the action history) are exact, as on the robot.
+  \item \textbf{Physics randomization} per environment: floor friction $U(0.4,1.0)$, link masses $\times U(0.9,1.1)$,
+    trunk mass $\pm1$\,kg, trunk centre of mass $\pm5$\,cm, joint friction $\times U(0.9,1.1)$, armature
+    $\times U(1.0,1.05)$, joint offsets $\pm0.05$\,rad.
+  \item \textbf{Pushes} (cat walk from v2): velocity kicks up to 3\,m/s lasting 0.05--0.2\,s every 1--3\,s.
+  \item \textbf{Action delay} (from \texttt{v3\_latency}): each episode draws $k\in\{0,1,2\}$ and the motors receive
+    the action of $k$ steps ago (0--40\,ms).
+\end{itemize}
+Noise and delay act on different sides of the loop: the noise corrupts what the policy reads, the delay what the
+motors receive. They make the problem harder together, but the policy learned both: the baseline, trained with all
+four, does not fall in MuJoCo with any fixed delay up to 60\,ms, and with twice the sensor noise it still does not
+fall (speed error 0.113 instead of 0.101\,m/s). Because the action history is noise-free, the memory that helps
+with the delay is not corrupted by the noise.
+
+\paragraph{The PPO loop.}
+One iteration: (1) the current actor walks for 20 steps in each of the 8192 environments, sampling its actions;
+(2) the critic evaluates every visited state, and GAE turns rewards and values into an advantage per action;
+(3) 4 epochs of 32 minibatches update both networks with one Adam step on the summed loss of
+Section~\ref{sec:actor-critic}: the advantage weights the actor's log-probability ratio (good actions become more
+likely, bad ones less), and the critic regresses to the $\lambda$-returns; (4) the updated actor collects the next
+batch. 200M steps are about 1{,}220 iterations (300M: about 1{,}830), each with 128 gradient steps.
+
+\paragraph{Why no history of past footsteps.}
+A history of where the feet landed is the deployable cousin of the print vector: the joint angles the actor already
+sees give the current foot positions in the body frame by forward kinematics, so remembering them over a stride would
+let the policy reconstruct the front print relative to the body, if it also knew how far the body moved, which again
+needs odometry. We kept Playground's observation history at one step because changing it changes the observation
+size and therefore the ROS~2 node and its consistency tests, and because the blind policy already reaches 94\%
+register hits. We did add a history where we had a measured problem to solve: the last three actions, for the
+delay. A proprioceptive history (joint angles over the last stride, or a recurrent policy) is part of the future
+work.

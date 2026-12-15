@@ -38,9 +38,9 @@ the following half stride, and that estimate drifts. A policy trained on the exa
 one at deployment, which is a new sim-to-real gap of our own making. Second, the reward already pays for that
 distance at every hind touchdown and the critic can predict the payment, so the learning signal is there without
 the actor seeing it. v1 is a useful contrast: its critic also saw the vector, and the policy still never hit the
-print, because the reward kernel was too narrow to give a gradient; widening the kernel (v2), not a new input, fixed
-it. Third, the blind policy already places 94\% of the hind feet within 5\,cm in MuJoCo and 93--98\% in Gazebo:
-the gait itself, a fixed timing and stride, puts the foot in the print.
+print, because the reward kernel was too narrow to give a slope. The changes of v2, with a wider kernel and no new
+input, fixed it. Third, the blind policy already places 94\% of the hind feet within 5\,cm in MuJoCo and 93--97\% in Gazebo:
+a regular timing and stride seem to be enough on flat ground.
 
 What would happen if we gave it to the actor? In MuJoCo we expect faster learning and a slightly smaller register
 error, but little room above 94\%. We suspect that part of the remaining misses come from the 10--11\% of very short
