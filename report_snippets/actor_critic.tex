@@ -29,8 +29,9 @@ single number: it is not a Q-function and not a distributional critic (Brax offe
 \paragraph{Asymmetric inputs.}
 Actor and critic see different observations~\cite{pinto2018asymmetric}:
 \begin{itemize}\itemsep0pt
-  \item \textbf{Actor} (48 values): what the Go1 can measure, with noise: base linear velocity, gyro, gravity
-    direction, 12 joint angles and 12 joint velocities, the last action and the velocity command. With
+  \item \textbf{Actor} (48 values), all with noise: base linear velocity (which a real Go1 has to estimate; it has no
+    sensor for it), gyro, gravity direction, 12 joint angles and 12 joint velocities, the last action and the
+    velocity command. With
     \texttt{v3\_latency\_hist3} the two previous actions are appended (72 values).
   \item \textbf{Critic} (123 values for the Go1, 129 for the cat walk, 153 for the baseline): the actor's input plus
     the noise-free simulator state: true velocities, accelerometer, joint torques, foot contacts, foot velocities,
@@ -38,28 +39,31 @@ Actor and critic see different observations~\cite{pinto2018asymmetric}:
     foot to the print of the front foot, which the actor never sees.
 \end{itemize}
 Each input is normalised by a running mean and standard deviation; the actor's normaliser is frozen and exported
-with the policy. The asymmetry is safe because the critic is thrown away after training, and it helps because a
-better-informed critic gives lower-variance advantages. It matters most for the cat reward: \texttt{direct\_register}
+with the policy. The asymmetry is safe because the critic is thrown away after training, and it should help
+because a better-informed critic gives lower-variance advantages (we did not ablate it). It matters most for the cat reward: \texttt{direct\_register}
 pays according to the hind-foot-to-print distance, which the actor cannot observe. With that distance as an input,
 the critic can predict the payment of a touchdown instead of seeing it as noise.
 
 \paragraph{From the value function to the update.}
 Each iteration collects 20 steps in each of the 8192 environments (163{,}840 transitions). The advantage of every
-action is estimated with generalised advantage estimation (GAE)~\cite{schulman2016gae}, with $\lambda=0.95$:
+action is estimated with generalised advantage estimation (GAE)~\cite{schulman2016gae}, with $\lambda=0.95$, in
+the form Brax implements it:
 \[
 \delta_t=r_t+\gamma V_\phi(s_{t+1})-V_\phi(s_t),\qquad
-\hat A_t=\sum_{l\ge 0}(\gamma\lambda)^l\,\delta_{t+l}.
+\hat V_t=V_\phi(s_t)+\sum_{l\ge 0}(\gamma\lambda)^l\,\delta_{t+l},\qquad
+\hat A_t=r_t+\gamma\hat V_{t+1}-V_\phi(s_t).
 \]
+$\hat V_t$ is the $\lambda$-return, used as the critic's target.
 The critic's value of the last state bootstraps the sum; when an episode ends because of the 20\,s time limit
-(truncation) rather than a fall, the future is not cut to zero. The advantages are normalised over the batch. Then,
+(truncation) rather than a fall, the future is not cut to zero. The advantages are normalised in each minibatch. Then,
 for 4 epochs of 32 minibatches, Adam (learning rate $3\cdot10^{-4}$, gradient norm clipped at 1) minimises
 \[
 L=-\,\mathbb{E}\Big[\min\big(\rho_t\hat A_t,\ \mathrm{clip}(\rho_t,1\!-\!0.3,1\!+\!0.3)\hat A_t\big)\Big]
 \;+\;0.25\,\mathbb{E}\big[(V_\phi(s_t)-\hat V_t)^2\big]\;-\;0.01\,\mathbb{E}\big[\mathcal{H}(\pi_\theta)\big],
 \]
-where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\theta_\text{old}}(a_t|o_t)$ and the value target $\hat V_t=\hat A_t+V_\phi(s_t)$
-is the GAE return. The first term moves the actor towards actions with a positive advantage, but never more than
-30\% in probability ratio per update; the second fits the critic to the returns; the third keeps exploring.
+where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\theta_\text{old}}(a_t|o_t)$. The first term moves the actor towards actions
+with a positive advantage, and the clip removes the incentive to change their probability ratio by more than 30\%
+per update; the second fits the critic to the returns; the third keeps exploring.
 
 \paragraph{What the policy does not have.}
 The networks are feed-forward: there is no recurrent memory. The only memory is the explicit action history of the
