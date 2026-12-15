@@ -17,7 +17,7 @@ terms and go through the same weighted sum:
     $c=\sum_{h} \big[0.4\,e^{-(d/0.06)^2}+0.6\,e^{-(d/0.25)^2}\big]\cdot\mathrm{clip}(\ell_h/0.376,0,1)$, where $\ell_h$
     is the forward stride of that foot (v1: only the narrow kernel with $\sigma=5$\,cm and no stride factor).
   \item \texttt{three\_foot\_support} ($w=0.3$): 1 when exactly three feet touch the ground and the command is not zero.
-  \item \texttt{foot\_track\_width} ($w=-1$): $\sum_{\text{feet in contact}}\big||y_f|-0.13\big|$, the lateral distance
+  \item \texttt{foot\_track\_width} ($w=-1$): $\sum_{\text{feet in contact}}\big||y_f|-0.09\big|$, the lateral distance
     of each stance foot from a narrow track (body frame, metres).
   \item \texttt{feet\_overlap} ($w=-5$, from v3): $\sum_{\text{sides}}\mathrm{clip}(1-\|p_\text{hind}-p_\text{front}\|/0.07,0,1)$,
     which penalises a hind foot inside the front one (the model lets feet pass through each other).
@@ -40,7 +40,7 @@ delay:
 Noise and delay act on different sides of the loop: the noise corrupts what the policy reads, the delay what the
 motors receive. They make the problem harder together, but the policy learned both: the baseline, trained with all
 four, does not fall in MuJoCo with any fixed delay up to 60\,ms, and with twice the sensor noise it still does not
-fall (speed error 0.113 instead of 0.101\,m/s). Because the action history is noise-free, the memory that helps
+fall (speed error 0.108 instead of 0.101\,m/s, mean of 3 seeds). Because the action history is noise-free, the memory that helps
 with the delay is not corrupted by the noise.
 
 \paragraph{The PPO loop.}
@@ -49,7 +49,7 @@ One iteration: (1) the current actor walks for 20 steps in each of the 8192 envi
 (3) 4 epochs of 32 minibatches update both networks with one Adam step on the summed loss of
 Section~\ref{sec:actor-critic}: the advantage weights the actor's log-probability ratio (good actions become more
 likely, bad ones less), and the critic regresses to the $\lambda$-returns; (4) the updated actor collects the next
-batch. 200M steps are about 1{,}220 iterations (300M: about 1{,}830), each with 128 gradient steps.
+batch. 200M steps are about 1{,}260 iterations (300M: about 1{,}890; Brax rounds up), each with 128 gradient steps.
 
 \paragraph{Why no history of past footsteps.}
 A history of where the feet landed is the deployable cousin of the print vector: the joint angles the actor already
