@@ -43,8 +43,8 @@ it. Third, the blind policy already places 94\% of the hind feet within 5\,cm in
 the gait itself, a fixed timing and stride, puts the foot in the print.
 
 What would happen if we gave it to the actor? In MuJoCo we expect faster learning and a slightly smaller register
-error, but little room above 94\%: many of the remaining misses follow very short swings (contact chatter), which a
-better input does not remove. In Gazebo the result would depend on how good the estimate is. We did not run this
+error, but little room above 94\%. We suspect that part of the remaining misses come from the 10--11\% of very short
+swings (contact chatter), which a better input would not remove; we did not check this. In Gazebo the result would depend on how good the estimate is. We did not run this
 ablation, so these are expectations, not results; it is the first item of the next steps below.
 
 \paragraph{Next steps: an observation-centred study.}
