@@ -29,9 +29,30 @@ height scan gave almost the same crossings as the same training without it (62\%
 falls and a higher hardest step, so the curriculum did most of the work. In short, in this project the reward decided \emph{which} gait was learned, and the observation only
 helped where the problem was partially observable (the delay).
 
+\paragraph{Why the actor does not see the print.}
+The most direct observation change would have been to give the actor the vector from each hind foot to the front
+print, which the critic already gets (Section~\ref{sec:actor-critic}). We did not, for three reasons. First, the
+vector is computed from the simulator's world positions of the feet; neither the Go1 nor our Gazebo node can read
+it. It could only be \emph{estimated}, from forward kinematics at the front touchdown plus the base odometry over
+the following half stride, and that estimate drifts. A policy trained on the exact value would then meet a noisy
+one at deployment, which is a new sim-to-real gap of our own making. Second, the reward already pays for that
+distance at every hind touchdown and the critic can predict the payment, so the learning signal is there without
+the actor seeing it. v1 is a useful contrast: its critic also saw the vector, and the policy still never hit the
+print, because the reward kernel was too narrow to give a gradient; widening the kernel (v2), not a new input, fixed
+it. Third, the blind policy already places 94\% of the hind feet within 5\,cm in MuJoCo and 93--98\% in Gazebo:
+the gait itself, a fixed timing and stride, puts the foot in the print.
+
+What would happen if we gave it to the actor? In MuJoCo we expect faster learning and a slightly smaller register
+error, but little room above 94\%: many of the remaining misses follow very short swings (contact chatter), which a
+better input does not remove. In Gazebo the result would depend on how good the estimate is. We did not run this
+ablation, so these are expectations, not results; it is the first item of the next steps below.
+
 \paragraph{Next steps: an observation-centred study.}
 This also shows what we did not study, and what we would do next:
 \begin{enumerate}\itemsep0pt
+  \item \textbf{Give the actor the print, in two steps:} first the exact hind-foot-to-print vector in simulation, as
+    an upper bound on what the input is worth; then an estimate from forward kinematics and odometry with realistic
+    noise, evaluated in Gazebo. Only the second could be deployed.
   \item \textbf{Observation ablations as systematic as the reward ones:} remove or add noise to one input group at a
     time (base velocity, gyro, joint velocities, last action) and measure falls and register, in MuJoCo and Gazebo.
   \item \textbf{Remove the base linear velocity from the actor.} It is a noisy but direct simulator value; a real Go1
